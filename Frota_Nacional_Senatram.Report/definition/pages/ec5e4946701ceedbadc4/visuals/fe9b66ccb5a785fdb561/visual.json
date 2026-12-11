@@ -1,0 +1,361 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "fe9b66ccb5a785fdb561",
+  "position": {
+    "x": 884,
+    "y": 511,
+    "z": 4000,
+    "height": 317,
+    "width": 622,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Base_Fenabrave"
+                    }
+                  },
+                  "Property": "Marca"
+                }
+              },
+              "queryRef": "Base_Fenabrave.Marca",
+              "nativeQueryRef": "Marca"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Total Emplacamentos"
+                }
+              },
+              "queryRef": "Medidas.Total Emplacamentos",
+              "nativeQueryRef": "Total Emplacamentos"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Mes Referencia Emplacamentos"
+                }
+              },
+              "queryRef": "Medidas.Mes Referencia Emplacamentos",
+              "nativeQueryRef": "Mes Referencia Emplacamentos"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Modo_Exibicao_Ativo"
+                }
+              },
+              "queryRef": "Medidas.Modo_Exibicao_Ativo",
+              "nativeQueryRef": "Modo_Exibicao_Ativo"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Medidas"
+                  }
+                },
+                "Property": "Total Emplacamentos"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v5.json\",\n  \"usermeta\": {\n    \"deneb\": {\n      \"build\": \"\",\n      \"metaVersion\": 1,\n      \"provider\": \"vegaLite\",\n      \"providerVersion\": \"5.20.1\"\n    },\n    \"interactivity\": {\n      \"tooltip\": true,\n      \"contextMenu\": true,\n      \"selection\": false,\n      \"dataPointLimit\": 300\n    },\n    \"information\": {\n      \"name\": \"Top 10 Marcas Mais Vendidas\",\n      \"author\": \"UX Redesign\"\n    },\n    \"dataset\": [\n      {\n        \"key\": \"__0__\",\n        \"name\": \"Marca\",\n        \"kind\": \"column\",\n        \"type\": \"text\"\n      },\n      {\n        \"key\": \"__1__\",\n        \"name\": \"Total Emplacamentos\",\n        \"kind\": \"measure\",\n        \"type\": \"numeric\"\n      },\n      {\n        \"key\": \"__2__\",\n        \"name\": \"Mes Referencia Emplacamentos\",\n        \"kind\": \"measure\",\n        \"type\": \"text\"\n      },\n      {\n        \"key\": \"__3__\",\n        \"name\": \"Modo_Exibicao_Ativo\",\n        \"kind\": \"measure\",\n        \"type\": \"text\"\n      }\n    ]\n  },\n  \"width\": 590,\n  \"height\": 284,\n  \"padding\": 0,\n  \"background\": \"transparent\",\n  \"view\": {\n    \"fill\": \"transparent\",\n    \"stroke\": null\n  },\n  \"config\": {\n    \"font\": \"Segoe UI, Arial, sans-serif\"\n  },\n  \"layer\": [\n    {\n      \"data\": {\n        \"values\": [\n          {}\n        ]\n      },\n      \"layer\": [\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"text\": \"Top 10 Marcas Mais Vendidas\",\n            \"align\": \"left\",\n            \"baseline\": \"top\",\n            \"color\": \"#F8FAFC\",\n            \"fontSize\": 14,\n            \"fontWeight\": \"bold\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 4\n            },\n            \"y\": {\n              \"value\": 2\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"text\": \"#  MARCA\",\n            \"align\": \"left\",\n            \"baseline\": \"top\",\n            \"color\": \"#7E93AD\",\n            \"fontSize\": 8.5,\n            \"fontWeight\": \"bold\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 4\n            },\n            \"y\": {\n              \"value\": 42\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"text\": \"PARTICIPAÇÃO\",\n            \"align\": \"left\",\n            \"baseline\": \"top\",\n            \"color\": \"#7E93AD\",\n            \"fontSize\": 8.5,\n            \"fontWeight\": \"bold\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 200\n            },\n            \"y\": {\n              \"value\": 42\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"text\": \"EMPLACAMENTOS • %\",\n            \"align\": \"right\",\n            \"baseline\": \"top\",\n            \"color\": \"#7E93AD\",\n            \"fontSize\": 8.5,\n            \"fontWeight\": \"bold\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 586\n            },\n            \"y\": {\n              \"value\": 42\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"rule\",\n            \"color\": \"#152B47\",\n            \"strokeWidth\": 1\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 4\n            },\n            \"x2\": {\n              \"value\": 586\n            },\n            \"y\": {\n              \"value\": 55\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"data\": {\n        \"name\": \"dataset\"\n      },\n      \"transform\": [\n        {\n          \"aggregate\": [\n            {\n              \"op\": \"max\",\n              \"field\": \"Mes Referencia Emplacamentos\",\n              \"as\": \"mes_ref\"\n            },\n            {\n              \"op\": \"max\",\n              \"field\": \"Modo_Exibicao_Ativo\",\n              \"as\": \"modo_ativo\"\n            }\n          ]\n        },\n        {\n          \"calculate\": \"''Ranking por marca  •  Ref.: '' + (isValid(datum.mes_ref) && datum.mes_ref !== '''' ? datum.mes_ref : ''2026'') + (datum.modo_ativo === ''Valores Mensais'' ? '' (Mensal)'' : '' (Acum. YTD)'')\",\n          \"as\": \"sub_txt\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"top\",\n        \"color\": \"#7E93AD\",\n        \"fontSize\": 10\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 4\n        },\n        \"y\": {\n          \"value\": 21\n        },\n        \"text\": {\n          \"field\": \"sub_txt\",\n          \"type\": \"nominal\"\n        }\n      }\n    },\n    {\n      \"data\": {\n        \"name\": \"dataset\"\n      },\n      \"transform\": [\n        {\n          \"calculate\": \"datum.Marca != null && trim(toString(datum.Marca)) !== '''' ? trim(toString(datum.Marca)) : ''Sem Marca''\",\n          \"as\": \"marca_nome\"\n        },\n        {\n          \"calculate\": \"isValid(datum[''Total Emplacamentos'']) ? toNumber(datum[''Total Emplacamentos'']) : 0\",\n          \"as\": \"raw_qtd\"\n        },\n        {\n          \"aggregate\": [\n            {\n              \"op\": \"sum\",\n              \"field\": \"raw_qtd\",\n              \"as\": \"qtd\"\n            }\n          ],\n          \"groupby\": [\n            \"marca_nome\"\n          ]\n        },\n        {\n          \"filter\": \"datum.qtd > 0\"\n        },\n        {\n          \"joinaggregate\": [\n            {\n              \"op\": \"sum\",\n              \"field\": \"qtd\",\n              \"as\": \"total_geral\"\n            }\n          ]\n        },\n        {\n          \"filter\": \"indexof(lower(datum.marca_nome), ''demais'') < 0 && indexof(lower(datum.marca_nome), ''ajuste'') < 0\"\n        },\n        {\n          \"window\": [\n            {\n              \"op\": \"row_number\",\n              \"as\": \"rank\"\n            }\n          ],\n          \"sort\": [\n            {\n              \"field\": \"qtd\",\n              \"order\": \"descending\"\n            }\n          ],\n          \"frame\": [\n            null,\n            null\n          ]\n        },\n        {\n          \"filter\": \"datum.rank <= 10\"\n        },\n        {\n          \"joinaggregate\": [\n            {\n              \"op\": \"max\",\n              \"field\": \"qtd\",\n              \"as\": \"max_qtd\"\n            }\n          ]\n        },\n        {\n          \"calculate\": \"datum.rank === 1\",\n          \"as\": \"is_lider\"\n        },\n        {\n          \"calculate\": \"(datum.rank < 10 ? ''0'' : '''') + toString(datum.rank) + ''  '' + datum.marca_nome\",\n          \"as\": \"label_marca\"\n        },\n        {\n          \"calculate\": \"datum.total_geral > 0 ? datum.qtd / datum.total_geral : 0\",\n          \"as\": \"pct\"\n        },\n        {\n          \"calculate\": \"datum.max_qtd > 0 ? 200 + max(4, (datum.qtd / datum.max_qtd) * 256) : 200\",\n          \"as\": \"bar_x2\"\n        },\n        {\n          \"calculate\": \"456\",\n          \"as\": \"track_x2\"\n        },\n        {\n          \"calculate\": \"replace(format(round(datum.qtd), '',d''), '','', ''.'')\",\n          \"as\": \"qtd_txt\"\n        },\n        {\n          \"calculate\": \"replace(format(datum.pct * 100, ''.1f''), ''.'', '','') + ''%''\",\n          \"as\": \"pct_txt\"\n        },\n        {\n          \"calculate\": \"datum.qtd_txt + ''  •  '' + datum.pct_txt\",\n          \"as\": \"right_txt\"\n        }\n      ],\n      \"layer\": [\n        {\n          \"mark\": {\n            \"type\": \"rect\",\n            \"height\": 13,\n            \"cornerRadius\": 3,\n            \"color\": \"#132944\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"field\": \"track_x2\",\n              \"type\": \"quantitative\",\n              \"scale\": {\n                \"domain\": [\n                  0,\n                  590\n                ],\n                \"range\": [\n                  0,\n                  590\n                ]\n              },\n              \"axis\": null\n            },\n            \"x2\": {\n              \"datum\": 200\n            },\n            \"y\": {\n              \"field\": \"rank\",\n              \"type\": \"ordinal\",\n              \"sort\": \"ascending\",\n              \"scale\": {\n                \"range\": [\n                  65,\n                  272\n                ]\n              },\n              \"axis\": null\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"rect\",\n            \"height\": 13,\n            \"cornerRadius\": 3,\n            \"tooltip\": true\n          },\n          \"encoding\": {\n            \"x\": {\n              \"field\": \"bar_x2\",\n              \"type\": \"quantitative\",\n              \"scale\": {\n                \"domain\": [\n                  0,\n                  590\n                ],\n                \"range\": [\n                  0,\n                  590\n                ]\n              },\n              \"axis\": null\n            },\n            \"x2\": {\n              \"datum\": 200\n            },\n            \"y\": {\n              \"field\": \"rank\",\n              \"type\": \"ordinal\",\n              \"sort\": \"ascending\",\n              \"scale\": {\n                \"range\": [\n                  65,\n                  272\n                ]\n              },\n              \"axis\": null\n            },\n            \"color\": {\n              \"condition\": [\n                {\n                  \"test\": \"datum.is_lider\",\n                  \"value\": \"#38BDF8\"\n                }\n              ],\n              \"value\": \"#2563EB\"\n            },\n            \"tooltip\": [\n              {\n                \"field\": \"rank\",\n                \"type\": \"ordinal\",\n                \"title\": \"Posição\"\n              },\n              {\n                \"field\": \"marca_nome\",\n                \"type\": \"nominal\",\n                \"title\": \"Marca\"\n              },\n              {\n                \"field\": \"qtd\",\n                \"type\": \"quantitative\",\n                \"title\": \"Emplacamentos\",\n                \"format\": \",.0f\"\n              },\n              {\n                \"field\": \"pct_txt\",\n                \"type\": \"nominal\",\n                \"title\": \"% do Total\"\n              }\n            ]\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"left\",\n            \"baseline\": \"middle\",\n            \"fontSize\": 9.5,\n            \"fontWeight\": \"bold\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 4\n            },\n            \"y\": {\n              \"field\": \"rank\",\n              \"type\": \"ordinal\",\n              \"sort\": \"ascending\",\n              \"scale\": {\n                \"range\": [\n                  65,\n                  272\n                ]\n              },\n              \"axis\": null\n            },\n            \"color\": {\n              \"condition\": [\n                {\n                  \"test\": \"datum.is_lider\",\n                  \"value\": \"#38BDF8\"\n                }\n              ],\n              \"value\": \"#F8FAFC\"\n            },\n            \"text\": {\n              \"field\": \"label_marca\",\n              \"type\": \"nominal\"\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"right\",\n            \"baseline\": \"middle\",\n            \"fontSize\": 9.5,\n            \"fontWeight\": \"bold\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 586\n            },\n            \"y\": {\n              \"field\": \"rank\",\n              \"type\": \"ordinal\",\n              \"sort\": \"ascending\",\n              \"scale\": {\n                \"range\": [\n                  65,\n                  272\n                ]\n              },\n              \"axis\": null\n            },\n            \"color\": {\n              \"condition\": [\n                {\n                  \"test\": \"datum.is_lider\",\n                  \"value\": \"#38BDF8\"\n                }\n              ],\n              \"value\": \"#CBD5E1\"\n            },\n            \"text\": {\n              \"field\": \"right_txt\",\n              \"type\": \"nominal\"\n            }\n          }\n        }\n      ]\n    }\n  ]\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenuSelector": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectionMaxDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            },
+            "selectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'simple'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.3'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "295D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "596D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "editor": [
+        {
+          "properties": {
+            "theme": {
+              "expr": {
+                "Literal": {
+                  "Value": "'light'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0B1B30'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1A3354'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "10L"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

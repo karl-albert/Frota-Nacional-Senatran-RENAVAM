@@ -1,0 +1,149 @@
+table Base_Fenabrave
+	lineageTag: 1c63eed8-0204-4354-8f92-2f6ba9ecd6f3
+
+	column 'Data Referência'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 658dcc82-f15a-465e-953d-1bfe13ccb7ee
+		summarizeBy: none
+		sourceColumn: Data Referência
+
+		variation Variação
+			isDefault
+			relationship: fbab9554-dc4e-4047-aec5-32984dc6d472
+			defaultHierarchy: LocalDateTable_9fd461a9-6393-4630-806d-afe84494cced.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: fdd5731f-1f40-46ab-b62d-965725661615
+		summarizeBy: sum
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mês Num'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8dc04d10-bc63-4b98-ae13-5f8c6df4aaf1
+		summarizeBy: sum
+		sourceColumn: Mês Num
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês
+		dataType: string
+		lineageTag: f473aeb3-3854-4872-a089-ccc8b55f91eb
+		summarizeBy: none
+		sourceColumn: Mês
+		sortByColumn: 'Mês Num'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Período
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 30809ef9-d6d3-4d46-94c2-460011522d85
+		summarizeBy: none
+		sourceColumn: Período
+
+		variation Variação
+			isDefault
+			relationship: 318666ac-9e1d-4d0f-8e51-de8f99510e87
+			defaultHierarchy: LocalDateTable_31f18321-81fc-4d26-90de-d47aff074bf3.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Tipo Veiculos'
+		dataType: string
+		lineageTag: 3b026bd9-e238-4194-8ab4-e169ff77d58b
+		summarizeBy: none
+		sourceColumn: Tipo Veiculos
+
+		annotation SummarizationSetBy = Automatic
+
+	column Canal
+		dataType: string
+		lineageTag: 3f544883-8ff2-4683-a237-c865fc05607a
+		summarizeBy: none
+		sourceColumn: Canal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Marca
+		dataType: string
+		lineageTag: 5d141946-781c-4e8d-b1ce-5e6195c7479a
+		summarizeBy: none
+		sourceColumn: Marca
+
+		annotation SummarizationSetBy = Automatic
+
+	column Modelo
+		dataType: string
+		lineageTag: a27527ab-69c0-4030-b764-1305a0904a7a
+		summarizeBy: none
+		sourceColumn: Modelo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Marca / Modelo'
+		dataType: string
+		lineageTag: ca5240d2-1389-4cca-9f9d-6e8d05b4a49a
+		summarizeBy: none
+		sourceColumn: Marca / Modelo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo Combustivel'
+		dataType: string
+		lineageTag: 650b974d-9bec-4322-9644-9eb65bbd4cb4
+		summarizeBy: none
+		sourceColumn: Tipo Combustivel
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Grupo Combustivel'
+		dataType: string
+		lineageTag: 55ff485e-e8b5-4769-997c-48260169add8
+		summarizeBy: none
+		sourceColumn: Grupo Combustivel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Emplacamentos
+		dataType: int64
+		formatString: 0
+		lineageTag: bcb70b26-bde6-4fe4-a2a2-9321be865573
+		summarizeBy: sum
+		sourceColumn: Emplacamentos
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subtipo
+		dataType: string
+		lineageTag: c4e9b2f1-8a3d-4e7b-9c21-1f5a8d7e6b02
+		summarizeBy: none
+		sourceColumn: Subtipo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Base_Fenabrave = m
+		mode: import
+		source =
+				let
+				  Origem = Excel.Workbook(File.Contents("C:\000 - Karl\116 - Dashbords\Projetos_Power_BI\Veiculos\000_Bases\Fenabrave_Ranking_Automoveis_Mensal.xlsx"), null, true),
+				  #"Navegação 1" = Origem{[Item = "Base_Fenabrave", Kind = "Sheet"]}[Data],
+				  #"Cabeçalhos promovidos" = Table.PromoteHeaders(#"Navegação 1", [PromoteAllScalars = true]),
+				  #"Tipo de coluna alterado" = Table.TransformColumnTypes(#"Cabeçalhos promovidos", {{"Data Referência", type date}, {"Ano", Int64.Type}, {"Mês Num", Int64.Type}, {"Mês", type text}, {"Período", type date}, {"Tipo Veiculos", type text}, {"Canal", type text}, {"Posição", Int64.Type}, {"Marca", type text}, {"Modelo", type text}, {"Marca / Modelo", type text}, {"Tipo Combustivel", type text}, {"Grupo Combustivel", type text}, {"Emplacamentos", Int64.Type}, {"Origem", type text}, {"Página", Int64.Type}, {"Edição", type text}, {"Arquivo Origem", type text}, {"Subtipo", type text}}),
+				  #"Colunas removidas" = Table.RemoveColumns(#"Tipo de coluna alterado", {"Origem", "Página", "Edição", "Arquivo Origem", "Posição"})
+				in
+				  #"Colunas removidas"
+
+	annotation PBI_ResultType = Table
+

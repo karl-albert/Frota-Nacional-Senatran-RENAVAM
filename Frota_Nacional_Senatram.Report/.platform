@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Frota_Nacional_Senatram"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3a3fc4f6-dd9e-444c-b451-ed6137a6fab7"
+  }
+}

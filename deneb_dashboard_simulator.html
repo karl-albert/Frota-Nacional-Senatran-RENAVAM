@@ -1,0 +1,2858 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador Deneb All-in-One - SENATRAN Frota Nacional</title>
+  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+  <style>
+    body {
+      background-color: #060A17;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #F8FAFC;
+    }
+    .header-bar {
+      width: 1560px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .badge {
+      background: rgba(0, 120, 212, 0.2);
+      border: 1px solid #0078D4;
+      color: #38BDF8;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    #vis {
+      width: 1560px;
+      height: 840px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+      border-radius: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header-bar">
+    <div>
+      <span class="badge">DENEB (VEGA V5) ENGINE • PREVIEW REAL-TIME</span>
+      <h2 style="margin: 6px 0 0 0; font-size: 18px;">Renderizador Direto do Arquivo deneb_dashboard_completo_all_in_one.json</h2>
+    </div>
+    <div style="font-size: 13px; color: #94A3B8;">
+      Resolução Nativa Power BI: <strong>1560 x 840 px</strong>
+    </div>
+  </div>
+
+  <div id="vis"></div>
+
+  <script>
+    const spec = {
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "Dashboard Frota Nacional Completo All-in-One (SENATRAN) - Deneb / Vega v5",
+  "width": 1560,
+  "height": 840,
+  "padding": 0,
+  "background": "transparent",
+  "usermeta": {
+    "deneb": {
+      "build": "1.7.0.0",
+      "metaVersion": 1,
+      "provider": "vega",
+      "providerVersion": "5.28.0"
+    },
+    "interactivity": {
+      "tooltip": true,
+      "contextMenu": true,
+      "selection": true,
+      "highlight": true,
+      "dataPointLimit": 500
+    },
+    "information": {
+      "name": "Dashboard SENATRAN Frota Nacional All-in-One",
+      "description": "Dashboard executivo integrado em um único visual Deneb com filtros dark, 6 KPIs, 2 tabelas e 2 curvas de Pareto",
+      "author": "Antigravity"
+    }
+  },
+  "signals": [
+    {
+      "name": "sel_year",
+      "value": "2026",
+      "on": [
+        {
+          "events": "@btn_year:click",
+          "update": "datum.val"
+        }
+      ]
+    },
+    {
+      "name": "sel_regiao",
+      "value": "TODAS",
+      "on": [
+        {
+          "events": "@btn_reg:click",
+          "update": "datum.val"
+        }
+      ]
+    },
+    {
+      "name": "sel_tipo",
+      "value": "TODOS",
+      "on": [
+        {
+          "events": "@btn_tipo:click",
+          "update": "datum.val"
+        }
+      ]
+    }
+  ],
+  "data": [
+    {
+      "name": "dataset"
+    },
+    {
+      "name": "filter_years",
+      "values": [
+        {
+          "val": "2026",
+          "label": "2026",
+          "c": 0,
+          "r": 0
+        },
+        {
+          "val": "2025",
+          "label": "2025",
+          "c": 1,
+          "r": 0
+        },
+        {
+          "val": "2024",
+          "label": "2024",
+          "c": 2,
+          "r": 0
+        },
+        {
+          "val": "2023",
+          "label": "2023",
+          "c": 0,
+          "r": 1
+        },
+        {
+          "val": "2022",
+          "label": "2022",
+          "c": 1,
+          "r": 1
+        },
+        {
+          "val": "2021",
+          "label": "2021",
+          "c": 2,
+          "r": 1
+        },
+        {
+          "val": "TODOS",
+          "label": "Todos",
+          "c": 0,
+          "r": 2,
+          "span": 3
+        }
+      ]
+    },
+    {
+      "name": "filter_regions",
+      "values": [
+        {
+          "val": "TODAS",
+          "label": "Todas Regiões",
+          "r": 0
+        },
+        {
+          "val": "SUDESTE",
+          "label": "Sudeste",
+          "r": 1
+        },
+        {
+          "val": "CENTRO OESTE",
+          "label": "Centro-Oeste",
+          "r": 2
+        },
+        {
+          "val": "NORDESTE",
+          "label": "Nordeste",
+          "r": 3
+        },
+        {
+          "val": "SUL",
+          "label": "Sul",
+          "r": 4
+        },
+        {
+          "val": "NORTE",
+          "label": "Norte",
+          "r": 5
+        }
+      ]
+    },
+    {
+      "name": "filter_types",
+      "values": [
+        {
+          "val": "TODOS",
+          "label": "Todos os Tipos",
+          "r": 0
+        },
+        {
+          "val": "Carro",
+          "label": "Carro",
+          "r": 1
+        },
+        {
+          "val": "Motocicleta",
+          "label": "Motocicleta",
+          "r": 2
+        },
+        {
+          "val": "Comercial Leve",
+          "label": "Comercial Leve",
+          "r": 3
+        },
+        {
+          "val": "Caminhão",
+          "label": "Caminhão",
+          "r": 4
+        },
+        {
+          "val": "Ônibus",
+          "label": "Ônibus",
+          "r": 5
+        },
+        {
+          "val": "Reboque",
+          "label": "Reboque",
+          "r": 6
+        }
+      ]
+    },
+    {
+      "name": "kpis_data",
+      "values": [
+        {
+          "id": 0,
+          "title": "Carros",
+          "val": "1,71 MM",
+          "badge": "48,1% do Total",
+          "sub": "Total Veículos Frota Nacional: 3,5 MM Unidades",
+          "pct": 0.481
+        },
+        {
+          "id": 1,
+          "title": "Motocicletas",
+          "val": "1,45 MM",
+          "badge": "40,9% do Total",
+          "sub": "Total Veículos Frota Nacional: 3,5 MM Unidades",
+          "pct": 0.409
+        },
+        {
+          "id": 2,
+          "title": "Comercial Leve",
+          "val": "341,7 Mil",
+          "badge": "9,6% do Total",
+          "sub": "Total Veículos Frota Nacional: 3,5 MM Unidades",
+          "pct": 0.096
+        },
+        {
+          "id": 3,
+          "title": "Reboques e S.Reboqs.",
+          "val": "176,5 Mil",
+          "badge": "5,0% do Total",
+          "sub": "Total Veículos Frota Nacional: 3,5 MM Unidades",
+          "pct": 0.05
+        },
+        {
+          "id": 4,
+          "title": "Caminhões",
+          "val": "43,9 Mil",
+          "badge": "1,2% do Total",
+          "sub": "Total Veículos Frota Nacional: 3,5 MM Unidades",
+          "pct": 0.012
+        },
+        {
+          "id": 5,
+          "title": "Ônibus",
+          "val": "2,02 Mil",
+          "badge": "0,1% do Total",
+          "sub": "Total Veículos Frota Nacional: 3,5 MM Unidades",
+          "pct": 0.001
+        }
+      ]
+    },
+    {
+      "name": "regioes_tabela",
+      "values": [
+        {
+          "regiao": "Sudeste",
+          "qtd": "1,05 MM",
+          "pct": "28,2%",
+          "r": 0
+        },
+        {
+          "regiao": "Centro Oeste",
+          "qtd": "979,1 Mil",
+          "pct": "26,2%",
+          "r": 1
+        },
+        {
+          "regiao": "Nordeste",
+          "qtd": "820,9 Mil",
+          "pct": "22,0%",
+          "r": 2
+        },
+        {
+          "regiao": "Sul",
+          "qtd": "611,5 Mil",
+          "pct": "16,4%",
+          "r": 3
+        },
+        {
+          "regiao": "Norte",
+          "qtd": "271,2 Mil",
+          "pct": "7,3%",
+          "r": 4
+        },
+        {
+          "regiao": "Total Brasil",
+          "qtd": "3,74 MM",
+          "pct": "100,0%",
+          "r": 5,
+          "is_total": true
+        }
+      ]
+    },
+    {
+      "name": "pareto_marcas",
+      "values": [
+        {
+          "marca": "HONDA",
+          "bar": 31.4,
+          "bar_txt": "31.4%",
+          "cum": 31,
+          "x": 0
+        },
+        {
+          "marca": "FIAT",
+          "bar": 10.5,
+          "bar_txt": "10.5%",
+          "cum": 42,
+          "x": 1
+        },
+        {
+          "marca": "VW",
+          "bar": 9.7,
+          "bar_txt": "9.7%",
+          "cum": 52,
+          "x": 2
+        },
+        {
+          "marca": "YAMAHA",
+          "bar": 5.8,
+          "bar_txt": "5.8%",
+          "cum": 57,
+          "x": 3
+        },
+        {
+          "marca": "CHEV",
+          "bar": 4.7,
+          "bar_txt": "4.7%",
+          "cum": 62,
+          "x": 4
+        },
+        {
+          "marca": "BYD",
+          "bar": 3.9,
+          "bar_txt": "3.9%",
+          "cum": 66,
+          "x": 5
+        },
+        {
+          "marca": "HYUNDAI",
+          "bar": 3.6,
+          "bar_txt": "3.6%",
+          "cum": 70,
+          "x": 6
+        },
+        {
+          "marca": "TOYOTA",
+          "bar": 2.9,
+          "bar_txt": "2.9%",
+          "cum": 73,
+          "x": 7
+        },
+        {
+          "marca": "MOTTU",
+          "bar": 2.3,
+          "bar_txt": "2.3%",
+          "cum": 75,
+          "x": 8
+        },
+        {
+          "marca": "JEEP",
+          "bar": 2.1,
+          "bar_txt": "2.1%",
+          "cum": 77,
+          "x": 9
+        },
+        {
+          "marca": "RENAULT",
+          "bar": 2,
+          "bar_txt": "2.0%",
+          "cum": 79,
+          "x": 10
+        },
+        {
+          "marca": "SHINERAY",
+          "bar": 2,
+          "bar_txt": "2.0%",
+          "cum": 81,
+          "x": 11
+        },
+        {
+          "marca": "CAOACHERY",
+          "bar": 1.5,
+          "bar_txt": "1.5%",
+          "cum": 83,
+          "x": 12
+        },
+        {
+          "marca": "NISSAN",
+          "bar": 1.3,
+          "bar_txt": "1.3%",
+          "cum": 84,
+          "x": 13
+        },
+        {
+          "marca": "GWM",
+          "bar": 1.2,
+          "bar_txt": "1.2%",
+          "cum": 85,
+          "x": 14
+        },
+        {
+          "marca": "OUTROS",
+          "bar": 15,
+          "bar_txt": "15.0%",
+          "cum": 100,
+          "x": 15
+        }
+      ]
+    },
+    {
+      "name": "pareto_combustivel",
+      "values": [
+        {
+          "comb": "FLEX",
+          "bar": 59.3,
+          "bar_txt": "59.3%",
+          "cum": 59,
+          "x": 0
+        },
+        {
+          "comb": "GASOLINA",
+          "bar": 24.9,
+          "bar_txt": "24.9%",
+          "cum": 84,
+          "x": 1
+        },
+        {
+          "comb": "DIESEL",
+          "bar": 5.9,
+          "bar_txt": "5.9%",
+          "cum": 90,
+          "x": 2
+        },
+        {
+          "comb": "ELÉTRICO",
+          "bar": 4.3,
+          "bar_txt": "4.3%",
+          "cum": 94,
+          "x": 3
+        },
+        {
+          "comb": "HÍBRIDO",
+          "bar": 3.2,
+          "bar_txt": "3.2%",
+          "cum": 97,
+          "x": 4
+        },
+        {
+          "comb": "HÍBRIDO PLUG-IN",
+          "bar": 2.5,
+          "bar_txt": "2.5%",
+          "cum": 100,
+          "x": 5
+        },
+        {
+          "comb": "SEM INFORMAÇÃO",
+          "bar": 0,
+          "bar_txt": "0.0%",
+          "cum": 100,
+          "x": 6
+        }
+      ]
+    },
+    {
+      "name": "eletrificacao_tabela",
+      "values": [
+        {
+          "regiao": "Sudeste",
+          "elet": "126,5 Mil",
+          "comb": "874 Mil",
+          "pct": "12,64%",
+          "r": 0
+        },
+        {
+          "regiao": "Centro Oeste",
+          "elet": "111,5 Mil",
+          "comb": "854 Mil",
+          "pct": "8,71%",
+          "r": 1
+        },
+        {
+          "regiao": "Nordeste",
+          "elet": "69,1 Mil",
+          "comb": "724 Mil",
+          "pct": "8,71%",
+          "r": 2
+        },
+        {
+          "regiao": "Sul",
+          "elet": "58,9 Mil",
+          "comb": "506 Mil",
+          "pct": "10,42%",
+          "r": 3
+        },
+        {
+          "regiao": "Norte",
+          "elet": "17,6 Mil",
+          "comb": "246 Mil",
+          "pct": "6,67%",
+          "r": 4
+        },
+        {
+          "regiao": "Total Brasil",
+          "elet": "353,6 Mil",
+          "comb": "3,2 MM",
+          "pct": "9,94%",
+          "r": 5,
+          "is_total": true
+        }
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "text",
+      "description": "Header Título Principal",
+      "encode": {
+        "enter": {
+          "x": {
+            "value": 0
+          },
+          "y": {
+            "value": 24
+          },
+          "text": {
+            "value": "SENATRAN FFN - Secretaria Nacional de Trânsito | Fotografia da Frota Nacional"
+          },
+          "fill": {
+            "value": "#FFFFFF"
+          },
+          "fontSize": {
+            "value": 20
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "font": {
+            "value": "Segoe UI, Arial, sans-serif"
+          }
+        }
+      }
+    },
+    {
+      "type": "group",
+      "description": "PAINEL DE FILTROS LATERAL ESQUERDA",
+      "encode": {
+        "enter": {
+          "x": {
+            "value": 0
+          },
+          "y": {
+            "value": 45
+          },
+          "width": {
+            "value": 220
+          },
+          "height": {
+            "value": 785
+          }
+        }
+      },
+      "marks": [
+        {
+          "type": "rect",
+          "encode": {
+            "enter": {
+              "x": {
+                "value": 0
+              },
+              "y": {
+                "value": 0
+              },
+              "width": {
+                "value": 220
+              },
+              "height": {
+                "value": 785
+              },
+              "fill": {
+                "value": "#07172A"
+              },
+              "stroke": {
+                "value": "#0078D4"
+              },
+              "strokeWidth": {
+                "value": 1.5
+              },
+              "cornerRadius": {
+                "value": 16
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "enter": {
+              "x": {
+                "value": 14
+              },
+              "y": {
+                "value": 22
+              },
+              "text": {
+                "value": "FILTROS EXECUTIVOS"
+              },
+              "fill": {
+                "value": "#FFFFFF"
+              },
+              "fontSize": {
+                "value": 12
+              },
+              "fontWeight": {
+                "value": "bold"
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              }
+            }
+          }
+        },
+        {
+          "type": "rect",
+          "encode": {
+            "enter": {
+              "x": {
+                "value": 14
+              },
+              "y": {
+                "value": 32
+              },
+              "width": {
+                "value": 192
+              },
+              "height": {
+                "value": 1
+              },
+              "fill": {
+                "value": "#1E2C5A"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "enter": {
+              "x": {
+                "value": 14
+              },
+              "y": {
+                "value": 50
+              },
+              "text": {
+                "value": "📅 ANO FABRICAÇÃO"
+              },
+              "fill": {
+                "value": "#38BDF8"
+              },
+              "fontSize": {
+                "value": 10
+              },
+              "fontWeight": {
+                "value": "bold"
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              }
+            }
+          }
+        },
+        {
+          "type": "rect",
+          "name": "btn_year",
+          "encode": {
+            "enter": {
+              "cornerRadius": {
+                "value": 6
+              },
+              "cursor": {
+                "value": "pointer"
+              }
+            },
+            "update": {
+              "x": {
+                "signal": "datum.span == 3 ? 14 : 14 + datum.c * 66"
+              },
+              "y": {
+                "signal": "60 + datum.r * 28"
+              },
+              "width": {
+                "signal": "datum.span == 3 ? 192 : 60"
+              },
+              "height": {
+                "value": 22
+              },
+              "fill": {
+                "signal": "datum.val == sel_year ? '#0078D4' : '#0E1A33'"
+              },
+              "stroke": {
+                "signal": "datum.val == sel_year ? '#38BDF8' : '#1E2C5A'"
+              },
+              "strokeWidth": {
+                "value": 1
+              }
+            }
+          },
+          "from": {
+            "data": "filter_years"
+          }
+        },
+        {
+          "type": "text",
+          "interactive": false,
+          "encode": {
+            "enter": {
+              "align": {
+                "value": "center"
+              },
+              "baseline": {
+                "value": "middle"
+              },
+              "fontSize": {
+                "value": 10
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              }
+            },
+            "update": {
+              "x": {
+                "signal": "datum.span == 3 ? 110 : 14 + datum.c * 66 + 30"
+              },
+              "y": {
+                "signal": "60 + datum.r * 28 + 11"
+              },
+              "text": {
+                "field": "label"
+              },
+              "fill": {
+                "signal": "datum.val == sel_year ? '#FFFFFF' : '#94A3B8'"
+              },
+              "fontWeight": {
+                "signal": "datum.val == sel_year ? 'bold' : 'normal'"
+              }
+            }
+          },
+          "from": {
+            "data": "filter_years"
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "enter": {
+              "x": {
+                "value": 14
+              },
+              "y": {
+                "value": 165
+              },
+              "text": {
+                "value": "📍 REGIÕES"
+              },
+              "fill": {
+                "value": "#38BDF8"
+              },
+              "fontSize": {
+                "value": 10
+              },
+              "fontWeight": {
+                "value": "bold"
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              }
+            }
+          }
+        },
+        {
+          "type": "rect",
+          "name": "btn_reg",
+          "encode": {
+            "enter": {
+              "cornerRadius": {
+                "value": 6
+              },
+              "cursor": {
+                "value": "pointer"
+              },
+              "width": {
+                "value": 192
+              },
+              "height": {
+                "value": 22
+              }
+            },
+            "update": {
+              "x": {
+                "value": 14
+              },
+              "y": {
+                "signal": "176 + datum.r * 26"
+              },
+              "fill": {
+                "signal": "datum.val == sel_regiao ? '#0078D4' : '#0E1A33'"
+              },
+              "stroke": {
+                "signal": "datum.val == sel_regiao ? '#38BDF8' : '#1E2C5A'"
+              },
+              "strokeWidth": {
+                "value": 1
+              }
+            }
+          },
+          "from": {
+            "data": "filter_regions"
+          }
+        },
+        {
+          "type": "text",
+          "interactive": false,
+          "encode": {
+            "enter": {
+              "align": {
+                "value": "center"
+              },
+              "baseline": {
+                "value": "middle"
+              },
+              "fontSize": {
+                "value": 10
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              }
+            },
+            "update": {
+              "x": {
+                "value": 110
+              },
+              "y": {
+                "signal": "176 + datum.r * 26 + 11"
+              },
+              "text": {
+                "field": "label"
+              },
+              "fill": {
+                "signal": "datum.val == sel_regiao ? '#FFFFFF' : '#94A3B8'"
+              },
+              "fontWeight": {
+                "signal": "datum.val == sel_regiao ? 'bold' : 'normal'"
+              }
+            }
+          },
+          "from": {
+            "data": "filter_regions"
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "enter": {
+              "x": {
+                "value": 14
+              },
+              "y": {
+                "value": 355
+              },
+              "text": {
+                "value": "🚗 TIPO VEÍCULO"
+              },
+              "fill": {
+                "value": "#38BDF8"
+              },
+              "fontSize": {
+                "value": 10
+              },
+              "fontWeight": {
+                "value": "bold"
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              }
+            }
+          }
+        },
+        {
+          "type": "rect",
+          "name": "btn_tipo",
+          "encode": {
+            "enter": {
+              "cornerRadius": {
+                "value": 6
+              },
+              "cursor": {
+                "value": "pointer"
+              },
+              "width": {
+                "value": 192
+              },
+              "height": {
+                "value": 22
+              }
+            },
+            "update": {
+              "x": {
+                "value": 14
+              },
+              "y": {
+                "signal": "366 + datum.r * 26"
+              },
+              "fill": {
+                "signal": "datum.val == sel_tipo ? '#0078D4' : '#0E1A33'"
+              },
+              "stroke": {
+                "signal": "datum.val == sel_tipo ? '#38BDF8' : '#1E2C5A'"
+              },
+              "strokeWidth": {
+                "value": 1
+              }
+            }
+          },
+          "from": {
+            "data": "filter_types"
+          }
+        },
+        {
+          "type": "text",
+          "interactive": false,
+          "encode": {
+            "enter": {
+              "align": {
+                "value": "center"
+              },
+              "baseline": {
+                "value": "middle"
+              },
+              "fontSize": {
+                "value": 10
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              }
+            },
+            "update": {
+              "x": {
+                "value": 110
+              },
+              "y": {
+                "signal": "366 + datum.r * 26 + 11"
+              },
+              "text": {
+                "field": "label"
+              },
+              "fill": {
+                "signal": "datum.val == sel_tipo ? '#FFFFFF' : '#94A3B8'"
+              },
+              "fontWeight": {
+                "signal": "datum.val == sel_tipo ? 'bold' : 'normal'"
+              }
+            }
+          },
+          "from": {
+            "data": "filter_types"
+          }
+        },
+        {
+          "type": "rect",
+          "encode": {
+            "enter": {
+              "x": {
+                "value": 14
+              },
+              "y": {
+                "value": 690
+              },
+              "width": {
+                "value": 192
+              },
+              "height": {
+                "value": 80
+              },
+              "fill": {
+                "value": "#0A1326"
+              },
+              "stroke": {
+                "value": "#1E2C5A"
+              },
+              "strokeWidth": {
+                "value": 1
+              },
+              "cornerRadius": {
+                "value": 8
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "enter": {
+              "x": {
+                "value": 22
+              },
+              "y": {
+                "value": 708
+              },
+              "text": {
+                "value": "Filtros Ativos:"
+              },
+              "fill": {
+                "value": "#94A3B8"
+              },
+              "fontSize": {
+                "value": 9
+              },
+              "fontWeight": {
+                "value": "bold"
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "enter": {
+              "x": {
+                "value": 22
+              },
+              "y": {
+                "value": 728
+              },
+              "fontSize": {
+                "value": 10
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              }
+            },
+            "update": {
+              "text": {
+                "signal": "'Ano: ' + sel_year"
+              },
+              "fill": {
+                "value": "#38BDF8"
+              },
+              "fontWeight": {
+                "value": "bold"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "enter": {
+              "x": {
+                "value": 22
+              },
+              "y": {
+                "value": 748
+              },
+              "fontSize": {
+                "value": 9.5
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              }
+            },
+            "update": {
+              "text": {
+                "signal": "sel_regiao + ' • ' + sel_tipo"
+              },
+              "fill": {
+                "value": "#FBBF24"
+              },
+              "fontWeight": {
+                "value": "bold"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "enter": {
+          "cornerRadius": {
+            "value": 16
+          },
+          "fill": {
+            "value": "#07172A"
+          },
+          "stroke": {
+            "value": "#0078D4"
+          },
+          "strokeWidth": {
+            "value": 1.5
+          }
+        },
+        "update": {
+          "x": {
+            "signal": "235 + datum.id * 221"
+          },
+          "y": {
+            "value": 45
+          },
+          "width": {
+            "value": 210
+          },
+          "height": {
+            "value": 115
+          }
+        }
+      },
+      "from": {
+        "data": "kpis_data"
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "enter": {
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "top"
+          },
+          "fill": {
+            "value": "#FFFFFF"
+          },
+          "fontSize": {
+            "value": 13
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "font": {
+            "value": "Segoe UI, Arial, sans-serif"
+          }
+        },
+        "update": {
+          "x": {
+            "signal": "235 + datum.id * 221 + 14"
+          },
+          "y": {
+            "value": 57
+          },
+          "text": {
+            "field": "title"
+          }
+        }
+      },
+      "from": {
+        "data": "kpis_data"
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "enter": {
+          "cornerRadius": {
+            "value": 8
+          },
+          "stroke": {
+            "value": "#A16207"
+          },
+          "strokeWidth": {
+            "value": 1.2
+          },
+          "fill": {
+            "value": "rgba(202, 138, 4, 0.12)"
+          },
+          "height": {
+            "value": 18
+          }
+        },
+        "update": {
+          "x": {
+            "signal": "235 + datum.id * 221 + 120"
+          },
+          "y": {
+            "value": 55
+          },
+          "width": {
+            "value": 80
+          }
+        }
+      },
+      "from": {
+        "data": "kpis_data"
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "enter": {
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fill": {
+            "value": "#FBBF24"
+          },
+          "fontSize": {
+            "value": 9
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "font": {
+            "value": "Segoe UI, Arial, sans-serif"
+          }
+        },
+        "update": {
+          "x": {
+            "signal": "235 + datum.id * 221 + 160"
+          },
+          "y": {
+            "value": 64
+          },
+          "text": {
+            "field": "badge"
+          }
+        }
+      },
+      "from": {
+        "data": "kpis_data"
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "enter": {
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "top"
+          },
+          "fill": {
+            "value": "#FFFFFF"
+          },
+          "fontSize": {
+            "value": 23
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "font": {
+            "value": "Segoe UI, Arial, sans-serif"
+          }
+        },
+        "update": {
+          "x": {
+            "signal": "235 + datum.id * 221 + 14"
+          },
+          "y": {
+            "value": 78
+          },
+          "text": {
+            "field": "val"
+          }
+        }
+      },
+      "from": {
+        "data": "kpis_data"
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "enter": {
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "top"
+          },
+          "fill": {
+            "value": "#94A3B8"
+          },
+          "fontSize": {
+            "value": 8.5
+          },
+          "font": {
+            "value": "Segoe UI, Arial, sans-serif"
+          }
+        },
+        "update": {
+          "x": {
+            "signal": "235 + datum.id * 221 + 14"
+          },
+          "y": {
+            "value": 110
+          },
+          "text": {
+            "field": "sub"
+          }
+        }
+      },
+      "from": {
+        "data": "kpis_data"
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "enter": {
+          "cornerRadius": {
+            "value": 2
+          },
+          "fill": {
+            "value": "#1E2C5A"
+          },
+          "height": {
+            "value": 4
+          }
+        },
+        "update": {
+          "x": {
+            "signal": "235 + datum.id * 221 + 14"
+          },
+          "y": {
+            "value": 138
+          },
+          "width": {
+            "value": 182
+          }
+        }
+      },
+      "from": {
+        "data": "kpis_data"
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "enter": {
+          "cornerRadius": {
+            "value": 2
+          },
+          "fill": {
+            "value": "#F59E0B"
+          },
+          "height": {
+            "value": 4
+          }
+        },
+        "update": {
+          "x": {
+            "signal": "235 + datum.id * 221 + 14"
+          },
+          "y": {
+            "value": 138
+          },
+          "width": {
+            "signal": "182 * datum.pct"
+          }
+        }
+      },
+      "from": {
+        "data": "kpis_data"
+      }
+    },
+    {
+      "type": "group",
+      "description": "QUADRO DESEMPENHO POR REGIÕES",
+      "encode": {
+        "enter": {
+          "x": {
+            "value": 235
+          },
+          "y": {
+            "value": 175
+          },
+          "width": {
+            "value": 370
+          },
+          "height": {
+            "value": 320
+          }
+        }
+      },
+      "marks": [
+        {
+          "type": "rect",
+          "encode": {
+            "enter": {
+              "x": {
+                "value": 0
+              },
+              "y": {
+                "value": 0
+              },
+              "width": {
+                "value": 370
+              },
+              "height": {
+                "value": 320
+              },
+              "fill": {
+                "value": "#07172A"
+              },
+              "stroke": {
+                "value": "#0078D4"
+              },
+              "strokeWidth": {
+                "value": 1.5
+              },
+              "cornerRadius": {
+                "value": 16
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "enter": {
+              "x": {
+                "value": 16
+              },
+              "y": {
+                "value": 22
+              },
+              "text": {
+                "value": "Desempenho por Regiões"
+              },
+              "fill": {
+                "value": "#FFFFFF"
+              },
+              "fontSize": {
+                "value": 14
+              },
+              "fontWeight": {
+                "value": "bold"
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "enter": {
+              "x": {
+                "value": 16
+              },
+              "y": {
+                "value": 38
+              },
+              "text": {
+                "value": "Qtda de Veículos no YTDA • Fotografia da Frota Nacional"
+              },
+              "fill": {
+                "value": "#94A3B8"
+              },
+              "fontSize": {
+                "value": 9
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "enter": {
+              "x": {
+                "value": 16
+              },
+              "y": {
+                "value": 64
+              },
+              "text": {
+                "value": "REGIÃO"
+              },
+              "fill": {
+                "value": "#94A3B8"
+              },
+              "fontSize": {
+                "value": 9.5
+              },
+              "fontWeight": {
+                "value": "bold"
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "enter": {
+              "x": {
+                "value": 210
+              },
+              "y": {
+                "value": 64
+              },
+              "align": {
+                "value": "right"
+              },
+              "text": {
+                "value": "QTDA YTDA"
+              },
+              "fill": {
+                "value": "#94A3B8"
+              },
+              "fontSize": {
+                "value": 9.5
+              },
+              "fontWeight": {
+                "value": "bold"
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "enter": {
+              "x": {
+                "value": 354
+              },
+              "y": {
+                "value": 64
+              },
+              "align": {
+                "value": "right"
+              },
+              "text": {
+                "value": "% IMPORTÂNCIA DO TOTAL"
+              },
+              "fill": {
+                "value": "#94A3B8"
+              },
+              "fontSize": {
+                "value": 9.5
+              },
+              "fontWeight": {
+                "value": "bold"
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              }
+            }
+          }
+        },
+        {
+          "type": "rect",
+          "encode": {
+            "enter": {
+              "x": {
+                "value": 16
+              },
+              "y": {
+                "value": 72
+              },
+              "width": {
+                "value": 338
+              },
+              "height": {
+                "value": 1
+              },
+              "fill": {
+                "value": "#1E2C5A"
+              }
+            }
+          }
+        },
+        {
+          "type": "rect",
+          "encode": {
+            "enter": {
+              "cornerRadius": {
+                "value": 4
+              }
+            },
+            "update": {
+              "x": {
+                "value": 16
+              },
+              "y": {
+                "signal": "80 + datum.r * 38"
+              },
+              "width": {
+                "value": 338
+              },
+              "height": {
+                "value": 30
+              },
+              "fill": {
+                "signal": "datum.is_total ? '#0E1A33' : 'transparent'"
+              },
+              "stroke": {
+                "signal": "datum.is_total ? '#0078D4' : 'transparent'"
+              },
+              "strokeWidth": {
+                "value": 1
+              }
+            }
+          },
+          "from": {
+            "data": "regioes_tabela"
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "enter": {
+              "align": {
+                "value": "left"
+              },
+              "baseline": {
+                "value": "middle"
+              },
+              "fontSize": {
+                "value": 11.5
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              }
+            },
+            "update": {
+              "x": {
+                "value": 24
+              },
+              "y": {
+                "signal": "80 + datum.r * 38 + 15"
+              },
+              "text": {
+                "field": "regiao"
+              },
+              "fill": {
+                "signal": "datum.is_total ? '#38BDF8' : '#F8FAFC'"
+              },
+              "fontWeight": {
+                "signal": "datum.is_total ? 'bold' : 'normal'"
+              }
+            }
+          },
+          "from": {
+            "data": "regioes_tabela"
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "enter": {
+              "align": {
+                "value": "right"
+              },
+              "baseline": {
+                "value": "middle"
+              },
+              "fontSize": {
+                "value": 11.5
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              }
+            },
+            "update": {
+              "x": {
+                "value": 210
+              },
+              "y": {
+                "signal": "80 + datum.r * 38 + 15"
+              },
+              "text": {
+                "field": "qtd"
+              },
+              "fill": {
+                "signal": "datum.is_total ? '#38BDF8' : '#F8FAFC'"
+              },
+              "fontWeight": {
+                "signal": "datum.is_total ? 'bold' : 'normal'"
+              }
+            }
+          },
+          "from": {
+            "data": "regioes_tabela"
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "enter": {
+              "align": {
+                "value": "right"
+              },
+              "baseline": {
+                "value": "middle"
+              },
+              "fontSize": {
+                "value": 11.5
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              }
+            },
+            "update": {
+              "x": {
+                "value": 346
+              },
+              "y": {
+                "signal": "80 + datum.r * 38 + 15"
+              },
+              "text": {
+                "field": "pct"
+              },
+              "fill": {
+                "signal": "datum.is_total ? '#FBBF24' : '#F8FAFC'"
+              },
+              "fontWeight": {
+                "value": "bold"
+              }
+            }
+          },
+          "from": {
+            "data": "regioes_tabela"
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "description": "CURVA DE PARETO DAS MARCAS",
+      "encode": {
+        "enter": {
+          "x": {
+            "value": 620
+          },
+          "y": {
+            "value": 175
+          },
+          "width": {
+            "value": 940
+          },
+          "height": {
+            "value": 320
+          }
+        }
+      },
+      "marks": [
+        {
+          "type": "rect",
+          "encode": {
+            "enter": {
+              "x": {
+                "value": 0
+              },
+              "y": {
+                "value": 0
+              },
+              "width": {
+                "value": 940
+              },
+              "height": {
+                "value": 320
+              },
+              "fill": {
+                "value": "#07172A"
+              },
+              "stroke": {
+                "value": "#0078D4"
+              },
+              "strokeWidth": {
+                "value": 1.5
+              },
+              "cornerRadius": {
+                "value": 16
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "enter": {
+              "x": {
+                "value": 18
+              },
+              "y": {
+                "value": 22
+              },
+              "text": {
+                "value": "Curva de Pareto das Marcas"
+              },
+              "fill": {
+                "value": "#FFFFFF"
+              },
+              "fontSize": {
+                "value": 14
+              },
+              "fontWeight": {
+                "value": "bold"
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "enter": {
+              "x": {
+                "value": 18
+              },
+              "y": {
+                "value": 38
+              },
+              "text": {
+                "value": "Qtda de Veículos no YTDA • Fotografia da Frota Nacional"
+              },
+              "fill": {
+                "value": "#94A3B8"
+              },
+              "fontSize": {
+                "value": 9
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              }
+            }
+          }
+        },
+        {
+          "type": "rect",
+          "encode": {
+            "enter": {
+              "cornerRadiusTopLeft": {
+                "value": 4
+              },
+              "cornerRadiusTopRight": {
+                "value": 4
+              },
+              "fill": {
+                "value": "#1D4ED8"
+              },
+              "stroke": {
+                "value": "#38BDF8"
+              },
+              "strokeWidth": {
+                "value": 1
+              }
+            },
+            "update": {
+              "x": {
+                "signal": "40 + datum.x * 54"
+              },
+              "y": {
+                "signal": "270 - datum.bar * 5.2"
+              },
+              "width": {
+                "value": 36
+              },
+              "height": {
+                "signal": "datum.bar * 5.2"
+              }
+            }
+          },
+          "from": {
+            "data": "pareto_marcas"
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "enter": {
+              "align": {
+                "value": "center"
+              },
+              "baseline": {
+                "value": "bottom"
+              },
+              "fontSize": {
+                "value": 9
+              },
+              "fill": {
+                "value": "#38BDF8"
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              }
+            },
+            "update": {
+              "x": {
+                "signal": "40 + datum.x * 54 + 18"
+              },
+              "y": {
+                "signal": "265 - datum.bar * 5.2"
+              },
+              "text": {
+                "field": "bar_txt"
+              }
+            }
+          },
+          "from": {
+            "data": "pareto_marcas"
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "enter": {
+              "align": {
+                "value": "center"
+              },
+              "baseline": {
+                "value": "top"
+              },
+              "fontSize": {
+                "value": 8.5
+              },
+              "fill": {
+                "value": "#94A3B8"
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              }
+            },
+            "update": {
+              "x": {
+                "signal": "40 + datum.x * 54 + 18"
+              },
+              "y": {
+                "value": 278
+              },
+              "text": {
+                "field": "marca"
+              }
+            }
+          },
+          "from": {
+            "data": "pareto_marcas"
+          }
+        },
+        {
+          "type": "line",
+          "from": {
+            "data": "pareto_marcas"
+          },
+          "encode": {
+            "enter": {
+              "stroke": {
+                "value": "#F59E0B"
+              },
+              "strokeWidth": {
+                "value": 2.5
+              }
+            },
+            "update": {
+              "x": {
+                "signal": "40 + datum.x * 54 + 18"
+              },
+              "y": {
+                "signal": "260 - (datum.cum * 1.8)"
+              }
+            }
+          }
+        },
+        {
+          "type": "symbol",
+          "from": {
+            "data": "pareto_marcas"
+          },
+          "encode": {
+            "enter": {
+              "size": {
+                "value": 40
+              },
+              "fill": {
+                "value": "#F59E0B"
+              },
+              "stroke": {
+                "value": "#FFFFFF"
+              },
+              "strokeWidth": {
+                "value": 1.5
+              }
+            },
+            "update": {
+              "x": {
+                "signal": "40 + datum.x * 54 + 18"
+              },
+              "y": {
+                "signal": "260 - (datum.cum * 1.8)"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "from": {
+            "data": "pareto_marcas"
+          },
+          "encode": {
+            "enter": {
+              "align": {
+                "value": "center"
+              },
+              "baseline": {
+                "value": "bottom"
+              },
+              "fontSize": {
+                "value": 9
+              },
+              "fill": {
+                "value": "#FBBF24"
+              },
+              "fontWeight": {
+                "value": "bold"
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              }
+            },
+            "update": {
+              "x": {
+                "signal": "40 + datum.x * 54 + 18"
+              },
+              "y": {
+                "signal": "252 - (datum.cum * 1.8)"
+              },
+              "text": {
+                "signal": "datum.cum + '%'"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "description": "CURVA DE PARETO DOS COMBUSTÍVEIS",
+      "encode": {
+        "enter": {
+          "x": {
+            "value": 235
+          },
+          "y": {
+            "value": 510
+          },
+          "width": {
+            "value": 720
+          },
+          "height": {
+            "value": 320
+          }
+        }
+      },
+      "marks": [
+        {
+          "type": "rect",
+          "encode": {
+            "enter": {
+              "x": {
+                "value": 0
+              },
+              "y": {
+                "value": 0
+              },
+              "width": {
+                "value": 720
+              },
+              "height": {
+                "value": 320
+              },
+              "fill": {
+                "value": "#07172A"
+              },
+              "stroke": {
+                "value": "#0078D4"
+              },
+              "strokeWidth": {
+                "value": 1.5
+              },
+              "cornerRadius": {
+                "value": 16
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "enter": {
+              "x": {
+                "value": 18
+              },
+              "y": {
+                "value": 22
+              },
+              "text": {
+                "value": "Curva de Pareto dos Combustíveis"
+              },
+              "fill": {
+                "value": "#FFFFFF"
+              },
+              "fontSize": {
+                "value": 14
+              },
+              "fontWeight": {
+                "value": "bold"
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "enter": {
+              "x": {
+                "value": 18
+              },
+              "y": {
+                "value": 38
+              },
+              "text": {
+                "value": "Qtda de Veículos no YTDA • Fotografia da Frota Atual"
+              },
+              "fill": {
+                "value": "#94A3B8"
+              },
+              "fontSize": {
+                "value": 9
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              }
+            }
+          }
+        },
+        {
+          "type": "rect",
+          "encode": {
+            "enter": {
+              "cornerRadiusTopLeft": {
+                "value": 4
+              },
+              "cornerRadiusTopRight": {
+                "value": 4
+              },
+              "fill": {
+                "value": "#1D4ED8"
+              },
+              "stroke": {
+                "value": "#38BDF8"
+              },
+              "strokeWidth": {
+                "value": 1
+              }
+            },
+            "update": {
+              "x": {
+                "signal": "45 + datum.x * 95"
+              },
+              "y": {
+                "signal": "270 - datum.bar * 2.8"
+              },
+              "width": {
+                "value": 52
+              },
+              "height": {
+                "signal": "datum.bar * 2.8"
+              }
+            }
+          },
+          "from": {
+            "data": "pareto_combustivel"
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "enter": {
+              "align": {
+                "value": "center"
+              },
+              "baseline": {
+                "value": "bottom"
+              },
+              "fontSize": {
+                "value": 9.5
+              },
+              "fill": {
+                "value": "#38BDF8"
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              }
+            },
+            "update": {
+              "x": {
+                "signal": "45 + datum.x * 95 + 26"
+              },
+              "y": {
+                "signal": "265 - datum.bar * 2.8"
+              },
+              "text": {
+                "field": "bar_txt"
+              }
+            }
+          },
+          "from": {
+            "data": "pareto_combustivel"
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "enter": {
+              "align": {
+                "value": "center"
+              },
+              "baseline": {
+                "value": "top"
+              },
+              "fontSize": {
+                "value": 8.5
+              },
+              "fill": {
+                "value": "#94A3B8"
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              }
+            },
+            "update": {
+              "x": {
+                "signal": "45 + datum.x * 95 + 26"
+              },
+              "y": {
+                "value": 278
+              },
+              "text": {
+                "field": "comb"
+              }
+            }
+          },
+          "from": {
+            "data": "pareto_combustivel"
+          }
+        },
+        {
+          "type": "line",
+          "from": {
+            "data": "pareto_combustivel"
+          },
+          "encode": {
+            "enter": {
+              "stroke": {
+                "value": "#F59E0B"
+              },
+              "strokeWidth": {
+                "value": 2.5
+              }
+            },
+            "update": {
+              "x": {
+                "signal": "45 + datum.x * 95 + 26"
+              },
+              "y": {
+                "signal": "260 - (datum.cum * 1.8)"
+              }
+            }
+          }
+        },
+        {
+          "type": "symbol",
+          "from": {
+            "data": "pareto_combustivel"
+          },
+          "encode": {
+            "enter": {
+              "size": {
+                "value": 40
+              },
+              "fill": {
+                "value": "#F59E0B"
+              },
+              "stroke": {
+                "value": "#FFFFFF"
+              },
+              "strokeWidth": {
+                "value": 1.5
+              }
+            },
+            "update": {
+              "x": {
+                "signal": "45 + datum.x * 95 + 26"
+              },
+              "y": {
+                "signal": "260 - (datum.cum * 1.8)"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "from": {
+            "data": "pareto_combustivel"
+          },
+          "encode": {
+            "enter": {
+              "align": {
+                "value": "center"
+              },
+              "baseline": {
+                "value": "bottom"
+              },
+              "fontSize": {
+                "value": 9
+              },
+              "fill": {
+                "value": "#FBBF24"
+              },
+              "fontWeight": {
+                "value": "bold"
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              }
+            },
+            "update": {
+              "x": {
+                "signal": "45 + datum.x * 95 + 26"
+              },
+              "y": {
+                "signal": "252 - (datum.cum * 1.8)"
+              },
+              "text": {
+                "signal": "datum.cum + '%'"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "description": "PAINEL DE ELETRIFICAÇÃO NACIONAL",
+      "encode": {
+        "enter": {
+          "x": {
+            "value": 970
+          },
+          "y": {
+            "value": 510
+          },
+          "width": {
+            "value": 590
+          },
+          "height": {
+            "value": 320
+          }
+        }
+      },
+      "marks": [
+        {
+          "type": "rect",
+          "encode": {
+            "enter": {
+              "x": {
+                "value": 0
+              },
+              "y": {
+                "value": 0
+              },
+              "width": {
+                "value": 590
+              },
+              "height": {
+                "value": 320
+              },
+              "fill": {
+                "value": "#07172A"
+              },
+              "stroke": {
+                "value": "#0078D4"
+              },
+              "strokeWidth": {
+                "value": 1.5
+              },
+              "cornerRadius": {
+                "value": 16
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "enter": {
+              "x": {
+                "value": 18
+              },
+              "y": {
+                "value": 22
+              },
+              "text": {
+                "value": "Painel de Eletrificação Nacional"
+              },
+              "fill": {
+                "value": "#FFFFFF"
+              },
+              "fontSize": {
+                "value": 14
+              },
+              "fontWeight": {
+                "value": "bold"
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "enter": {
+              "x": {
+                "value": 18
+              },
+              "y": {
+                "value": 38
+              },
+              "text": {
+                "value": "Elétricos vs Combustão - Taxa de Eletrificação no YTDA"
+              },
+              "fill": {
+                "value": "#94A3B8"
+              },
+              "fontSize": {
+                "value": 9
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "enter": {
+              "x": {
+                "value": 20
+              },
+              "y": {
+                "value": 64
+              },
+              "text": {
+                "value": "REGIÃO"
+              },
+              "fill": {
+                "value": "#94A3B8"
+              },
+              "fontSize": {
+                "value": 9
+              },
+              "fontWeight": {
+                "value": "bold"
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "enter": {
+              "x": {
+                "value": 220
+              },
+              "y": {
+                "value": 64
+              },
+              "align": {
+                "value": "right"
+              },
+              "text": {
+                "value": "QTDA ELETR."
+              },
+              "fill": {
+                "value": "#94A3B8"
+              },
+              "fontSize": {
+                "value": 9
+              },
+              "fontWeight": {
+                "value": "bold"
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "enter": {
+              "x": {
+                "value": 390
+              },
+              "y": {
+                "value": 64
+              },
+              "align": {
+                "value": "right"
+              },
+              "text": {
+                "value": "QTDA COMBUST."
+              },
+              "fill": {
+                "value": "#94A3B8"
+              },
+              "fontSize": {
+                "value": 9
+              },
+              "fontWeight": {
+                "value": "bold"
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "enter": {
+              "x": {
+                "value": 560
+              },
+              "y": {
+                "value": 64
+              },
+              "align": {
+                "value": "right"
+              },
+              "text": {
+                "value": "% ELETR."
+              },
+              "fill": {
+                "value": "#94A3B8"
+              },
+              "fontSize": {
+                "value": 9
+              },
+              "fontWeight": {
+                "value": "bold"
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              }
+            }
+          }
+        },
+        {
+          "type": "rect",
+          "encode": {
+            "enter": {
+              "x": {
+                "value": 18
+              },
+              "y": {
+                "value": 72
+              },
+              "width": {
+                "value": 554
+              },
+              "height": {
+                "value": 1
+              },
+              "fill": {
+                "value": "#1E2C5A"
+              }
+            }
+          }
+        },
+        {
+          "type": "rect",
+          "encode": {
+            "enter": {
+              "cornerRadius": {
+                "value": 4
+              }
+            },
+            "update": {
+              "x": {
+                "value": 18
+              },
+              "y": {
+                "signal": "80 + datum.r * 38"
+              },
+              "width": {
+                "value": 554
+              },
+              "height": {
+                "value": 30
+              },
+              "fill": {
+                "signal": "datum.is_total ? '#0E1A33' : 'transparent'"
+              },
+              "stroke": {
+                "signal": "datum.is_total ? '#0078D4' : 'transparent'"
+              },
+              "strokeWidth": {
+                "value": 1
+              }
+            }
+          },
+          "from": {
+            "data": "eletrificacao_tabela"
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "enter": {
+              "align": {
+                "value": "left"
+              },
+              "baseline": {
+                "value": "middle"
+              },
+              "fontSize": {
+                "value": 11
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              }
+            },
+            "update": {
+              "x": {
+                "value": 26
+              },
+              "y": {
+                "signal": "80 + datum.r * 38 + 15"
+              },
+              "text": {
+                "field": "regiao"
+              },
+              "fill": {
+                "signal": "datum.is_total ? '#38BDF8' : '#F8FAFC'"
+              },
+              "fontWeight": {
+                "signal": "datum.is_total ? 'bold' : 'normal'"
+              }
+            }
+          },
+          "from": {
+            "data": "eletrificacao_tabela"
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "enter": {
+              "align": {
+                "value": "right"
+              },
+              "baseline": {
+                "value": "middle"
+              },
+              "fontSize": {
+                "value": 11
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              }
+            },
+            "update": {
+              "x": {
+                "value": 220
+              },
+              "y": {
+                "signal": "80 + datum.r * 38 + 15"
+              },
+              "text": {
+                "field": "elet"
+              },
+              "fill": {
+                "signal": "datum.is_total ? '#38BDF8' : '#38BDF8'"
+              },
+              "fontWeight": {
+                "signal": "datum.is_total ? 'bold' : 'normal'"
+              }
+            }
+          },
+          "from": {
+            "data": "eletrificacao_tabela"
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "enter": {
+              "align": {
+                "value": "right"
+              },
+              "baseline": {
+                "value": "middle"
+              },
+              "fontSize": {
+                "value": 11
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              }
+            },
+            "update": {
+              "x": {
+                "value": 390
+              },
+              "y": {
+                "signal": "80 + datum.r * 38 + 15"
+              },
+              "text": {
+                "field": "comb"
+              },
+              "fill": {
+                "signal": "datum.is_total ? '#38BDF8' : '#94A3B8'"
+              },
+              "fontWeight": {
+                "signal": "datum.is_total ? 'bold' : 'normal'"
+              }
+            }
+          },
+          "from": {
+            "data": "eletrificacao_tabela"
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "enter": {
+              "align": {
+                "value": "right"
+              },
+              "baseline": {
+                "value": "middle"
+              },
+              "fontSize": {
+                "value": 11
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              }
+            },
+            "update": {
+              "x": {
+                "value": 550
+              },
+              "y": {
+                "signal": "80 + datum.r * 38 + 15"
+              },
+              "text": {
+                "field": "pct"
+              },
+              "fill": {
+                "signal": "datum.is_total ? '#FBBF24' : '#10B981'"
+              },
+              "fontWeight": {
+                "value": "bold"
+              }
+            }
+          },
+          "from": {
+            "data": "eletrificacao_tabela"
+          }
+        }
+      ]
+    }
+  ]
+};
+    vegaEmbed('#vis', spec, { renderer: 'svg', actions: false }).catch(console.error);
+  </script>
+</body>
+</html>

@@ -1,0 +1,335 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "usermeta": {
+    "deneb": {
+      "build": "",
+      "metaVersion": 1,
+      "provider": "vegaLite",
+      "providerVersion": "5.20.1"
+    },
+    "interactivity": {
+      "tooltip": true,
+      "contextMenu": true,
+      "selection": false,
+      "dataPointLimit": 50
+    },
+    "information": {
+      "name": "Curva de Pareto dos Combustíveis",
+      "description": "Pareto chart for fuel quantities (100% da frota; Não se Aplica em 'Ñ se Aplicam' ao final)",
+      "author": "Antigravity"
+    },
+    "dataset": [
+      { "key": "__0__", "name": "Tipo de Combustível", "description": "", "kind": "column", "type": "text" },
+      { "key": "__1__", "name": "Qtd_Veiculos", "description": "", "kind": "measure", "type": "numeric" }
+    ]
+  },
+  "width": "container",
+  "height": 296,
+  "padding": 0,
+  "background": "transparent",
+  "view": {
+    "fill": "#07172A",
+    "stroke": "#0078D4",
+    "strokeWidth": 1.5,
+    "cornerRadius": 16
+  },
+  "config": {
+    "font": "Segoe UI, Arial, sans-serif"
+  },
+  "layer": [
+    {
+      "description": "1. Cabeçalho Estático - Título",
+      "data": { "values": [{}] },
+      "mark": {
+        "type": "text",
+        "text": "Curva de Pareto dos Combustíveis",
+        "align": "left",
+        "baseline": "top",
+        "color": "#FFFFFF",
+        "fontSize": 18,
+        "fontWeight": "bold",
+        "font": "Segoe UI, Arial, sans-serif"
+      },
+      "encoding": {
+        "x": { "value": 18 },
+        "y": { "value": 14 }
+      }
+    },
+    {
+      "description": "1. Cabeçalho Estático - Subtítulo",
+      "data": { "values": [{}] },
+      "mark": {
+        "type": "text",
+        "text": "Qtda de Veiculos no YTDA • Fotografia da Frota Atual",
+        "align": "left",
+        "baseline": "top",
+        "color": "#94A3B8",
+        "fontSize": 14,
+        "fontWeight": "normal",
+        "font": "Segoe UI, Arial, sans-serif"
+      },
+      "encoding": {
+        "x": { "value": 18 },
+        "y": { "value": 38 }
+      }
+    },
+    {
+      "description": "2. Camada dos Dados (Barras, Linha e Nomes)",
+      "data": { "name": "dataset" },
+      "transform": [
+        {
+          "calculate": "isValid(datum['Tipo de Combustível']) ? trim(toString(datum['Tipo de Combustível'])) : (isValid(datum['Tipo de Combustivel']) ? trim(toString(datum['Tipo de Combustivel'])) : (isValid(datum['Modelos e Combustíveis[Tipo de Combustível]']) ? trim(toString(datum['Modelos e Combustíveis[Tipo de Combustível]'])) : (isValid(datum['Combustiveis Grupos']) ? trim(toString(datum['Combustiveis Grupos'])) : (isValid(datum['Combustível Grupos']) ? trim(toString(datum['Combustível Grupos'])) : (isValid(datum['Combustivel']) ? trim(toString(datum['Combustivel'])) : '')))))",
+          "as": "raw_comb_orig"
+        },
+        {
+          "calculate": "isValid(datum['Qtd_Veiculos']) ? toNumber(datum['Qtd_Veiculos']) : (isValid(datum['Qtd Veículos']) ? toNumber(datum['Qtd Veículos']) : (isValid(datum['Qtd. Veículos']) ? toNumber(datum['Qtd. Veículos']) : (isValid(datum['Quantidades']) ? toNumber(datum['Quantidades']) : 0)))",
+          "as": "raw_qtd"
+        },
+        {
+          "filter": "isValid(datum.raw_qtd) && isFinite(datum.raw_qtd) && datum.raw_qtd > 0"
+        },
+        {
+          "calculate": "upper(datum.raw_comb_orig) === 'NÃO SE APLICA (REBOQUE/SEM MOTOR)' || upper(datum.raw_comb_orig) === 'NAO SE APLICA (REBOQUE/SEM MOTOR)' || upper(datum.raw_comb_orig) === 'NÃO SE APLICA' || upper(datum.raw_comb_orig) === 'NAO SE APLICA' || upper(datum.raw_comb_orig) === 'Ñ SE APLICAM' || upper(datum.raw_comb_orig) === 'N SE APLICAM' ? '__NAO_SE_APLICA__' : (datum.raw_comb_orig === '' || lower(datum.raw_comb_orig) === 'null' || upper(datum.raw_comb_orig) === '(EM BRANCO)' ? 'SEM INFORMAÇÃO' : datum.raw_comb_orig)",
+          "as": "comb_key"
+        },
+        {
+          "aggregate": [{ "op": "sum", "field": "raw_qtd", "as": "qtd_comb" }],
+          "groupby": ["comb_key"]
+        },
+        {
+          "calculate": "datum.comb_key === '__NAO_SE_APLICA__' ? -1 : datum.qtd_comb",
+          "as": "rank_sort_qtd"
+        },
+        {
+          "window": [{ "op": "row_number", "as": "rank_desc" }],
+          "sort": [{ "field": "rank_sort_qtd", "order": "descending" }],
+          "frame": [null, null]
+        },
+        {
+          "calculate": "datum.comb_key === '__NAO_SE_APLICA__' ? 'Ñ se Aplicam' : (datum.rank_desc <= 11 ? datum.comb_key : 'OUTROS')",
+          "as": "combustivel_bucket"
+        },
+        {
+          "aggregate": [{ "op": "sum", "field": "qtd_comb", "as": "qtd" }],
+          "groupby": ["combustivel_bucket"]
+        },
+        {
+          "window": [{ "op": "row_number", "as": "sort_rank" }],
+          "sort": [{ "field": "qtd", "order": "descending" }],
+          "frame": [null, null]
+        },
+        {
+          "calculate": "datum.combustivel_bucket === 'Ñ se Aplicam' ? 9999 : (datum.combustivel_bucket === 'OUTROS' ? 9998 : datum.sort_rank)",
+          "as": "final_rank"
+        },
+        {
+          "window": [{ "op": "sum", "field": "qtd", "as": "cum_qtd" }],
+          "sort": [{ "field": "final_rank", "order": "ascending" }],
+          "frame": [null, 0]
+        },
+        {
+          "joinaggregate": [
+            { "op": "sum", "field": "qtd", "as": "grand_total" },
+            { "op": "max", "field": "qtd", "as": "top_qtd" }
+          ]
+        },
+        {
+          "calculate": "datum.cum_qtd / datum.grand_total",
+          "as": "cum_pct"
+        },
+        {
+          "calculate": "datum.qtd / datum.grand_total",
+          "as": "bar_pct"
+        },
+        {
+          "calculate": "242 - (datum.qtd / datum.top_qtd) * 140",
+          "as": "bar_y"
+        },
+        {
+          "calculate": "242 - datum.cum_pct * 155",
+          "as": "pareto_y"
+        },
+        {
+          "calculate": "format(datum.cum_pct * 100, '.0f') + '%'",
+          "as": "cum_pct_label"
+        },
+        {
+          "calculate": "format(datum.bar_pct * 100, '.1f') + '%'",
+          "as": "bar_pct_label"
+        },
+        {
+          "calculate": "datum.combustivel_bucket === 'Ñ se Aplicam' ? ['Ñ se', 'Aplicam'] : split(replace(replace(replace(datum.combustivel_bucket, '+', ' +'), '/', ' / '), '  ', ' '), ' ')",
+          "as": "combustivel_multiline"
+        }
+      ],
+      "layer": [
+        {
+          "description": "Barras",
+          "mark": {
+            "type": "rect",
+            "width": { "band": 0.65 },
+            "cornerRadiusTopLeft": 3,
+            "cornerRadiusTopRight": 3,
+            "tooltip": true
+          },
+          "encoding": {
+            "x": {
+              "field": "combustivel_bucket",
+              "type": "nominal",
+              "sort": { "field": "final_rank", "order": "ascending" },
+              "scale": { "paddingInner": 0.25, "paddingOuter": 0.5 },
+              "axis": null
+            },
+            "y": {
+              "field": "bar_y",
+              "type": "quantitative",
+              "scale": { "domain": [0, 296], "range": [0, 296] },
+              "axis": null
+            },
+            "y2": {
+              "value": 242
+            },
+            "color": {
+              "condition": [
+                {
+                  "test": "datum.combustivel_bucket === 'Ñ se Aplicam'",
+                  "value": "#475569"
+                },
+                {
+                  "test": "datum.combustivel_bucket === 'OUTROS'",
+                  "value": "#334155"
+                }
+              ],
+              "value": "#2563EB"
+            },
+            "tooltip": [
+              { "field": "combustivel_bucket", "type": "nominal", "title": "Combustível" },
+              { "field": "qtd", "type": "quantitative", "title": "Qtd Veículos", "format": ",.0f" },
+              { "field": "bar_pct_label", "type": "nominal", "title": "% Participação" },
+              { "field": "cum_pct_label", "type": "nominal", "title": "% Acumulado" }
+            ]
+          }
+        },
+        {
+          "description": "% label acima da barra",
+          "mark": {
+            "type": "text",
+            "align": "center",
+            "baseline": "bottom",
+            "dy": -4,
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "color": "#94A3B8"
+          },
+          "encoding": {
+            "x": {
+              "field": "combustivel_bucket",
+              "type": "nominal",
+              "sort": { "field": "final_rank", "order": "ascending" }
+            },
+            "y": {
+              "field": "bar_y",
+              "type": "quantitative",
+              "scale": { "domain": [0, 296], "range": [0, 296] },
+              "axis": null
+            },
+            "text": { "field": "bar_pct_label", "type": "nominal" }
+          }
+        },
+        {
+          "description": "Linha da Curva de Pareto",
+          "mark": {
+            "type": "line",
+            "color": "#F97316",
+            "strokeWidth": 2.5,
+            "interpolate": "linear"
+          },
+          "encoding": {
+            "x": {
+              "field": "combustivel_bucket",
+              "type": "nominal",
+              "sort": { "field": "final_rank", "order": "ascending" }
+            },
+            "y": {
+              "field": "pareto_y",
+              "type": "quantitative",
+              "scale": { "domain": [0, 296], "range": [0, 296] },
+              "axis": null
+            }
+          }
+        },
+        {
+          "description": "Pontos da Curva de Pareto",
+          "mark": {
+            "type": "point",
+            "filled": true,
+            "size": 55,
+            "color": "#F97316",
+            "stroke": "#07172A",
+            "strokeWidth": 1.5
+          },
+          "encoding": {
+            "x": {
+              "field": "combustivel_bucket",
+              "type": "nominal",
+              "sort": { "field": "final_rank", "order": "ascending" }
+            },
+            "y": {
+              "field": "pareto_y",
+              "type": "quantitative",
+              "scale": { "domain": [0, 296], "range": [0, 296] },
+              "axis": null
+            }
+          }
+        },
+        {
+          "description": "Labels % da Curva de Pareto",
+          "mark": {
+            "type": "text",
+            "align": "center",
+            "baseline": "bottom",
+            "dy": -10,
+            "fontSize": 13,
+            "fontWeight": "bold",
+            "color": "#F97316"
+          },
+          "encoding": {
+            "x": {
+              "field": "combustivel_bucket",
+              "type": "nominal",
+              "sort": { "field": "final_rank", "order": "ascending" }
+            },
+            "y": {
+              "field": "pareto_y",
+              "type": "quantitative",
+              "scale": { "domain": [0, 296], "range": [0, 296] },
+              "axis": null
+            },
+            "text": { "field": "cum_pct_label", "type": "nominal" }
+          }
+        },
+        {
+          "description": "Nomes dos Combustíveis (Horizontal / Múltiplas Linhas)",
+          "mark": {
+            "type": "text",
+            "align": "center",
+            "baseline": "top",
+            "fontSize": 9,
+            "color": "#94A3B8"
+          },
+          "encoding": {
+            "x": {
+              "field": "combustivel_bucket",
+              "type": "nominal",
+              "sort": { "field": "final_rank", "order": "ascending" }
+            },
+            "y": {
+              "value": 254
+            },
+            "text": { "field": "combustivel_multiline" }
+          }
+        }
+      ]
+    }
+  ]
+}

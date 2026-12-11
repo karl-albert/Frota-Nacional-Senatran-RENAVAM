@@ -1,0 +1,343 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "f24f86f69103c5b422d4",
+  "position": {
+    "x": 250.44083526682138,
+    "y": 64.3155452436195,
+    "z": 0,
+    "height": 763.99071925754072,
+    "width": 1269.7447795823666,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Frota Total Atual"
+                    }
+                  },
+                  "Property": "Ano Fabricação Veículo CRV"
+                }
+              },
+              "queryRef": "Frota Total Atual.Ano Fabricação Veículo CRV",
+              "nativeQueryRef": "Ano Fabricação Veículo CRV"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Frota Atual Total"
+                }
+              },
+              "queryRef": "Medidas.Frota Atual Total",
+              "nativeQueryRef": "Frota Atual Total"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Mes_Referencia_Ativo"
+                }
+              },
+              "queryRef": "Medidas.Mes_Referencia_Ativo",
+              "nativeQueryRef": "Mes_Referencia_Ativo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Modo_Exibicao_Ativo"
+                }
+              },
+              "queryRef": "Medidas.Modo_Exibicao_Ativo",
+              "nativeQueryRef": "Modo_Exibicao_Ativo"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v5.json\",\n  \"usermeta\": {\n    \"deneb\": {\n      \"build\": \"\",\n      \"metaVersion\": 1,\n      \"provider\": \"vegaLite\",\n      \"providerVersion\": \"5.20.1\"\n    },\n    \"interactivity\": {\n      \"tooltip\": true,\n      \"contextMenu\": true,\n      \"selection\": false,\n      \"dataPointLimit\": 150\n    },\n    \"information\": {\n      \"name\": \"Idade da Frota — Blocos de 5 Anos Empilhados\",\n      \"author\": \"Antigravity\"\n    },\n    \"dataset\": [\n      {\n        \"key\": \"__0__\",\n        \"name\": \"Ano Fabricação Veículo CRV\",\n        \"kind\": \"column\",\n        \"type\": \"text\"\n      },\n      {\n        \"key\": \"__1__\",\n        \"name\": \"Frota Atual Total\",\n        \"kind\": \"measure\",\n        \"type\": \"numeric\"\n      },\n      {\n        \"key\": \"__2__\",\n        \"name\": \"Mes_Referencia_Ativo\",\n        \"kind\": \"measure\",\n        \"type\": \"text\"\n      },\n      {\n        \"key\": \"__3__\",\n        \"name\": \"Modo_Exibicao_Ativo\",\n        \"kind\": \"measure\",\n        \"type\": \"text\"\n      }\n    ]\n  },\n  \"width\": 1220,\n  \"height\": 734,\n  \"padding\": 0,\n  \"background\": \"transparent\",\n  \"view\": {\n    \"fill\": \"transparent\",\n    \"stroke\": null\n  },\n  \"config\": {\n    \"font\": \"Segoe UI, Arial, sans-serif\"\n  },\n  \"resolve\": {\n    \"scale\": {\n      \"x\": \"independent\",\n      \"y\": \"independent\",\n      \"color\": \"independent\"\n    }\n  },\n  \"layer\": [\n    {\n      \"data\": {\n        \"values\": [\n          {}\n        ]\n      },\n      \"layer\": [\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"text\": \"Idade da Frota — Blocos de 5 Anos (Empilhado Ano a Ano)\",\n            \"align\": \"left\",\n            \"baseline\": \"top\",\n            \"color\": \"#F8FAFC\",\n            \"fontSize\": 15,\n            \"fontWeight\": \"bold\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 4\n            },\n            \"y\": {\n              \"value\": 2\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"text\": \"*Sem Informações + Não Identificado + Não se Aplica  •  Passe o mouse nas fatias para ver todos os anos\",\n            \"align\": \"left\",\n            \"baseline\": \"bottom\",\n            \"color\": \"#7E93AD\",\n            \"fontSize\": 10,\n            \"fontStyle\": \"italic\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 4\n            },\n            \"y\": {\n              \"value\": 730\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"rect\",\n            \"cornerRadius\": 6,\n            \"fill\": \"#0B1A2E\",\n            \"stroke\": \"#1E334D\",\n            \"strokeWidth\": 1\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 616\n            },\n            \"x2\": {\n              \"value\": 1216\n            },\n            \"y\": {\n              \"value\": 2\n            },\n            \"y2\": {\n              \"value\": 40\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"text\": \"CÁLCULO DA IDADE MÉDIA PONDERADA\",\n            \"align\": \"left\",\n            \"baseline\": \"top\",\n            \"color\": \"#F59E0B\",\n            \"fontSize\": 10,\n            \"fontWeight\": \"bold\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 628\n            },\n            \"y\": {\n              \"value\": 8\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"text\": \"Σ ((2026 − Ano Fab.) × Qtd.) ÷ Frota com Ano Válido (1850–2026; exclui Sem Info*)\",\n            \"align\": \"left\",\n            \"baseline\": \"top\",\n            \"color\": \"#CBD5E1\",\n            \"fontSize\": 12\n            \n\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 628\n            },\n            \"y\": {\n              \"value\": 21\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"data\": {\n        \"name\": \"dataset\"\n      },\n      \"transform\": [\n        {\n          \"calculate\": \"isValid(datum[''Ano Fabricação Veículo CRV'']) ? trim(toString(datum[''Ano Fabricação Veículo CRV''])) : ''''\",\n          \"as\": \"raw_ano\"\n        },\n        {\n          \"calculate\": \"isValid(datum[''Frota Atual Total'']) ? toNumber(datum[''Frota Atual Total'']) : 0\",\n          \"as\": \"raw_qtd\"\n        },\n        {\n          \"filter\": \"isFinite(datum.raw_qtd) && datum.raw_qtd > 0\"\n        },\n        {\n          \"calculate\": \"test(/^\\\\d{4}$/, datum.raw_ano) ? toNumber(datum.raw_ano) : -1\",\n          \"as\": \"ano_num\"\n        },\n        {\n          \"calculate\": \"datum.ano_num >= 2002 && datum.ano_num <= 2026 ? floor((2026 - datum.ano_num) / 5) + 1 : (datum.ano_num >= 2000 && datum.ano_num <= 2001 ? 6 : 7)\",\n          \"as\": \"bloco_ordem\"\n        },\n        {\n          \"calculate\": \"datum.bloco_ordem === 1 ? ''5 anos\\\\n(2022–2026)'' : (datum.bloco_ordem === 2 ? ''10 anos\\\\n(2017–2021)'' : (datum.bloco_ordem === 3 ? ''15 anos\\\\n(2012–2016)'' : (datum.bloco_ordem === 4 ? ''20 anos\\\\n(2007–2011)'' : (datum.bloco_ordem === 5 ? ''25 anos\\\\n(2002–2006)'' : (datum.bloco_ordem === 6 ? ''26–27 anos\\\\n(2000–2001)'' : ''+27 anos / Sem Info*\\\\n(Antes de 2000)'')))))\",\n          \"as\": \"bloco_label\"\n        },\n        {\n          \"calculate\": \"datum.ano_num >= 2002 && datum.ano_num <= 2026 ? (2026 - datum.ano_num) % 5 : (datum.ano_num >= 2000 && datum.ano_num <= 2001 ? (2001 - datum.ano_num) : 0)\",\n          \"as\": \"pos_no_bloco\"\n        },\n        {\n          \"calculate\": \"datum.ano_num >= 2000 && datum.ano_num <= 2026 ? toString(datum.ano_num) : ''Antes de 2000 / Sem Info*''\",\n          \"as\": \"ano_label\"\n        },\n        {\n          \"calculate\": \"datum.ano_num >= 2000 && datum.ano_num <= 2026 ? datum.ano_num : 1999\",\n          \"as\": \"ano_sort\"\n        },\n        {\n          \"calculate\": \"datum.ano_num >= 2020 && datum.ano_num <= 2026 ? datum.raw_qtd : 0\",\n          \"as\": \"recente_part_raw\"\n        },\n        {\n          \"calculate\": \"datum.ano_num >= 1850 && datum.ano_num <= 2026 ? (2026 - datum.ano_num) : 0\",\n          \"as\": \"idade_peso_unit\"\n        },\n        {\n          \"calculate\": \"datum.ano_num >= 1850 && datum.ano_num <= 2026 ? datum.raw_qtd : 0\",\n          \"as\": \"qtd_cons_part_raw\"\n        },\n        {\n          \"calculate\": \"datum.ano_num >= 1850 && datum.ano_num <= 2026 ? datum.raw_qtd * datum.idade_peso_unit : 0\",\n          \"as\": \"peso_part_raw\"\n        },\n        {\n          \"aggregate\": [\n            {\n              \"op\": \"sum\",\n              \"field\": \"raw_qtd\",\n              \"as\": \"qtd\"\n            },\n            {\n              \"op\": \"sum\",\n              \"field\": \"recente_part_raw\",\n              \"as\": \"recente_part\"\n            },\n            {\n              \"op\": \"sum\",\n              \"field\": \"qtd_cons_part_raw\",\n              \"as\": \"qtd_cons_part\"\n            },\n            {\n              \"op\": \"sum\",\n              \"field\": \"peso_part_raw\",\n              \"as\": \"peso_part\"\n            },\n            {\n              \"op\": \"max\",\n              \"field\": \"Mes_Referencia_Ativo\",\n              \"as\": \"mes_ref\"\n            }\n          ],\n          \"groupby\": [\n            \"bloco_ordem\",\n            \"bloco_label\",\n            \"pos_no_bloco\",\n            \"ano_label\",\n            \"ano_sort\"\n          ]\n        },\n        {\n          \"joinaggregate\": [\n            {\n              \"op\": \"sum\",\n              \"field\": \"qtd\",\n              \"as\": \"bloco_qtd\"\n            }\n          ],\n          \"groupby\": [\n            \"bloco_ordem\",\n            \"bloco_label\"\n          ]\n        },\n        {\n          \"joinaggregate\": [\n            {\n              \"op\": \"sum\",\n              \"field\": \"qtd\",\n              \"as\": \"grand_total\"\n            },\n            {\n              \"op\": \"max\",\n              \"field\": \"bloco_qtd\",\n              \"as\": \"max_bloco_qtd\"\n            }\n          ]\n        },\n        {\n          \"calculate\": \"datum.grand_total > 0 ? datum.qtd / datum.grand_total : 0\",\n          \"as\": \"pct_total\"\n        },\n        {\n          \"calculate\": \"datum.grand_total > 0 ? datum.bloco_qtd / datum.grand_total : 0\",\n          \"as\": \"bloco_pct\"\n        },\n        {\n          \"calculate\": \"datum.bloco_qtd > 0 ? datum.qtd / datum.bloco_qtd : 0\",\n          \"as\": \"pct_bloco\"\n        },\n        {\n          \"joinaggregate\": [\n            {\n              \"op\": \"sum\",\n              \"field\": \"recente_part\",\n              \"as\": \"recente_qtd\"\n            },\n            {\n              \"op\": \"sum\",\n              \"field\": \"qtd_cons_part\",\n              \"as\": \"qtd_cons\"\n            },\n            {\n              \"op\": \"sum\",\n              \"field\": \"peso_part\",\n              \"as\": \"soma_pesos\"\n            }\n          ]\n        },\n        {\n          \"calculate\": \"datum.qtd_cons > 0 ? datum.soma_pesos / datum.qtd_cons : 0\",\n          \"as\": \"idade_media\"\n        },\n        {\n          \"calculate\": \"datum.bloco_qtd === datum.max_bloco_qtd\",\n          \"as\": \"is_pico_bloco\"\n        },\n        {\n          \"calculate\": \"datum.qtd >= 1000000 ? replace(format(datum.qtd / 1000000, ''.1f''), ''.'', '','') + ''M'' : (datum.qtd >= 1000 ? replace(format(datum.qtd / 1000, ''.0f''), '','', ''.'') + ''K'' : format(round(datum.qtd), ''d''))\",\n          \"as\": \"qtd_seg_fmt\"\n        },\n        {\n          \"calculate\": \"datum.bloco_qtd >= 1000000 ? replace(format(datum.bloco_qtd / 1000000, ''.1f''), ''.'', '','') + '' MM'' : (datum.bloco_qtd >= 1000 ? replace(format(datum.bloco_qtd / 1000, ''.0f''), '','', ''.'') + '' Mil'' : format(round(datum.bloco_qtd), ''d''))\",\n          \"as\": \"bloco_fmt\"\n        },\n        {\n          \"calculate\": \"replace(format(datum.pct_total * 100, ''.1f''), ''.'', '','') + ''%''\",\n          \"as\": \"pct_seg_fmt\"\n        },\n        {\n          \"calculate\": \"replace(format(datum.bloco_pct * 100, ''.1f''), ''.'', '','') + ''%''\",\n          \"as\": \"bloco_pct_fmt\"\n        },\n        {\n          \"calculate\": \"replace(format(datum.pct_bloco * 100, ''.1f''), ''.'', '','') + ''%''\",\n          \"as\": \"pct_bloco_fmt\"\n        },\n        {\n          \"calculate\": \"[datum.ano_label, datum.qtd_seg_fmt + '' ('' + datum.pct_seg_fmt + '')'']\",\n          \"as\": \"seg_txt\"\n        },\n        {\n          \"calculate\": \"(isValid(datum.mes_ref) ? datum.mes_ref : ''Outubro/2026'') + '' • Frota Total Atual • Agrupamento 5 em 5 anos''\",\n          \"as\": \"sub_txt\"\n        },\n        {\n          \"calculate\": \"datum.grand_total >= 1000000 ? replace(format(datum.grand_total / 1000000, ''.2f''), ''.'', '','') + '' MM'' : format(round(datum.grand_total), '',d'')\",\n          \"as\": \"kpi_total_txt\"\n        },\n        {\n          \"calculate\": \"replace(format(datum.idade_media, ''.1f''), ''.'', '','') + '' anos''\",\n          \"as\": \"kpi_idade_txt\"\n        },\n        {\n          \"calculate\": \"datum.bloco_ordem === 1 ? ''5 anos'' : (datum.bloco_ordem === 2 ? ''10 anos'' : (datum.bloco_ordem === 3 ? ''15 anos'' : (datum.bloco_ordem === 4 ? ''20 anos'' : (datum.bloco_ordem === 5 ? ''25 anos'' : (datum.bloco_ordem === 6 ? ''26–27 anos'' : ''+27 anos'')))))\",\n          \"as\": \"bloco_curto\"\n        },\n        {\n          \"calculate\": \"datum.bloco_curto + '' • '' + datum.bloco_fmt + '' ('' + datum.bloco_pct_fmt + '')''\",\n          \"as\": \"kpi_pico_txt\"\n        },\n        {\n          \"calculate\": \"(datum.recente_qtd >= 1000000 ? replace(format(datum.recente_qtd / 1000000, ''.2f''), ''.'', '','') + '' MM'' : format(round(datum.recente_qtd), '',d'')) + '' ('' + replace(format((datum.grand_total > 0 ? datum.recente_qtd / datum.grand_total : 0) * 100, ''.1f''), ''.'', '','') + ''%)''\",\n          \"as\": \"kpi_recente_txt\"\n        },\n        {\n          \"stack\": \"qtd\",\n          \"groupby\": [\n            \"bloco_ordem\",\n            \"bloco_label\"\n          ],\n          \"sort\": [\n            {\n              \"field\": \"ano_sort\",\n              \"order\": \"ascending\"\n            }\n          ],\n          \"as\": [\n            \"y0\",\n            \"y1\"\n          ]\n        },\n        {\n          \"calculate\": \"(datum.y0 + datum.y1) / 2\",\n          \"as\": \"y_mid\"\n        },\n        {\n          \"calculate\": \"datum.max_bloco_qtd > 0 && (datum.qtd / datum.max_bloco_qtd) >= 0.09\",\n          \"as\": \"show_seg_label\"\n        }\n      ],\n      \"layer\": [\n        {\n          \"transform\": [\n            {\n              \"window\": [\n                {\n                  \"op\": \"row_number\",\n                  \"as\": \"rn\"\n                }\n              ]\n            },\n            {\n              \"filter\": \"datum.rn === 1\"\n            }\n          ],\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"left\",\n            \"baseline\": \"top\",\n            \"color\": \"#7E93AD\",\n            \"fontSize\": 10.5\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 4\n            },\n            \"y\": {\n              \"value\": 24\n            },\n            \"text\": {\n              \"field\": \"sub_txt\"\n            }\n          }\n        },\n        {\n          \"data\": {\n            \"values\": [\n              {\n                \"x1\": 4,\n                \"x2\": 296\n              },\n              {\n                \"x1\": 310,\n                \"x2\": 602\n              },\n              {\n                \"x1\": 616,\n                \"x2\": 908\n              },\n              {\n                \"x1\": 922,\n                \"x2\": 1216\n              }\n            ]\n          },\n          \"mark\": {\n            \"type\": \"rect\",\n            \"cornerRadius\": 6,\n            \"fill\": \"#0B1A2E\",\n            \"stroke\": \"#1E334D\",\n            \"strokeWidth\": 1\n          },\n          \"encoding\": {\n            \"x\": {\n              \"field\": \"x1\",\n              \"type\": \"quantitative\",\n              \"scale\": {\n                \"domain\": [\n                  0,\n                  1220\n                ]\n              },\n              \"axis\": null\n            },\n            \"x2\": {\n              \"field\": \"x2\"\n            },\n            \"y\": {\n              \"value\": 48\n            },\n            \"y2\": {\n              \"value\": 98\n            }\n          }\n        },\n        {\n          \"transform\": [\n            {\n              \"window\": [\n                {\n                  \"op\": \"row_number\",\n                  \"as\": \"rn\"\n                }\n              ]\n            },\n            {\n              \"filter\": \"datum.rn === 1\"\n            }\n          ],\n          \"layer\": [\n            {\n              \"mark\": {\n                \"type\": \"text\",\n                \"text\": \"FROTA TOTAL ATUAL\",\n                \"align\": \"left\",\n                \"baseline\": \"top\",\n                \"color\": \"#7E93AD\",\n                \"fontSize\": 9,\n                \"fontWeight\": \"bold\"\n              },\n              \"encoding\": {\n                \"x\": {\n                  \"value\": 18\n                },\n                \"y\": {\n                  \"value\": 56\n                }\n              }\n            },\n            {\n              \"mark\": {\n                \"type\": \"text\",\n                \"align\": \"left\",\n                \"baseline\": \"top\",\n                \"color\": \"#F8FAFC\",\n                \"fontSize\": 15,\n                \"fontWeight\": \"bold\"\n              },\n              \"encoding\": {\n                \"x\": {\n                  \"value\": 18\n                },\n                \"y\": {\n                  \"value\": 72\n                },\n                \"text\": {\n                  \"field\": \"kpi_total_txt\"\n                }\n              }\n            }\n          ]\n        },\n        {\n          \"transform\": [\n            {\n              \"window\": [\n                {\n                  \"op\": \"row_number\",\n                  \"as\": \"rn\"\n                }\n              ]\n            },\n            {\n              \"filter\": \"datum.rn === 1\"\n            }\n          ],\n          \"layer\": [\n            {\n              \"mark\": {\n                \"type\": \"text\",\n                \"text\": \"IDADE MÉDIA DA FROTA\",\n                \"align\": \"left\",\n                \"baseline\": \"top\",\n                \"color\": \"#7E93AD\",\n                \"fontSize\": 9,\n                \"fontWeight\": \"bold\"\n              },\n              \"encoding\": {\n                \"x\": {\n                  \"value\": 324\n                },\n                \"y\": {\n                  \"value\": 56\n                }\n              }\n            },\n            {\n              \"mark\": {\n                \"type\": \"text\",\n                \"align\": \"left\",\n                \"baseline\": \"top\",\n                \"color\": \"#F59E0B\",\n                \"fontSize\": 15,\n                \"fontWeight\": \"bold\"\n              },\n              \"encoding\": {\n                \"x\": {\n                  \"value\": 324\n                },\n                \"y\": {\n                  \"value\": 72\n                },\n                \"text\": {\n                  \"field\": \"kpi_idade_txt\"\n                }\n              }\n            }\n          ]\n        },\n        {\n          \"transform\": [\n            {\n              \"filter\": \"datum.is_pico_bloco\"\n            },\n            {\n              \"window\": [\n                {\n                  \"op\": \"row_number\",\n                  \"as\": \"rn\"\n                }\n              ]\n            },\n            {\n              \"filter\": \"datum.rn === 1\"\n            }\n          ],\n          \"layer\": [\n            {\n              \"mark\": {\n                \"type\": \"text\",\n                \"text\": \"BLOCO PREDOMINANTE\",\n                \"align\": \"left\",\n                \"baseline\": \"top\",\n                \"color\": \"#7E93AD\",\n                \"fontSize\": 9,\n                \"fontWeight\": \"bold\"\n              },\n              \"encoding\": {\n                \"x\": {\n                  \"value\": 630\n                },\n                \"y\": {\n                  \"value\": 56\n                }\n              }\n            },\n            {\n              \"mark\": {\n                \"type\": \"text\",\n                \"align\": \"left\",\n                \"baseline\": \"top\",\n                \"color\": \"#34D399\",\n                \"fontSize\": 15,\n                \"fontWeight\": \"bold\"\n              },\n              \"encoding\": {\n                \"x\": {\n                  \"value\": 630\n                },\n                \"y\": {\n                  \"value\": 72\n                },\n                \"text\": {\n                  \"field\": \"kpi_pico_txt\"\n                }\n              }\n            }\n          ]\n        },\n        {\n          \"transform\": [\n            {\n              \"window\": [\n                {\n                  \"op\": \"row_number\",\n                  \"as\": \"rn\"\n                }\n              ]\n            },\n            {\n              \"filter\": \"datum.rn === 1\"\n            }\n          ],\n          \"layer\": [\n            {\n              \"mark\": {\n                \"type\": \"text\",\n                \"text\": \"FROTA RECENTE (2020–2026)\",\n                \"align\": \"left\",\n                \"baseline\": \"top\",\n                \"color\": \"#7E93AD\",\n                \"fontSize\": 9,\n                \"fontWeight\": \"bold\"\n              },\n              \"encoding\": {\n                \"x\": {\n                  \"value\": 936\n                },\n                \"y\": {\n                  \"value\": 56\n                }\n              }\n            },\n            {\n              \"mark\": {\n                \"type\": \"text\",\n                \"align\": \"left\",\n                \"baseline\": \"top\",\n                \"color\": \"#38BDF8\",\n                \"fontSize\": 15,\n                \"fontWeight\": \"bold\"\n              },\n              \"encoding\": {\n                \"x\": {\n                  \"value\": 936\n                },\n                \"y\": {\n                  \"value\": 72\n                },\n                \"text\": {\n                  \"field\": \"kpi_recente_txt\"\n                }\n              }\n            }\n          ]\n        },\n        {\n          \"encoding\": {\n            \"x\": {\n              \"field\": \"bloco_label\",\n              \"type\": \"nominal\",\n              \"sort\": {\n                \"field\": \"bloco_ordem\",\n                \"order\": \"ascending\"\n              },\n              \"scale\": {\n                \"range\": [\n                  48,\n                  1204\n                ],\n                \"paddingInner\": 0.22,\n                \"paddingOuter\": 0.12\n              },\n              \"axis\": null\n            },\n            \"y\": {\n              \"field\": \"y0\",\n              \"type\": \"quantitative\",\n              \"scale\": {\n                \"range\": [\n                  635,\n                  145\n                ],\n                \"nice\": true,\n                \"zero\": true\n              },\n              \"axis\": {\n                \"title\": null,\n                \"grid\": true,\n                \"gridColor\": \"#13263E\",\n                \"gridDash\": [\n                  3,\n                  3\n                ],\n                \"domain\": false,\n                \"ticks\": false,\n                \"labelColor\": \"#64748B\",\n                \"labelFontSize\": 9.5,\n                \"format\": \"~s\"\n              }\n            },\n            \"y2\": {\n              \"field\": \"y1\"\n            }\n          },\n          \"layer\": [\n            {\n              \"mark\": {\n                \"type\": \"rule\",\n                \"color\": \"#1E334D\",\n                \"strokeWidth\": 1\n              },\n              \"encoding\": {\n                \"y\": {\n                  \"datum\": 0\n                }\n              }\n            },\n            {\n              \"mark\": {\n                \"type\": \"bar\",\n                \"stroke\": \"#06111F\",\n                \"strokeWidth\": 1\n              },\n              \"encoding\": {\n                \"color\": {\n                  \"field\": \"pos_no_bloco\",\n                  \"type\": \"ordinal\",\n                  \"scale\": {\n                    \"domain\": [\n                      0,\n                      1,\n                      2,\n                      3,\n                      4\n                    ],\n                    \"range\": [\n                      \"#34D399\",\n                      \"#10B981\",\n                      \"#059669\",\n                      \"#0EA5E9\",\n                      \"#0284C7\"\n                    ]\n                  },\n                  \"legend\": null\n                },\n                \"tooltip\": [\n                  {\n                    \"field\": \"bloco_label\",\n                    \"title\": \"Bloco (5 anos)\"\n                  },\n                  {\n                    \"field\": \"ano_label\",\n                    \"title\": \"Ano\"\n                  },\n                  {\n                    \"field\": \"qtd\",\n                    \"title\": \"Qtd. Ano\",\n                    \"format\": \",.0f\"\n                  },\n                  {\n                    \"field\": \"pct_seg_fmt\",\n                    \"title\": \"% da Frota Total\"\n                  },\n                  {\n                    \"field\": \"pct_bloco_fmt\",\n                    \"title\": \"% dentro do Bloco\"\n                  },\n                  {\n                    \"field\": \"bloco_fmt\",\n                    \"title\": \"Total do Bloco\"\n                  }\n                ]\n              }\n            },\n            {\n              \"transform\": [\n                {\n                  \"filter\": \"datum.show_seg_label\"\n                }\n              ],\n              \"mark\": {\n                \"type\": \"text\",\n                \"align\": \"center\",\n                \"baseline\": \"middle\",\n                \"dy\": -7,\n                \"lineHeight\": 15,\n                \"fontSize\": 14,\n                \"fontWeight\": \"bold\",\n                \"color\": \"#FFFFFF\"\n              },\n              \"encoding\": {\n                \"y\": {\n                  \"field\": \"y_mid\"\n                },\n                \"text\": {\n                  \"field\": \"seg_txt\"\n                }\n              }\n            },\n            {\n              \"transform\": [\n                {\n                  \"aggregate\": [\n                    {\n                      \"op\": \"max\",\n                      \"field\": \"bloco_qtd\",\n                      \"as\": \"top_y\"\n                    },\n                    {\n                      \"op\": \"max\",\n                      \"field\": \"bloco_fmt\",\n                      \"as\": \"bloco_fmt\"\n                    },\n                    {\n                      \"op\": \"max\",\n                      \"field\": \"bloco_pct_fmt\",\n                      \"as\": \"bloco_pct_fmt\"\n                    }\n                  ],\n                  \"groupby\": [\n                    \"bloco_ordem\",\n                    \"bloco_label\"\n                  ]\n                }\n              ],\n              \"layer\": [\n                {\n                  \"mark\": {\n                    \"type\": \"text\",\n                    \"dy\": -12,\n                    \"fontSize\": 16,\n                    \"fontWeight\": \"bold\",\n                    \"color\": \"#FFFFFF\"\n                  },\n                  \"encoding\": {\n                    \"y\": {\n                      \"field\": \"top_y\"\n                    },\n                    \"text\": {\n                      \"field\": \"bloco_fmt\"\n                    }\n                  }\n                },\n                {\n                  \"mark\": {\n                    \"type\": \"text\",\n                    \"dy\": -31,\n                    \"fontSize\": 14,\n                    \"fontWeight\": \"bold\",\n                    \"color\": \"#6EE7B7\"\n                  },\n                  \"encoding\": {\n                    \"y\": {\n                      \"field\": \"top_y\"\n                    },\n                    \"text\": {\n                      \"field\": \"bloco_pct_fmt\"\n                    }\n                  }\n                },\n                {\n                  \"transform\": [\n                    {\n                      \"calculate\": \"split(datum.bloco_label, ''\\\\n'')\",\n                      \"as\": \"bloco_lines\"\n                    }\n                  ],\n                  \"mark\": {\n                    \"type\": \"text\",\n                    \"align\": \"center\",\n                    \"baseline\": \"top\",\n                    \"angle\": 0,\n                    \"lineHeight\": 15,\n                    \"fontSize\": 12.5,\n                    \"fontWeight\": \"bold\",\n                    \"color\": \"#CBD5E1\"\n                  },\n                  \"encoding\": {\n                    \"y\": {\n                      \"value\": 646\n                    },\n                    \"text\": {\n                      \"field\": \"bloco_lines\"\n                    }\n                  }\n                }\n              ]\n            }\n          ]\n        }\n      ]\n    }\n  ]\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenuSelector": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectionMaxDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            },
+            "selectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'simple'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.3'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "742D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "1244D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "editor": [
+        {
+          "properties": {
+            "theme": {
+              "expr": {
+                "Literal": {
+                  "Value": "'light'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0B1B30'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1A3354'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "10L"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

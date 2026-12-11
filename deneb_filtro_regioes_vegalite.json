@@ -1,0 +1,187 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Filtro Executivo de Regiões em Botões Dark (Deneb / Vega-Lite)",
+  "width": 190,
+  "height": 130,
+  "padding": 0,
+  "background": "transparent",
+  "view": {
+    "fill": "#07172A",
+    "stroke": "#0078D4",
+    "strokeWidth": 1.5,
+    "cornerRadius": 16
+  },
+  "config": {
+    "font": "Segoe UI, Arial, sans-serif"
+  },
+  "data": {
+    "name": "dataset"
+  },
+  "transform": [
+    {
+      "calculate": "datum.Regionais != null ? datum.Regionais : (datum['Depara_Municipios[Regionais]'] != null ? datum['Depara_Municipios[Regionais]'] : (datum.Região != null ? datum.Região : ''))",
+      "as": "Regionais"
+    },
+    {
+      "filter": "datum.Regionais != null && datum.Regionais != '' && datum.Regionais != 'SEM INFORMAÇÃO' && datum.Regionais != 'Sem Informação'"
+    },
+    {
+      "aggregate": [
+        {
+          "op": "count",
+          "as": "_count"
+        }
+      ],
+      "groupby": [
+        "Regionais"
+      ]
+    },
+    {
+      "calculate": "datum.Regionais == 'SUDESTE' || datum.Regionais == 'Sudeste' ? 'Sudeste' : (datum.Regionais == 'CENTRO OESTE' || datum.Regionais == 'Centro Oeste' ? 'Centro-Oeste' : (datum.Regionais == 'NORDESTE' || datum.Regionais == 'Nordeste' ? 'Nordeste' : (datum.Regionais == 'SUL' || datum.Regionais == 'Sul' ? 'Sul' : (datum.Regionais == 'NORTE' || datum.Regionais == 'Norte' ? 'Norte' : datum.Regionais))))",
+      "as": "reg_nome"
+    },
+    {
+      "calculate": "datum.reg_nome == 'Sudeste' ? 0 : (datum.reg_nome == 'Centro-Oeste' ? 1 : (datum.reg_nome == 'Nordeste' ? 2 : (datum.reg_nome == 'Sul' ? 3 : 4)))",
+      "as": "ordem"
+    },
+    {
+      "window": [
+        {
+          "op": "row_number",
+          "as": "idx"
+        }
+      ],
+      "sort": [
+        {
+          "field": "ordem",
+          "order": "ascending"
+        }
+      ]
+    },
+    {
+      "calculate": "(datum.idx - 1) % 2",
+      "as": "col"
+    },
+    {
+      "calculate": "floor((datum.idx - 1) / 2)",
+      "as": "row"
+    }
+  ],
+  "layer": [
+    {
+      "description": "Título do Filtro",
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "text": "REGIÃO GEOGRÁFICA",
+        "align": "left",
+        "baseline": "top",
+        "color": "#94A3B8",
+        "fontSize": 10,
+        "fontWeight": "bold",
+        "letterSpacing": 1
+      },
+      "encoding": {
+        "x": {
+          "value": 16
+        },
+        "y": {
+          "value": 14
+        }
+      }
+    },
+    {
+      "description": "Grade de Botões de Regiões",
+      "encoding": {
+        "x": {
+          "field": "col",
+          "type": "ordinal",
+          "axis": null,
+          "scale": {
+            "padding": 0.15
+          }
+        },
+        "y": {
+          "field": "row",
+          "type": "ordinal",
+          "axis": null,
+          "scale": {
+            "padding": 0.2
+          }
+        }
+      },
+      "layer": [
+        {
+          "params": [
+            {
+              "name": "pbi_selection",
+              "select": {
+                "type": "point",
+                "fields": [
+                  "Regionais"
+                ]
+              }
+            }
+          ],
+          "mark": {
+            "type": "rect",
+            "cornerRadius": 6,
+            "cursor": "pointer"
+          },
+          "encoding": {
+            "fill": {
+              "condition": {
+                "param": "pbi_selection",
+                "empty": false,
+                "value": "#0078D4"
+              },
+              "value": "#0E1A33"
+            },
+            "stroke": {
+              "condition": {
+                "param": "pbi_selection",
+                "empty": false,
+                "value": "#38BDF8"
+              },
+              "value": "#1E2C5A"
+            },
+            "strokeWidth": {
+              "condition": {
+                "param": "pbi_selection",
+                "empty": false,
+                "value": 1.5
+              },
+              "value": 1
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "baseline": "middle",
+            "align": "center",
+            "fontSize": 11,
+            "cursor": "pointer"
+          },
+          "encoding": {
+            "text": {
+              "field": "reg_nome"
+            },
+            "color": {
+              "condition": {
+                "param": "pbi_selection",
+                "empty": false,
+                "value": "#FFFFFF"
+              },
+              "value": "#94A3B8"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

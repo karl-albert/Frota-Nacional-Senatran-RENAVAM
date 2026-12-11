@@ -1,0 +1,158 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Filtro Executivo de Tipo de Veículo (Deneb / Vega-Lite)",
+  "width": 190,
+  "height": 280,
+  "padding": 0,
+  "background": "transparent",
+  "view": {
+    "fill": "#07172A",
+    "stroke": "#0078D4",
+    "strokeWidth": 1.5,
+    "cornerRadius": 16
+  },
+  "config": {
+    "font": "Segoe UI, Arial, sans-serif"
+  },
+  "data": {
+    "name": "dataset"
+  },
+  "transform": [
+    {
+      "calculate": "datum['Tipo 2'] != null ? datum['Tipo 2'] : (datum['Base Higienizada[Tipo 2]'] != null ? datum['Base Higienizada[Tipo 2]'] : '')",
+      "as": "Tipo 2"
+    },
+    {
+      "filter": "datum['Tipo 2'] != null && datum['Tipo 2'] != '' && datum['Tipo 2'] != 'Não se Aplica' && datum['Tipo 2'] != 'Sem Informação' && datum['Tipo 2'] != 'Não Identificado'"
+    },
+    {
+      "aggregate": [
+        {
+          "op": "count",
+          "as": "_count"
+        }
+      ],
+      "groupby": [
+        "Tipo 2"
+      ]
+    }
+  ],
+  "layer": [
+    {
+      "description": "Título do Filtro",
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "text": "TIPO DE VEÍCULO",
+        "align": "left",
+        "baseline": "top",
+        "color": "#94A3B8",
+        "fontSize": 10,
+        "fontWeight": "bold",
+        "letterSpacing": 1
+      },
+      "encoding": {
+        "x": {
+          "value": 16
+        },
+        "y": {
+          "value": 14
+        }
+      }
+    },
+    {
+      "description": "Botões dos Tipos",
+      "encoding": {
+        "y": {
+          "field": "Tipo 2",
+          "type": "nominal",
+          "axis": null,
+          "scale": {
+            "padding": 0.25
+          }
+        }
+      },
+      "layer": [
+        {
+          "params": [
+            {
+              "name": "pbi_selection",
+              "select": {
+                "type": "point",
+                "fields": [
+                  "Tipo 2"
+                ]
+              }
+            }
+          ],
+          "mark": {
+            "type": "rect",
+            "cornerRadius": 6,
+            "cursor": "pointer"
+          },
+          "encoding": {
+            "x": {
+              "value": 14
+            },
+            "x2": {
+              "value": 176
+            },
+            "fill": {
+              "condition": {
+                "param": "pbi_selection",
+                "empty": false,
+                "value": "#0078D4"
+              },
+              "value": "#0E1A33"
+            },
+            "stroke": {
+              "condition": {
+                "param": "pbi_selection",
+                "empty": false,
+                "value": "#38BDF8"
+              },
+              "value": "#1E2C5A"
+            },
+            "strokeWidth": {
+              "condition": {
+                "param": "pbi_selection",
+                "empty": false,
+                "value": 1.5
+              },
+              "value": 1
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "middle",
+            "fontSize": 11,
+            "cursor": "pointer"
+          },
+          "encoding": {
+            "x": {
+              "value": 24
+            },
+            "text": {
+              "field": "Tipo 2"
+            },
+            "color": {
+              "condition": {
+                "param": "pbi_selection",
+                "empty": false,
+                "value": "#FFFFFF"
+              },
+              "value": "#94A3B8"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

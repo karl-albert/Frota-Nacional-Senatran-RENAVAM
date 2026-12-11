@@ -1,0 +1,402 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "faf1f233e158ff3a401c",
+  "position": {
+    "x": 250,
+    "y": 64,
+    "z": 0,
+    "height": 106,
+    "width": 1256,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Total Emplacamentos"
+                }
+              },
+              "queryRef": "Medidas.Total Emplacamentos",
+              "nativeQueryRef": "Total Emplacamentos"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Variacao Mensal Emplacamentos"
+                }
+              },
+              "queryRef": "Medidas.Variacao Mensal Emplacamentos",
+              "nativeQueryRef": "Variacao Mensal Emplacamentos"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Emplacamentos Carros"
+                }
+              },
+              "queryRef": "Medidas.Emplacamentos Carros",
+              "nativeQueryRef": "Emplacamentos Carros"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Emplacamentos Motocicletas"
+                }
+              },
+              "queryRef": "Medidas.Emplacamentos Motocicletas",
+              "nativeQueryRef": "Emplacamentos Motocicletas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Emplacamentos Comercial Leve"
+                }
+              },
+              "queryRef": "Medidas.Emplacamentos Comercial Leve",
+              "nativeQueryRef": "Emplacamentos Comercial Leve"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Emplacamentos Caminhões"
+                }
+              },
+              "queryRef": "Medidas.Emplacamentos Caminhões",
+              "nativeQueryRef": "Emplacamentos Caminhões"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Emplacamentos Ônibus"
+                }
+              },
+              "queryRef": "Medidas.Emplacamentos Ônibus",
+              "nativeQueryRef": "Emplacamentos Ônibus"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Emplacamentos Outros"
+                }
+              },
+              "queryRef": "Medidas.Emplacamentos Outros",
+              "nativeQueryRef": "Emplacamentos Outros"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Mes Referencia Emplacamentos"
+                }
+              },
+              "queryRef": "Medidas.Mes Referencia Emplacamentos",
+              "nativeQueryRef": "Mes Referencia Emplacamentos"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Modo_Exibicao_Ativo"
+                }
+              },
+              "queryRef": "Medidas.Modo_Exibicao_Ativo",
+              "nativeQueryRef": "Modo_Exibicao_Ativo"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Medidas"
+                  }
+                },
+                "Property": "Total Emplacamentos"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v5.json\",\n  \"usermeta\": {\n    \"deneb\": {\n      \"build\": \"\",\n      \"metaVersion\": 1,\n      \"provider\": \"vegaLite\",\n      \"providerVersion\": \"5.20.1\"\n    },\n    \"interactivity\": {\n      \"tooltip\": false,\n      \"contextMenu\": true,\n      \"selection\": false,\n      \"dataPointLimit\": 10\n    },\n    \"information\": {\n      \"name\": \"Faixa Executiva Hero + 6 Categorias\",\n      \"author\": \"UX Redesign\"\n    },\n    \"dataset\": [\n      {\n        \"key\": \"__0__\",\n        \"name\": \"Total Emplacamentos\",\n        \"kind\": \"measure\",\n        \"type\": \"numeric\"\n      },\n      {\n        \"key\": \"__1__\",\n        \"name\": \"Variacao Mensal Emplacamentos\",\n        \"kind\": \"measure\",\n        \"type\": \"numeric\"\n      },\n      {\n        \"key\": \"__2__\",\n        \"name\": \"Emplacamentos Carros\",\n        \"kind\": \"measure\",\n        \"type\": \"numeric\"\n      },\n      {\n        \"key\": \"__3__\",\n        \"name\": \"Emplacamentos Motocicletas\",\n        \"kind\": \"measure\",\n        \"type\": \"numeric\"\n      },\n      {\n        \"key\": \"__4__\",\n        \"name\": \"Emplacamentos Comercial Leve\",\n        \"kind\": \"measure\",\n        \"type\": \"numeric\"\n      },\n      {\n        \"key\": \"__5__\",\n        \"name\": \"Emplacamentos Caminhões\",\n        \"kind\": \"measure\",\n        \"type\": \"numeric\"\n      },\n      {\n        \"key\": \"__6__\",\n        \"name\": \"Emplacamentos Ônibus\",\n        \"kind\": \"measure\",\n        \"type\": \"numeric\"\n      },\n      {\n        \"key\": \"__7__\",\n        \"name\": \"Emplacamentos Outros\",\n        \"kind\": \"measure\",\n        \"type\": \"numeric\"\n      },\n      {\n        \"key\": \"__8__\",\n        \"name\": \"Mes Referencia Emplacamentos\",\n        \"kind\": \"measure\",\n        \"type\": \"text\"\n      },\n      {\n        \"key\": \"__9__\",\n        \"name\": \"Modo_Exibicao_Ativo\",\n        \"kind\": \"measure\",\n        \"type\": \"text\"\n      }\n    ]\n  },\n  \"data\": {\n    \"name\": \"dataset\"\n  },\n  \"background\": \"transparent\",\n  \"padding\": 0,\n  \"spacing\": 11,\n  \"config\": {\n    \"font\": \"Segoe UI, Arial, sans-serif\"\n  },\n  \"hconcat\": [\n    {\n      \"width\": 212,\n      \"height\": 102,\n      \"padding\": 0,\n      \"view\": {\n        \"fill\": \"#0E223D\",\n        \"stroke\": \"#244C7A\",\n        \"strokeWidth\": 1.2,\n        \"cornerRadius\": 10\n      },\n      \"transform\": [\n        {\n          \"calculate\": \"isValid(datum[''Total Emplacamentos'']) ? toNumber(datum[''Total Emplacamentos'']) : 0\",\n          \"as\": \"frota\"\n        },\n        {\n          \"calculate\": \"isValid(datum[''Variacao Mensal Emplacamentos'']) && datum[''Variacao Mensal Emplacamentos''] != null ? toNumber(datum[''Variacao Mensal Emplacamentos'']) : null\",\n          \"as\": \"delta\"\n        },\n        {\n          \"calculate\": \"((datum.frota) >= 1000000 ? replace(format((datum.frota) / 1000000, ''.2f''), ''.'', '','') + '' MM'' : ((datum.frota) >= 1000 ? replace(format((datum.frota) / 1000, (datum.frota) >= 10000 ? ''.1f'' : ''.2f''), ''.'', '','') + '' Mil'' : replace(format(round(datum.frota), '',d''), '','', ''.'') + '' Unid.''))\",\n          \"as\": \"frota_txt\"\n        },\n        {\n          \"calculate\": \"datum.delta == null ? ''Base inicial'' : (((datum.delta) >= 0 ? ''+'' : ''-'') + (abs(datum.delta) >= 1000000 ? replace(format(abs(datum.delta) / 1000000, ''.2f''), ''.'', '','') + '' MM'' : (abs(datum.delta) >= 1000 ? replace(format(abs(datum.delta) / 1000, abs(datum.delta) >= 10000 ? ''.1f'' : ''.2f''), ''.'', '','') + '' Mil'' : replace(format(round(abs(datum.delta)), '',d''), '','', ''.'') + '' Unid.''))) + (datum[''Modo_Exibicao_Ativo''] === ''Valores Mensais'' ? '' vs mês ant.'' : '' no mês'')\",\n          \"as\": \"delta_txt\"\n        },\n        {\n          \"calculate\": \"isValid(datum[''Mes Referencia Emplacamentos'']) && datum[''Mes Referencia Emplacamentos''] !== '''' ? datum[''Mes Referencia Emplacamentos''] : ''2026''\",\n          \"as\": \"mes_badge\"\n        },\n        {\n          \"calculate\": \"datum[''Modo_Exibicao_Ativo''] === ''Valores Mensais''\",\n          \"as\": \"is_mensal\"\n        },\n        {\n          \"calculate\": \"datum.is_mensal ? ''EMPLACAMENTOS (MÊS)'' : ''EMPLACAMENTOS (YTD)''\",\n          \"as\": \"titulo_txt\"\n        },\n        {\n          \"calculate\": \"datum.is_mensal ? ''Emplacamentos mensais (Fenabrave)'' : ''Acumulado no ano (Fenabrave)''\",\n          \"as\": \"footer_txt\"\n        }\n      ],\n      \"layer\": [\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"left\",\n            \"baseline\": \"top\",\n            \"color\": \"#38BDF8\",\n            \"fontSize\": 9.5,\n            \"fontWeight\": \"bold\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 12\n            },\n            \"y\": {\n              \"value\": 11\n            },\n            \"text\": {\n              \"field\": \"titulo_txt\",\n              \"type\": \"nominal\"\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"rect\",\n            \"cornerRadius\": 7,\n            \"fill\": \"rgba(56, 189, 248, 0.14)\",\n            \"stroke\": \"#38BDF8\",\n            \"strokeWidth\": 1\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 132\n            },\n            \"x2\": {\n              \"value\": 202\n            },\n            \"y\": {\n              \"value\": 9\n            },\n            \"y2\": {\n              \"value\": 25\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"center\",\n            \"baseline\": \"middle\",\n            \"color\": \"#FFFFFF\",\n            \"fontSize\": 8.5,\n            \"fontWeight\": \"bold\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 167\n            },\n            \"y\": {\n              \"value\": 17\n            },\n            \"text\": {\n              \"field\": \"mes_badge\",\n              \"type\": \"nominal\"\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"left\",\n            \"baseline\": \"top\",\n            \"color\": \"#FFFFFF\",\n            \"fontSize\": 22.5,\n            \"fontWeight\": \"bold\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 12\n            },\n            \"y\": {\n              \"value\": 30\n            },\n            \"text\": {\n              \"field\": \"frota_txt\",\n              \"type\": \"nominal\"\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"left\",\n            \"baseline\": \"top\",\n            \"color\": \"#34D399\",\n            \"fontSize\": 9.5,\n            \"fontWeight\": \"bold\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 12\n            },\n            \"y\": {\n              \"value\": 62\n            },\n            \"text\": {\n              \"field\": \"delta_txt\",\n              \"type\": \"nominal\"\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"left\",\n            \"baseline\": \"top\",\n            \"color\": \"#7E93AD\",\n            \"fontSize\": 8.5\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 12\n            },\n            \"y\": {\n              \"value\": 81\n            },\n            \"text\": {\n              \"field\": \"footer_txt\",\n              \"type\": \"nominal\"\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"width\": 160,\n      \"height\": 102,\n      \"padding\": 0,\n      \"view\": {\n        \"fill\": \"#0B1B30\",\n        \"stroke\": \"#1A3354\",\n        \"strokeWidth\": 1,\n        \"cornerRadius\": 10\n      },\n      \"transform\": [\n        {\n          \"calculate\": \"isValid(datum[''Emplacamentos Carros'']) ? toNumber(datum[''Emplacamentos Carros'']) : 0\",\n          \"as\": \"val\"\n        },\n        {\n          \"calculate\": \"isValid(datum[''Total Emplacamentos'']) ? toNumber(datum[''Total Emplacamentos'']) : 0\",\n          \"as\": \"frota\"\n        },\n        {\n          \"calculate\": \"((datum.val) >= 1000000 ? replace(format((datum.val) / 1000000, ''.2f''), ''.'', '','') + '' MM'' : ((datum.val) >= 1000 ? replace(format((datum.val) / 1000, (datum.val) >= 10000 ? ''.1f'' : ''.2f''), ''.'', '','') + '' Mil'' : replace(format(round(datum.val), '',d''), '','', ''.'') + '' Unid.''))\",\n          \"as\": \"val_txt\"\n        },\n        {\n          \"calculate\": \"datum.frota > 0 ? datum.val / datum.frota : 0\",\n          \"as\": \"pct\"\n        },\n        {\n          \"calculate\": \"datum.val > 0 ? max(0.03, min(1, datum.pct)) : 0\",\n          \"as\": \"pct_bar\"\n        },\n        {\n          \"calculate\": \"replace(format(datum.pct * 100, ''.1f''), ''.'', '','') + ''%''\",\n          \"as\": \"pct_txt\"\n        },\n        {\n          \"calculate\": \"datum[''Modo_Exibicao_Ativo''] === ''Valores Mensais'' ? ''Passeio • Posição mensal'' : ''Passeio • Emplacamentos YTD''\",\n          \"as\": \"sub_txt\"\n        }\n      ],\n      \"layer\": [\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"text\": \"Carros\",\n            \"align\": \"left\",\n            \"baseline\": \"top\",\n            \"color\": \"#F8FAFC\",\n            \"fontSize\": 11,\n            \"fontWeight\": \"bold\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 10\n            },\n            \"y\": {\n              \"value\": 10\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"rect\",\n            \"cornerRadius\": 7,\n            \"fill\": \"rgba(56, 189, 248, 0.12)\",\n            \"stroke\": \"#1E466E\",\n            \"strokeWidth\": 1\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 109\n            },\n            \"x2\": {\n              \"value\": 151\n            },\n            \"y\": {\n              \"value\": 8\n            },\n            \"y2\": {\n              \"value\": 24\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"center\",\n            \"baseline\": \"middle\",\n            \"color\": \"#38BDF8\",\n            \"fontSize\": 8.5,\n            \"fontWeight\": \"bold\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 130\n            },\n            \"y\": {\n              \"value\": 16\n            },\n            \"text\": {\n              \"field\": \"pct_txt\",\n              \"type\": \"nominal\"\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"left\",\n            \"baseline\": \"top\",\n            \"color\": \"#FFFFFF\",\n            \"fontSize\": 19,\n            \"fontWeight\": \"bold\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 10\n            },\n            \"y\": {\n              \"value\": 30\n            },\n            \"text\": {\n              \"field\": \"val_txt\",\n              \"type\": \"nominal\"\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"left\",\n            \"baseline\": \"top\",\n            \"color\": \"#7E93AD\",\n            \"fontSize\": 8.5\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 10\n            },\n            \"y\": {\n              \"value\": 58\n            },\n            \"text\": {\n              \"field\": \"sub_txt\",\n              \"type\": \"nominal\"\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"bar\",\n            \"height\": 4.5,\n            \"color\": \"#152B49\",\n            \"cornerRadius\": 2\n          },\n          \"encoding\": {\n            \"x\": {\n              \"datum\": 1,\n              \"type\": \"quantitative\",\n              \"scale\": {\n                \"domain\": [\n                  0,\n                  1\n                ],\n                \"range\": [\n                  10,\n                  150\n                ]\n              },\n              \"axis\": null\n            },\n            \"x2\": {\n              \"datum\": 0\n            },\n            \"y\": {\n              \"value\": 82\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"bar\",\n            \"height\": 4.5,\n            \"color\": \"#38BDF8\",\n            \"cornerRadius\": 2\n          },\n          \"encoding\": {\n            \"x\": {\n              \"field\": \"pct_bar\",\n              \"type\": \"quantitative\",\n              \"scale\": {\n                \"domain\": [\n                  0,\n                  1\n                ],\n                \"range\": [\n                  10,\n                  150\n                ]\n              },\n              \"axis\": null\n            },\n            \"x2\": {\n              \"datum\": 0\n            },\n            \"y\": {\n              \"value\": 82\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"width\": 160,\n      \"height\": 102,\n      \"padding\": 0,\n      \"view\": {\n        \"fill\": \"#0B1B30\",\n        \"stroke\": \"#1A3354\",\n        \"strokeWidth\": 1,\n        \"cornerRadius\": 10\n      },\n      \"transform\": [\n        {\n          \"calculate\": \"isValid(datum[''Emplacamentos Motocicletas'']) ? toNumber(datum[''Emplacamentos Motocicletas'']) : 0\",\n          \"as\": \"val\"\n        },\n        {\n          \"calculate\": \"isValid(datum[''Total Emplacamentos'']) ? toNumber(datum[''Total Emplacamentos'']) : 0\",\n          \"as\": \"frota\"\n        },\n        {\n          \"calculate\": \"((datum.val) >= 1000000 ? replace(format((datum.val) / 1000000, ''.2f''), ''.'', '','') + '' MM'' : ((datum.val) >= 1000 ? replace(format((datum.val) / 1000, (datum.val) >= 10000 ? ''.1f'' : ''.2f''), ''.'', '','') + '' Mil'' : replace(format(round(datum.val), '',d''), '','', ''.'') + '' Unid.''))\",\n          \"as\": \"val_txt\"\n        },\n        {\n          \"calculate\": \"datum.frota > 0 ? datum.val / datum.frota : 0\",\n          \"as\": \"pct\"\n        },\n        {\n          \"calculate\": \"datum.val > 0 ? max(0.03, min(1, datum.pct)) : 0\",\n          \"as\": \"pct_bar\"\n        },\n        {\n          \"calculate\": \"replace(format(datum.pct * 100, ''.1f''), ''.'', '','') + ''%''\",\n          \"as\": \"pct_txt\"\n        },\n        {\n          \"calculate\": \"datum[''Modo_Exibicao_Ativo''] === ''Valores Mensais'' ? ''Duas rodas • Posição mensal'' : ''Duas rodas • Emplacamentos YTD''\",\n          \"as\": \"sub_txt\"\n        }\n      ],\n      \"layer\": [\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"text\": \"Motocicletas\",\n            \"align\": \"left\",\n            \"baseline\": \"top\",\n            \"color\": \"#F8FAFC\",\n            \"fontSize\": 11,\n            \"fontWeight\": \"bold\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 10\n            },\n            \"y\": {\n              \"value\": 10\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"rect\",\n            \"cornerRadius\": 7,\n            \"fill\": \"rgba(56, 189, 248, 0.12)\",\n            \"stroke\": \"#1E466E\",\n            \"strokeWidth\": 1\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 109\n            },\n            \"x2\": {\n              \"value\": 151\n            },\n            \"y\": {\n              \"value\": 8\n            },\n            \"y2\": {\n              \"value\": 24\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"center\",\n            \"baseline\": \"middle\",\n            \"color\": \"#38BDF8\",\n            \"fontSize\": 8.5,\n            \"fontWeight\": \"bold\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 130\n            },\n            \"y\": {\n              \"value\": 16\n            },\n            \"text\": {\n              \"field\": \"pct_txt\",\n              \"type\": \"nominal\"\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"left\",\n            \"baseline\": \"top\",\n            \"color\": \"#FFFFFF\",\n            \"fontSize\": 19,\n            \"fontWeight\": \"bold\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 10\n            },\n            \"y\": {\n              \"value\": 30\n            },\n            \"text\": {\n              \"field\": \"val_txt\",\n              \"type\": \"nominal\"\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"left\",\n            \"baseline\": \"top\",\n            \"color\": \"#7E93AD\",\n            \"fontSize\": 8.5\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 10\n            },\n            \"y\": {\n              \"value\": 58\n            },\n            \"text\": {\n              \"field\": \"sub_txt\",\n              \"type\": \"nominal\"\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"bar\",\n            \"height\": 4.5,\n            \"color\": \"#152B49\",\n            \"cornerRadius\": 2\n          },\n          \"encoding\": {\n            \"x\": {\n              \"datum\": 1,\n              \"type\": \"quantitative\",\n              \"scale\": {\n                \"domain\": [\n                  0,\n                  1\n                ],\n                \"range\": [\n                  10,\n                  150\n                ]\n              },\n              \"axis\": null\n            },\n            \"x2\": {\n              \"datum\": 0\n            },\n            \"y\": {\n              \"value\": 82\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"bar\",\n            \"height\": 4.5,\n            \"color\": \"#2563EB\",\n            \"cornerRadius\": 2\n          },\n          \"encoding\": {\n            \"x\": {\n              \"field\": \"pct_bar\",\n              \"type\": \"quantitative\",\n              \"scale\": {\n                \"domain\": [\n                  0,\n                  1\n                ],\n                \"range\": [\n                  10,\n                  150\n                ]\n              },\n              \"axis\": null\n            },\n            \"x2\": {\n              \"datum\": 0\n            },\n            \"y\": {\n              \"value\": 82\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"width\": 160,\n      \"height\": 102,\n      \"padding\": 0,\n      \"view\": {\n        \"fill\": \"#0B1B30\",\n        \"stroke\": \"#1A3354\",\n        \"strokeWidth\": 1,\n        \"cornerRadius\": 10\n      },\n      \"transform\": [\n        {\n          \"calculate\": \"isValid(datum[''Emplacamentos Comercial Leve'']) ? toNumber(datum[''Emplacamentos Comercial Leve'']) : 0\",\n          \"as\": \"val\"\n        },\n        {\n          \"calculate\": \"isValid(datum[''Total Emplacamentos'']) ? toNumber(datum[''Total Emplacamentos'']) : 0\",\n          \"as\": \"frota\"\n        },\n        {\n          \"calculate\": \"((datum.val) >= 1000000 ? replace(format((datum.val) / 1000000, ''.2f''), ''.'', '','') + '' MM'' : ((datum.val) >= 1000 ? replace(format((datum.val) / 1000, (datum.val) >= 10000 ? ''.1f'' : ''.2f''), ''.'', '','') + '' Mil'' : replace(format(round(datum.val), '',d''), '','', ''.'') + '' Unid.''))\",\n          \"as\": \"val_txt\"\n        },\n        {\n          \"calculate\": \"datum.frota > 0 ? datum.val / datum.frota : 0\",\n          \"as\": \"pct\"\n        },\n        {\n          \"calculate\": \"datum.val > 0 ? max(0.03, min(1, datum.pct)) : 0\",\n          \"as\": \"pct_bar\"\n        },\n        {\n          \"calculate\": \"replace(format(datum.pct * 100, ''.1f''), ''.'', '','') + ''%''\",\n          \"as\": \"pct_txt\"\n        }\n      ],\n      \"layer\": [\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"text\": \"Comercial Leve\",\n            \"align\": \"left\",\n            \"baseline\": \"top\",\n            \"color\": \"#F8FAFC\",\n            \"fontSize\": 11,\n            \"fontWeight\": \"bold\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 10\n            },\n            \"y\": {\n              \"value\": 10\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"rect\",\n            \"cornerRadius\": 7,\n            \"fill\": \"rgba(56, 189, 248, 0.12)\",\n            \"stroke\": \"#1E466E\",\n            \"strokeWidth\": 1\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 109\n            },\n            \"x2\": {\n              \"value\": 151\n            },\n            \"y\": {\n              \"value\": 8\n            },\n            \"y2\": {\n              \"value\": 24\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"center\",\n            \"baseline\": \"middle\",\n            \"color\": \"#38BDF8\",\n            \"fontSize\": 8.5,\n            \"fontWeight\": \"bold\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 130\n            },\n            \"y\": {\n              \"value\": 16\n            },\n            \"text\": {\n              \"field\": \"pct_txt\",\n              \"type\": \"nominal\"\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"left\",\n            \"baseline\": \"top\",\n            \"color\": \"#FFFFFF\",\n            \"fontSize\": 19,\n            \"fontWeight\": \"bold\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 10\n            },\n            \"y\": {\n              \"value\": 30\n            },\n            \"text\": {\n              \"field\": \"val_txt\",\n              \"type\": \"nominal\"\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"text\": \"Utilitários e picapes\",\n            \"align\": \"left\",\n            \"baseline\": \"top\",\n            \"color\": \"#7E93AD\",\n            \"fontSize\": 8.5\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 10\n            },\n            \"y\": {\n              \"value\": 58\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"bar\",\n            \"height\": 4.5,\n            \"color\": \"#152B49\",\n            \"cornerRadius\": 2\n          },\n          \"encoding\": {\n            \"x\": {\n              \"datum\": 1,\n              \"type\": \"quantitative\",\n              \"scale\": {\n                \"domain\": [\n                  0,\n                  1\n                ],\n                \"range\": [\n                  10,\n                  150\n                ]\n              },\n              \"axis\": null\n            },\n            \"x2\": {\n              \"datum\": 0\n            },\n            \"y\": {\n              \"value\": 82\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"bar\",\n            \"height\": 4.5,\n            \"color\": \"#0EA5E9\",\n            \"cornerRadius\": 2\n          },\n          \"encoding\": {\n            \"x\": {\n              \"field\": \"pct_bar\",\n              \"type\": \"quantitative\",\n              \"scale\": {\n                \"domain\": [\n                  0,\n                  1\n                ],\n                \"range\": [\n                  10,\n                  150\n                ]\n              },\n              \"axis\": null\n            },\n            \"x2\": {\n              \"datum\": 0\n            },\n            \"y\": {\n              \"value\": 82\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"width\": 160,\n      \"height\": 102,\n      \"padding\": 0,\n      \"view\": {\n        \"fill\": \"#0B1B30\",\n        \"stroke\": \"#1A3354\",\n        \"strokeWidth\": 1,\n        \"cornerRadius\": 10\n      },\n      \"transform\": [\n        {\n          \"calculate\": \"isValid(datum[''Emplacamentos Caminhões'']) ? toNumber(datum[''Emplacamentos Caminhões'']) : 0\",\n          \"as\": \"val\"\n        },\n        {\n          \"calculate\": \"isValid(datum[''Total Emplacamentos'']) ? toNumber(datum[''Total Emplacamentos'']) : 0\",\n          \"as\": \"frota\"\n        },\n        {\n          \"calculate\": \"((datum.val) >= 1000000 ? replace(format((datum.val) / 1000000, ''.2f''), ''.'', '','') + '' MM'' : ((datum.val) >= 1000 ? replace(format((datum.val) / 1000, (datum.val) >= 10000 ? ''.1f'' : ''.2f''), ''.'', '','') + '' Mil'' : replace(format(round(datum.val), '',d''), '','', ''.'') + '' Unid.''))\",\n          \"as\": \"val_txt\"\n        },\n        {\n          \"calculate\": \"datum.frota > 0 ? datum.val / datum.frota : 0\",\n          \"as\": \"pct\"\n        },\n        {\n          \"calculate\": \"datum.val > 0 ? max(0.03, min(1, datum.pct)) : 0\",\n          \"as\": \"pct_bar\"\n        },\n        {\n          \"calculate\": \"replace(format(datum.pct * 100, ''.1f''), ''.'', '','') + ''%''\",\n          \"as\": \"pct_txt\"\n        }\n      ],\n      \"layer\": [\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"text\": \"Caminhões\",\n            \"align\": \"left\",\n            \"baseline\": \"top\",\n            \"color\": \"#F8FAFC\",\n            \"fontSize\": 11,\n            \"fontWeight\": \"bold\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 10\n            },\n            \"y\": {\n              \"value\": 10\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"rect\",\n            \"cornerRadius\": 7,\n            \"fill\": \"rgba(56, 189, 248, 0.12)\",\n            \"stroke\": \"#1E466E\",\n            \"strokeWidth\": 1\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 109\n            },\n            \"x2\": {\n              \"value\": 151\n            },\n            \"y\": {\n              \"value\": 8\n            },\n            \"y2\": {\n              \"value\": 24\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"center\",\n            \"baseline\": \"middle\",\n            \"color\": \"#38BDF8\",\n            \"fontSize\": 8.5,\n            \"fontWeight\": \"bold\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 130\n            },\n            \"y\": {\n              \"value\": 16\n            },\n            \"text\": {\n              \"field\": \"pct_txt\",\n              \"type\": \"nominal\"\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"left\",\n            \"baseline\": \"top\",\n            \"color\": \"#FFFFFF\",\n            \"fontSize\": 19,\n            \"fontWeight\": \"bold\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 10\n            },\n            \"y\": {\n              \"value\": 30\n            },\n            \"text\": {\n              \"field\": \"val_txt\",\n              \"type\": \"nominal\"\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"text\": \"Carga pesada\",\n            \"align\": \"left\",\n            \"baseline\": \"top\",\n            \"color\": \"#7E93AD\",\n            \"fontSize\": 8.5\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 10\n            },\n            \"y\": {\n              \"value\": 58\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"bar\",\n            \"height\": 4.5,\n            \"color\": \"#152B49\",\n            \"cornerRadius\": 2\n          },\n          \"encoding\": {\n            \"x\": {\n              \"datum\": 1,\n              \"type\": \"quantitative\",\n              \"scale\": {\n                \"domain\": [\n                  0,\n                  1\n                ],\n                \"range\": [\n                  10,\n                  150\n                ]\n              },\n              \"axis\": null\n            },\n            \"x2\": {\n              \"datum\": 0\n            },\n            \"y\": {\n              \"value\": 82\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"bar\",\n            \"height\": 4.5,\n            \"color\": \"#6366F1\",\n            \"cornerRadius\": 2\n          },\n          \"encoding\": {\n            \"x\": {\n              \"field\": \"pct_bar\",\n              \"type\": \"quantitative\",\n              \"scale\": {\n                \"domain\": [\n                  0,\n                  1\n                ],\n                \"range\": [\n                  10,\n                  150\n                ]\n              },\n              \"axis\": null\n            },\n            \"x2\": {\n              \"datum\": 0\n            },\n            \"y\": {\n              \"value\": 82\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"width\": 160,\n      \"height\": 102,\n      \"padding\": 0,\n      \"view\": {\n        \"fill\": \"#0B1B30\",\n        \"stroke\": \"#1A3354\",\n        \"strokeWidth\": 1,\n        \"cornerRadius\": 10\n      },\n      \"transform\": [\n        {\n          \"calculate\": \"isValid(datum[''Emplacamentos Ônibus'']) ? toNumber(datum[''Emplacamentos Ônibus'']) : 0\",\n          \"as\": \"val\"\n        },\n        {\n          \"calculate\": \"isValid(datum[''Total Emplacamentos'']) ? toNumber(datum[''Total Emplacamentos'']) : 0\",\n          \"as\": \"frota\"\n        },\n        {\n          \"calculate\": \"((datum.val) >= 1000000 ? replace(format((datum.val) / 1000000, ''.2f''), ''.'', '','') + '' MM'' : ((datum.val) >= 1000 ? replace(format((datum.val) / 1000, (datum.val) >= 10000 ? ''.1f'' : ''.2f''), ''.'', '','') + '' Mil'' : replace(format(round(datum.val), '',d''), '','', ''.'') + '' Unid.''))\",\n          \"as\": \"val_txt\"\n        },\n        {\n          \"calculate\": \"datum.frota > 0 ? datum.val / datum.frota : 0\",\n          \"as\": \"pct\"\n        },\n        {\n          \"calculate\": \"datum.val > 0 ? max(0.03, min(1, datum.pct)) : 0\",\n          \"as\": \"pct_bar\"\n        },\n        {\n          \"calculate\": \"replace(format(datum.pct * 100, ''.1f''), ''.'', '','') + ''%''\",\n          \"as\": \"pct_txt\"\n        }\n      ],\n      \"layer\": [\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"text\": \"Ônibus\",\n            \"align\": \"left\",\n            \"baseline\": \"top\",\n            \"color\": \"#F8FAFC\",\n            \"fontSize\": 11,\n            \"fontWeight\": \"bold\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 10\n            },\n            \"y\": {\n              \"value\": 10\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"rect\",\n            \"cornerRadius\": 7,\n            \"fill\": \"rgba(56, 189, 248, 0.12)\",\n            \"stroke\": \"#1E466E\",\n            \"strokeWidth\": 1\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 109\n            },\n            \"x2\": {\n              \"value\": 151\n            },\n            \"y\": {\n              \"value\": 8\n            },\n            \"y2\": {\n              \"value\": 24\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"center\",\n            \"baseline\": \"middle\",\n            \"color\": \"#38BDF8\",\n            \"fontSize\": 8.5,\n            \"fontWeight\": \"bold\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 130\n            },\n            \"y\": {\n              \"value\": 16\n            },\n            \"text\": {\n              \"field\": \"pct_txt\",\n              \"type\": \"nominal\"\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"left\",\n            \"baseline\": \"top\",\n            \"color\": \"#FFFFFF\",\n            \"fontSize\": 19,\n            \"fontWeight\": \"bold\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 10\n            },\n            \"y\": {\n              \"value\": 30\n            },\n            \"text\": {\n              \"field\": \"val_txt\",\n              \"type\": \"nominal\"\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"text\": \"Transporte coletivo\",\n            \"align\": \"left\",\n            \"baseline\": \"top\",\n            \"color\": \"#7E93AD\",\n            \"fontSize\": 8.5\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 10\n            },\n            \"y\": {\n              \"value\": 58\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"bar\",\n            \"height\": 4.5,\n            \"color\": \"#152B49\",\n            \"cornerRadius\": 2\n          },\n          \"encoding\": {\n            \"x\": {\n              \"datum\": 1,\n              \"type\": \"quantitative\",\n              \"scale\": {\n                \"domain\": [\n                  0,\n                  1\n                ],\n                \"range\": [\n                  10,\n                  150\n                ]\n              },\n              \"axis\": null\n            },\n            \"x2\": {\n              \"datum\": 0\n            },\n            \"y\": {\n              \"value\": 82\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"bar\",\n            \"height\": 4.5,\n            \"color\": \"#14B8A6\",\n            \"cornerRadius\": 2\n          },\n          \"encoding\": {\n            \"x\": {\n              \"field\": \"pct_bar\",\n              \"type\": \"quantitative\",\n              \"scale\": {\n                \"domain\": [\n                  0,\n                  1\n                ],\n                \"range\": [\n                  10,\n                  150\n                ]\n              },\n              \"axis\": null\n            },\n            \"x2\": {\n              \"datum\": 0\n            },\n            \"y\": {\n              \"value\": 82\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"width\": 175,\n      \"height\": 102,\n      \"padding\": 0,\n      \"view\": {\n        \"fill\": \"#0B1B30\",\n        \"stroke\": \"#1A3354\",\n        \"strokeWidth\": 1,\n        \"cornerRadius\": 10\n      },\n      \"transform\": [\n        {\n          \"calculate\": \"isValid(datum[''Emplacamentos Outros'']) ? toNumber(datum[''Emplacamentos Outros'']) : 0\",\n          \"as\": \"val\"\n        },\n        {\n          \"calculate\": \"isValid(datum[''Total Emplacamentos'']) ? toNumber(datum[''Total Emplacamentos'']) : 0\",\n          \"as\": \"frota\"\n        },\n        {\n          \"calculate\": \"((datum.val) >= 1000000 ? replace(format((datum.val) / 1000000, ''.2f''), ''.'', '','') + '' MM'' : ((datum.val) >= 1000 ? replace(format((datum.val) / 1000, (datum.val) >= 10000 ? ''.1f'' : ''.2f''), ''.'', '','') + '' Mil'' : replace(format(round(datum.val), '',d''), '','', ''.'') + '' Unid.''))\",\n          \"as\": \"val_txt\"\n        },\n        {\n          \"calculate\": \"datum.frota > 0 ? datum.val / datum.frota : 0\",\n          \"as\": \"pct\"\n        },\n        {\n          \"calculate\": \"datum.val > 0 ? max(0.03, min(1, datum.pct)) : 0\",\n          \"as\": \"pct_bar\"\n        },\n        {\n          \"calculate\": \"replace(format(datum.pct * 100, ''.1f''), ''.'', '','') + ''%''\",\n          \"as\": \"pct_txt\"\n        }\n      ],\n      \"layer\": [\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"text\": \"Outros\",\n            \"align\": \"left\",\n            \"baseline\": \"top\",\n            \"color\": \"#F8FAFC\",\n            \"fontSize\": 11,\n            \"fontWeight\": \"bold\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 10\n            },\n            \"y\": {\n              \"value\": 10\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"rect\",\n            \"cornerRadius\": 7,\n            \"fill\": \"rgba(56, 189, 248, 0.12)\",\n            \"stroke\": \"#1E466E\",\n            \"strokeWidth\": 1\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 109\n            },\n            \"x2\": {\n              \"value\": 151\n            },\n            \"y\": {\n              \"value\": 8\n            },\n            \"y2\": {\n              \"value\": 24\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"center\",\n            \"baseline\": \"middle\",\n            \"color\": \"#38BDF8\",\n            \"fontSize\": 8.5,\n            \"fontWeight\": \"bold\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 130\n            },\n            \"y\": {\n              \"value\": 16\n            },\n            \"text\": {\n              \"field\": \"pct_txt\",\n              \"type\": \"nominal\"\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"left\",\n            \"baseline\": \"top\",\n            \"color\": \"#FFFFFF\",\n            \"fontSize\": 19,\n            \"fontWeight\": \"bold\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 10\n            },\n            \"y\": {\n              \"value\": 30\n            },\n            \"text\": {\n              \"field\": \"val_txt\",\n              \"type\": \"nominal\"\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"text\": \"Reboques e demais\",\n            \"align\": \"left\",\n            \"baseline\": \"top\",\n            \"color\": \"#7E93AD\",\n            \"fontSize\": 8.5\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 10\n            },\n            \"y\": {\n              \"value\": 58\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"bar\",\n            \"height\": 4.5,\n            \"color\": \"#152B49\",\n            \"cornerRadius\": 2\n          },\n          \"encoding\": {\n            \"x\": {\n              \"datum\": 1,\n              \"type\": \"quantitative\",\n              \"scale\": {\n                \"domain\": [\n                  0,\n                  1\n                ],\n                \"range\": [\n                  10,\n                  150\n                ]\n              },\n              \"axis\": null\n            },\n            \"x2\": {\n              \"datum\": 0\n            },\n            \"y\": {\n              \"value\": 82\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"bar\",\n            \"height\": 4.5,\n            \"color\": \"#64748B\",\n            \"cornerRadius\": 2\n          },\n          \"encoding\": {\n            \"x\": {\n              \"field\": \"pct_bar\",\n              \"type\": \"quantitative\",\n              \"scale\": {\n                \"domain\": [\n                  0,\n                  1\n                ],\n                \"range\": [\n                  10,\n                  150\n                ]\n              },\n              \"axis\": null\n            },\n            \"x2\": {\n              \"datum\": 0\n            },\n            \"y\": {\n              \"value\": 82\n            }\n          }\n        }\n      ]\n    }\n  ]\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenuSelector": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectionMaxDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            },
+            "selectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'simple'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.3'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "106D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "1256D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "editor": [
+        {
+          "properties": {
+            "theme": {
+              "expr": {
+                "Literal": {
+                  "Value": "'light'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

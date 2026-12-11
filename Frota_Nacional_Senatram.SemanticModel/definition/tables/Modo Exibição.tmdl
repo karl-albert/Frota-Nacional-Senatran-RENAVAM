@@ -1,0 +1,27 @@
+table 'Modo Exibição'
+	lineageTag: 7c3e9a1b-4d2f-4e8a-9b1c-2d3e4f5a6b7c
+
+	column Modo
+		lineageTag: 7982bf79-e75a-439c-b622-f815299873da
+		isNameInferred
+		sourceColumn: [Modo]
+
+	column Ordem
+		lineageTag: a8b3c160-62a1-4085-b72a-d93c3a6cb6f6
+		isNameInferred
+		sourceColumn: [Ordem]
+
+	partition 'Modo Exibição' = calculated
+		mode: import
+		source =
+				DATATABLE(
+					"Modo", STRING,
+					"Ordem", INTEGER,
+					{
+						{ "Valores Acumulados Ano", 1 },
+						{ "Valores Mensais", 2 }
+					}
+				)
+
+	annotation PBI_Id = a1b2c3d4e5f64789a0b1c2d3e4f5a6b7
+

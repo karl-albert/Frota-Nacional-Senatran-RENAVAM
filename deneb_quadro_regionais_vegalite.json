@@ -1,0 +1,464 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Quadro Desempenho por Regiões - Frota Nacional",
+  "width": 440,
+  "height": 296,
+  "padding": 0,
+  "background": "transparent",
+  "view": {
+    "fill": "#07172A",
+    "stroke": "#0078D4",
+    "strokeWidth": 1.5,
+    "cornerRadius": 16
+  },
+  "layer": [
+    {
+      "description": "1. Cabeçalho Estático - Título",
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "text": "Desempenho por Regiões",
+        "align": "left",
+        "baseline": "top",
+        "color": "#FFFFFF",
+        "fontSize": 15,
+        "fontWeight": "bold",
+        "font": "Segoe UI, Arial, sans-serif"
+      },
+      "encoding": {
+        "x": {
+          "value": 16
+        },
+        "y": {
+          "value": 14
+        }
+      }
+    },
+    {
+      "description": "1. Cabeçalho Estático - Subtítulo",
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "text": "Qtda de Veiculos no YTDA Fotografia da Frota Nacional",
+        "align": "left",
+        "baseline": "top",
+        "color": "#94A3B8",
+        "fontSize": 10,
+        "fontWeight": "normal",
+        "font": "Segoe UI, Arial, sans-serif"
+      },
+      "encoding": {
+        "x": {
+          "value": 16
+        },
+        "y": {
+          "value": 34
+        }
+      }
+    },
+    {
+      "description": "1. Coluna Header - Região",
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "text": "REGIÃO",
+        "align": "left",
+        "baseline": "top",
+        "color": "#64748B",
+        "fontSize": 9.5,
+        "fontWeight": "bold",
+        "font": "Segoe UI, Arial, sans-serif"
+      },
+      "encoding": {
+        "x": {
+          "value": 28
+        },
+        "y": {
+          "value": 54
+        }
+      }
+    },
+    {
+      "description": "1. Coluna Header - Qtd",
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "text": "QTDA YTDA",
+        "align": "right",
+        "baseline": "top",
+        "color": "#64748B",
+        "fontSize": 9.5,
+        "fontWeight": "bold",
+        "font": "Segoe UI, Arial, sans-serif"
+      },
+      "encoding": {
+        "x": {
+          "value": 220
+        },
+        "y": {
+          "value": 54
+        }
+      }
+    },
+    {
+      "description": "1. Coluna Header - % Importância",
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "text": "% IMPORTANCIA DO TOTAL",
+        "align": "right",
+        "baseline": "top",
+        "color": "#64748B",
+        "fontSize": 9.5,
+        "fontWeight": "bold",
+        "font": "Segoe UI, Arial, sans-serif"
+      },
+      "encoding": {
+        "x": {
+          "value": 414
+        },
+        "y": {
+          "value": 54
+        }
+      }
+    },
+    {
+      "description": "2. Camada das Regiões (Dados Dinâmicos com Espaçamento Balanceado)",
+      "data": {
+        "name": "dataset"
+      },
+      "transform": [
+        {
+          "calculate": "datum.Regionais != null ? datum.Regionais : (datum['Depara_Municipios[Regionais]'] != null ? datum['Depara_Municipios[Regionais]'] : (datum.Região != null ? datum.Região : (datum['Região'] != null ? datum['Região'] : (datum['Depara_Municipios[Região]'] != null ? datum['Depara_Municipios[Região]'] : (datum.Regiao != null ? datum.Regiao : (datum['Depara_Municipios[Regiao]'] != null ? datum['Depara_Municipios[Regiao]'] : ''))))))",
+          "as": "raw_regionais"
+        },
+        {
+          "calculate": "toNumber(datum.Quantidades != null ? datum.Quantidades : (datum['Base Higienizada[Quantidades]'] != null ? datum['Base Higienizada[Quantidades]'] : (datum.Qtd_Veiculos != null ? datum.Qtd_Veiculos : (datum['Qtd_Veiculos'] != null ? datum['Qtd_Veiculos'] : (datum['Qtd. Veículos'] != null ? datum['Qtd. Veículos'] : (datum['I_Frota_por_UF_Municipio_Marca_e_Modelo_Ano_Outubro_2026[Qtd. Veículos]'] != null ? datum['I_Frota_por_UF_Municipio_Marca_e_Modelo_Ano_Outubro_2026[Qtd. Veículos]'] : (datum.Qtd != null ? datum.Qtd : 0)))))))",
+          "as": "raw_qtd"
+        },
+        {
+          "calculate": "datum.raw_regionais == 'SUDESTE' || datum.raw_regionais == 'Sudeste' ? 'Sudeste' : (datum.raw_regionais == 'SUL' || datum.raw_regionais == 'Sul' ? 'Sul' : (datum.raw_regionais == 'NORDESTE' || datum.raw_regionais == 'Nordeste' ? 'Nordeste' : (datum.raw_regionais == 'CENTRO OESTE' || datum.raw_regionais == 'Centro Oeste' ? 'Centro Oeste' : (datum.raw_regionais == 'NORTE' || datum.raw_regionais == 'Norte' ? 'Norte' : (datum.raw_regionais == null || datum.raw_regionais == '' || datum.raw_regionais == 'SEM INFORMAÇÃO' || datum.raw_regionais == 'SEM INFORMACAO' || datum.raw_regionais == 'Sem Informação' ? 'Sem Informação' : datum.raw_regionais)))))",
+          "as": "regiao_nome"
+        },
+        {
+          "aggregate": [
+            {
+              "op": "sum",
+              "field": "raw_qtd",
+              "as": "qtd"
+            }
+          ],
+          "groupby": [
+            "regiao_nome"
+          ]
+        },
+        {
+          "joinaggregate": [
+            {
+              "op": "sum",
+              "field": "qtd",
+              "as": "total_brasil"
+            }
+          ]
+        },
+        {
+          "calculate": "datum.total_brasil > 0 ? datum.qtd / datum.total_brasil : 0",
+          "as": "pct"
+        },
+        {
+          "calculate": "datum.qtd >= 1000000 ? replace(format(datum.qtd / 1000000, '.2f'), '.', ',') + ' MM' : (datum.qtd >= 1000 ? replace(format(datum.qtd / 1000, datum.qtd >= 10000 ? '.1f' : '.2f'), '.', ',') + ' Mil' : replace(format(round(datum.qtd), ',d'), ',', '.') + ' Unid.')",
+          "as": "qtd_txt"
+        },
+        {
+          "calculate": "replace(format(datum.pct * 100, '.1f'), '.', ',') + '%'",
+          "as": "pct_txt"
+        }
+      ],
+      "layer": [
+        {
+          "description": "Cápsula da Linha da Região (com gap vertical de 6px)",
+          "mark": {
+            "type": "rect",
+            "height": 24,
+            "cornerRadius": 7,
+            "fill": "rgba(15, 23, 42, 0.45)",
+            "stroke": "#1E3A5F",
+            "strokeWidth": 1
+          },
+          "encoding": {
+            "x": {
+              "value": 16
+            },
+            "x2": {
+              "value": 424
+            },
+            "y": {
+              "field": "regiao_nome",
+              "type": "nominal",
+              "sort": {
+                "field": "qtd",
+                "order": "descending"
+              },
+              "scale": {
+                "range": [
+                  68,
+                  246
+                ]
+              },
+              "axis": null
+            }
+          }
+        },
+        {
+          "description": "Nome da Região",
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "middle",
+            "color": "#FFFFFF",
+            "fontSize": 11,
+            "fontWeight": "bold",
+            "font": "Segoe UI, Arial, sans-serif"
+          },
+          "encoding": {
+            "x": {
+              "value": 28
+            },
+            "y": {
+              "field": "regiao_nome",
+              "type": "nominal",
+              "sort": {
+                "field": "qtd",
+                "order": "descending"
+              },
+              "scale": {
+                "range": [
+                  68,
+                  246
+                ]
+              },
+              "axis": null
+            },
+            "text": {
+              "field": "regiao_nome",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "description": "Quantidade da Região",
+          "mark": {
+            "type": "text",
+            "align": "right",
+            "baseline": "middle",
+            "color": "#FFFFFF",
+            "fontSize": 11,
+            "fontWeight": "600",
+            "font": "Segoe UI, Arial, sans-serif"
+          },
+          "encoding": {
+            "x": {
+              "value": 220
+            },
+            "y": {
+              "field": "regiao_nome",
+              "type": "nominal",
+              "sort": {
+                "field": "qtd",
+                "order": "descending"
+              },
+              "scale": {
+                "range": [
+                  68,
+                  246
+                ]
+              },
+              "axis": null
+            },
+            "text": {
+              "field": "qtd_txt",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "description": "% Importância da Região",
+          "mark": {
+            "type": "text",
+            "align": "right",
+            "baseline": "middle",
+            "color": "#FBBF24",
+            "fontSize": 11,
+            "fontWeight": "bold",
+            "font": "Segoe UI, Arial, sans-serif"
+          },
+          "encoding": {
+            "x": {
+              "value": 414
+            },
+            "y": {
+              "field": "regiao_nome",
+              "type": "nominal",
+              "sort": {
+                "field": "qtd",
+                "order": "descending"
+              },
+              "scale": {
+                "range": [
+                  68,
+                  246
+                ]
+              },
+              "axis": null
+            },
+            "text": {
+              "field": "pct_txt",
+              "type": "nominal"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "description": "3. Camada Total Brasil (Linha de Destaque no Rodapé)",
+      "data": {
+        "name": "dataset"
+      },
+      "transform": [
+        {
+          "calculate": "datum.Regionais != null ? datum.Regionais : (datum['Depara_Municipios[Regionais]'] != null ? datum['Depara_Municipios[Regionais]'] : (datum.Região != null ? datum.Região : (datum['Região'] != null ? datum['Região'] : (datum['Depara_Municipios[Região]'] != null ? datum['Depara_Municipios[Região]'] : (datum.Regiao != null ? datum.Regiao : (datum['Depara_Municipios[Regiao]'] != null ? datum['Depara_Municipios[Regiao]'] : ''))))))",
+          "as": "raw_regionais"
+        },
+        {
+          "calculate": "toNumber(datum.Quantidades != null ? datum.Quantidades : (datum['Base Higienizada[Quantidades]'] != null ? datum['Base Higienizada[Quantidades]'] : (datum.Qtd_Veiculos != null ? datum.Qtd_Veiculos : (datum['Qtd_Veiculos'] != null ? datum['Qtd_Veiculos'] : (datum['Qtd. Veículos'] != null ? datum['Qtd. Veículos'] : (datum['I_Frota_por_UF_Municipio_Marca_e_Modelo_Ano_Outubro_2026[Qtd. Veículos]'] != null ? datum['I_Frota_por_UF_Municipio_Marca_e_Modelo_Ano_Outubro_2026[Qtd. Veículos]'] : (datum.Qtd != null ? datum.Qtd : 0)))))))",
+          "as": "raw_qtd"
+        },
+        {
+          "aggregate": [
+            {
+              "op": "sum",
+              "field": "raw_qtd",
+              "as": "total_brasil"
+            }
+          ]
+        },
+        {
+          "calculate": "datum.total_brasil >= 1000000 ? replace(format(datum.total_brasil / 1000000, '.2f'), '.', ',') + ' MM' : (datum.total_brasil >= 1000 ? replace(format(datum.total_brasil / 1000, datum.total_brasil >= 10000 ? '.1f' : '.2f'), '.', ',') + ' Mil' : replace(format(round(datum.total_brasil), ',d'), ',', '.') + ' Unid.')",
+          "as": "total_qtd_txt"
+        }
+      ],
+      "layer": [
+        {
+          "description": "Cápsula Roxa do Total Brasil",
+          "mark": {
+            "type": "rect",
+            "cornerRadius": 7,
+            "fill": "rgba(99, 102, 241, 0.12)",
+            "stroke": "#818CF8",
+            "strokeWidth": 1.4
+          },
+          "encoding": {
+            "x": {
+              "value": 16
+            },
+            "x2": {
+              "value": 424
+            },
+            "y": {
+              "value": 251
+            },
+            "y2": {
+              "value": 282
+            }
+          }
+        },
+        {
+          "description": "Texto 'Total Brasil'",
+          "mark": {
+            "type": "text",
+            "text": "Total Brasil",
+            "align": "left",
+            "baseline": "middle",
+            "color": "#FFFFFF",
+            "fontSize": 11.5,
+            "fontWeight": "bold",
+            "font": "Segoe UI, Arial, sans-serif"
+          },
+          "encoding": {
+            "x": {
+              "value": 28
+            },
+            "y": {
+              "value": 266.5
+            }
+          }
+        },
+        {
+          "description": "Valor Total Brasil",
+          "mark": {
+            "type": "text",
+            "align": "right",
+            "baseline": "middle",
+            "color": "#FFFFFF",
+            "fontSize": 11.5,
+            "fontWeight": "bold",
+            "font": "Segoe UI, Arial, sans-serif"
+          },
+          "encoding": {
+            "x": {
+              "value": 220
+            },
+            "y": {
+              "value": 266.5
+            },
+            "text": {
+              "field": "total_qtd_txt",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "description": "100,0% do Total Brasil",
+          "mark": {
+            "type": "text",
+            "text": "100,0%",
+            "align": "right",
+            "baseline": "middle",
+            "color": "#FBBF24",
+            "fontSize": 11,
+            "fontWeight": "bold",
+            "font": "Segoe UI, Arial, sans-serif"
+          },
+          "encoding": {
+            "x": {
+              "value": 414
+            },
+            "y": {
+              "value": 266.5
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

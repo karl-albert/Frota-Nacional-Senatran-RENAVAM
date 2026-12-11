@@ -1,0 +1,705 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "usermeta": {
+    "deneb": {
+      "build": "",
+      "metaVersion": 1,
+      "provider": "vegaLite",
+      "providerVersion": "5.20.1"
+    },
+    "interactivity": {
+      "tooltip": true,
+      "contextMenu": true,
+      "selection": false,
+      "dataPointLimit": 50
+    },
+    "information": {
+      "name": "Evolução Mensal da Frota (12 Meses)",
+      "description": "Gráfico de barras mensal com 12 posições fixas (Jan a Dez) em ordem cronológica ligado ao dataset e medida Quantidades",
+      "author": "Antigravity"
+    },
+    "dataset": [
+      {
+        "key": "__0__",
+        "name": "Mês",
+        "description": "Arraste 'Frota'[Mês] (ou 'Frota'[Mês Abrev])",
+        "kind": "column",
+        "type": "text"
+      },
+      {
+        "key": "__1__",
+        "name": "Quantidades",
+        "description": "Arraste a medida [Quantidades] (ou [Qtd_Veiculos])",
+        "kind": "measure",
+        "type": "numeric"
+      }
+    ]
+  },
+  "width": "container",
+  "height": 296,
+  "padding": 0,
+  "background": "transparent",
+  "view": {
+    "fill": "#07172A",
+    "stroke": "#0078D4",
+    "strokeWidth": 1.5,
+    "cornerRadius": 16
+  },
+  "config": {
+    "font": "Segoe UI, Arial, sans-serif"
+  },
+  "layer": [
+    {
+      "description": "1. Cabeçalho Estático - Título",
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "text": "Evolução Mensal da Frota (Ano Fab. 2026)",
+        "align": "left",
+        "baseline": "top",
+        "color": "#FFFFFF",
+        "fontSize": 18,
+        "fontWeight": "bold",
+        "font": "Segoe UI, Arial, sans-serif"
+      },
+      "encoding": {
+        "x": {
+          "value": 18
+        },
+        "y": {
+          "value": 14
+        }
+      }
+    },
+    {
+      "description": "1. Cabeçalho Estático - Subtítulo",
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "text": "Visão anual de 12 meses (Jan–Dez) • Ordem cronológica • Incremento vs mês anterior",
+        "align": "left",
+        "baseline": "top",
+        "color": "#94A3B8",
+        "fontSize": 13,
+        "fontWeight": "normal",
+        "font": "Segoe UI, Arial, sans-serif"
+      },
+      "encoding": {
+        "x": {
+          "value": 18
+        },
+        "y": {
+          "value": 38
+        }
+      }
+    },
+    {
+      "description": "2. Grade Fixa de 12 Posições (Jan a Dez em Ordem Cronológica)",
+      "data": {
+        "values": [
+          { "mes_num": 1, "mes_abrev": "Jan", "mes_nome": "Janeiro", "status": "Sem dados carregados" },
+          { "mes_num": 2, "mes_abrev": "Fev", "mes_nome": "Fevereiro", "status": "Sem dados carregados" },
+          { "mes_num": 3, "mes_abrev": "Mar", "mes_nome": "Março", "status": "Sem dados carregados" },
+          { "mes_num": 4, "mes_abrev": "Abr", "mes_nome": "Abril", "status": "Sem dados carregados" },
+          { "mes_num": 5, "mes_abrev": "Mai", "mes_nome": "Maio", "status": "Sem dados carregados" },
+          { "mes_num": 6, "mes_abrev": "Jun", "mes_nome": "Junho", "status": "Sem dados carregados" },
+          { "mes_num": 7, "mes_abrev": "Jul", "mes_nome": "Julho", "status": "Sem dados carregados" },
+          { "mes_num": 8, "mes_abrev": "Ago", "mes_nome": "Agosto", "status": "Sem dados carregados" },
+          { "mes_num": 9, "mes_abrev": "Set", "mes_nome": "Setembro", "status": "Sem dados carregados" },
+          { "mes_num": 10, "mes_abrev": "Out", "mes_nome": "Outubro", "status": "Sem dados carregados" },
+          { "mes_num": 11, "mes_abrev": "Nov", "mes_nome": "Novembro", "status": "Sem dados carregados" },
+          { "mes_num": 12, "mes_abrev": "Dez", "mes_nome": "Dezembro", "status": "Sem dados carregados" }
+        ]
+      },
+      "layer": [
+        {
+          "description": "Slot de fundo reservado para cada um dos 12 meses",
+          "mark": {
+            "type": "rect",
+            "width": {
+              "band": 0.58
+            },
+            "cornerRadius": 4,
+            "fill": "#0B1E36",
+            "stroke": "#1E3A5F",
+            "strokeWidth": 0.8,
+            "tooltip": true
+          },
+          "encoding": {
+            "x": {
+              "field": "mes_abrev",
+              "type": "nominal",
+              "scale": {
+                "domain": [
+                  "Jan",
+                  "Fev",
+                  "Mar",
+                  "Abr",
+                  "Mai",
+                  "Jun",
+                  "Jul",
+                  "Ago",
+                  "Set",
+                  "Out",
+                  "Nov",
+                  "Dez"
+                ],
+                "paddingInner": 0.24,
+                "paddingOuter": 0.30
+              },
+              "axis": null
+            },
+            "y": {
+              "value": 114
+            },
+            "y2": {
+              "value": 250
+            },
+            "tooltip": [
+              {
+                "field": "mes_nome",
+                "type": "nominal",
+                "title": "Mês"
+              },
+              {
+                "field": "status",
+                "type": "nominal",
+                "title": "Status"
+              }
+            ]
+          }
+        },
+        {
+          "description": "Rótulo base dos 12 meses no eixo X (meses sem dados ficam discretos)",
+          "mark": {
+            "type": "text",
+            "align": "center",
+            "baseline": "top",
+            "fontSize": 11.5,
+            "fontWeight": "bold",
+            "color": "#475569"
+          },
+          "encoding": {
+            "x": {
+              "field": "mes_abrev",
+              "type": "nominal",
+              "scale": {
+                "domain": [
+                  "Jan",
+                  "Fev",
+                  "Mar",
+                  "Abr",
+                  "Mai",
+                  "Jun",
+                  "Jul",
+                  "Ago",
+                  "Set",
+                  "Out",
+                  "Nov",
+                  "Dez"
+                ],
+                "paddingInner": 0.24,
+                "paddingOuter": 0.30
+              },
+              "axis": null
+            },
+            "y": {
+              "value": 258
+            },
+            "text": {
+              "field": "mes_abrev",
+              "type": "nominal"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "description": "3. Camada dos Dados do Power BI (Ligada ao dataset)",
+      "data": {
+        "name": "dataset"
+      },
+      "transform": [
+        {
+          "calculate": "isValid(datum['Mês Abrev']) ? trim(toString(datum['Mês Abrev'])) : (isValid(datum['Frota[Mês Abrev]']) ? trim(toString(datum['Frota[Mês Abrev]'])) : (isValid(datum['Mês']) ? trim(toString(datum['Mês'])) : (isValid(datum['Frota[Mês]']) ? trim(toString(datum['Frota[Mês]'])) : (isValid(datum['Mes']) ? trim(toString(datum['Mes'])) : ''))))",
+          "as": "raw_mes_str"
+        },
+        {
+          "calculate": "lower(datum.raw_mes_str)",
+          "as": "mes_low"
+        },
+        {
+          "calculate": "isValid(datum['Mês Num']) && isFinite(toNumber(datum['Mês Num'])) ? floor(toNumber(datum['Mês Num'])) : (isValid(datum['Frota[Mês Num]']) && isFinite(toNumber(datum['Frota[Mês Num]'])) ? floor(toNumber(datum['Frota[Mês Num]'])) : 0)",
+          "as": "raw_mes_num"
+        },
+        {
+          "calculate": "datum.raw_mes_num >= 1 && datum.raw_mes_num <= 12 ? datum.raw_mes_num : (datum.mes_low === 'jan' || datum.mes_low === 'janeiro' || datum.mes_low === '1' || datum.mes_low === '01' ? 1 : (datum.mes_low === 'fev' || datum.mes_low === 'fevereiro' || datum.mes_low === '2' || datum.mes_low === '02' ? 2 : (datum.mes_low === 'mar' || datum.mes_low === 'março' || datum.mes_low === 'marco' || datum.mes_low === '3' || datum.mes_low === '03' ? 3 : (datum.mes_low === 'abr' || datum.mes_low === 'abril' || datum.mes_low === '4' || datum.mes_low === '04' ? 4 : (datum.mes_low === 'mai' || datum.mes_low === 'maio' || datum.mes_low === '5' || datum.mes_low === '05' ? 5 : (datum.mes_low === 'jun' || datum.mes_low === 'junho' || datum.mes_low === '6' || datum.mes_low === '06' ? 6 : (datum.mes_low === 'jul' || datum.mes_low === 'julho' || datum.mes_low === '7' || datum.mes_low === '07' ? 7 : (datum.mes_low === 'ago' || datum.mes_low === 'agosto' || datum.mes_low === '8' || datum.mes_low === '08' ? 8 : (datum.mes_low === 'set' || datum.mes_low === 'setembro' || datum.mes_low === '9' || datum.mes_low === '09' ? 9 : (datum.mes_low === 'out' || datum.mes_low === 'outubro' || datum.mes_low === '10' ? 10 : (datum.mes_low === 'nov' || datum.mes_low === 'novembro' || datum.mes_low === '11' ? 11 : (datum.mes_low === 'dez' || datum.mes_low === 'dezembro' || datum.mes_low === '12' ? 12 : 0))))))))))))",
+          "as": "mes_num"
+        },
+        {
+          "calculate": "datum.mes_num === 1 ? 'Jan' : (datum.mes_num === 2 ? 'Fev' : (datum.mes_num === 3 ? 'Mar' : (datum.mes_num === 4 ? 'Abr' : (datum.mes_num === 5 ? 'Mai' : (datum.mes_num === 6 ? 'Jun' : (datum.mes_num === 7 ? 'Jul' : (datum.mes_num === 8 ? 'Ago' : (datum.mes_num === 9 ? 'Set' : (datum.mes_num === 10 ? 'Out' : (datum.mes_num === 11 ? 'Nov' : (datum.mes_num === 12 ? 'Dez' : '')))))))))))",
+          "as": "mes_abrev"
+        },
+        {
+          "calculate": "datum.mes_num === 1 ? 'Janeiro' : (datum.mes_num === 2 ? 'Fevereiro' : (datum.mes_num === 3 ? 'Março' : (datum.mes_num === 4 ? 'Abril' : (datum.mes_num === 5 ? 'Maio' : (datum.mes_num === 6 ? 'Junho' : (datum.mes_num === 7 ? 'Julho' : (datum.mes_num === 8 ? 'Agosto' : (datum.mes_num === 9 ? 'Setembro' : (datum.mes_num === 10 ? 'Outubro' : (datum.mes_num === 11 ? 'Novembro' : (datum.mes_num === 12 ? 'Dezembro' : '')))))))))))",
+          "as": "mes_nome"
+        },
+        {
+          "calculate": "isValid(datum['Quantidades']) ? toNumber(datum['Quantidades']) : (isValid(datum['Base Higienizada[Quantidades]']) ? toNumber(datum['Base Higienizada[Quantidades]']) : (isValid(datum['Qtd_Veiculos']) ? toNumber(datum['Qtd_Veiculos']) : (isValid(datum['Frota[Qtd_Veiculos]']) ? toNumber(datum['Frota[Qtd_Veiculos]']) : (isValid(datum['Qtd Veículos']) ? toNumber(datum['Qtd Veículos']) : (isValid(datum['Qtd. Veículos']) ? toNumber(datum['Qtd. Veículos']) : 0)))))",
+          "as": "raw_qtd"
+        },
+        {
+          "filter": "isValid(datum.raw_qtd) && isFinite(datum.raw_qtd) && datum.raw_qtd > 0 && datum.mes_num >= 1 && datum.mes_num <= 12"
+        },
+        {
+          "aggregate": [
+            {
+              "op": "sum",
+              "field": "raw_qtd",
+              "as": "qtd"
+            }
+          ],
+          "groupby": [
+            "mes_num",
+            "mes_abrev",
+            "mes_nome"
+          ]
+        },
+        {
+          "window": [
+            {
+              "op": "row_number",
+              "as": "row_i"
+            },
+            {
+              "op": "lag",
+              "field": "qtd",
+              "as": "prev_qtd"
+            }
+          ],
+          "sort": [
+            {
+              "field": "mes_num",
+              "order": "ascending"
+            }
+          ],
+          "frame": [
+            null,
+            null
+          ]
+        },
+        {
+          "joinaggregate": [
+            {
+              "op": "max",
+              "field": "qtd",
+              "as": "max_qtd"
+            },
+            {
+              "op": "max",
+              "field": "mes_num",
+              "as": "max_mes_num"
+            },
+            {
+              "op": "count",
+              "as": "qtd_meses"
+            }
+          ]
+        },
+        {
+          "calculate": "datum.mes_num === datum.max_mes_num",
+          "as": "is_ultimo"
+        },
+        {
+          "calculate": "datum.is_ultimo ? datum.qtd : 0",
+          "as": "ultimo_qtd_part"
+        },
+        {
+          "calculate": "datum.row_i === 1 ? datum.qtd : 0",
+          "as": "primeiro_qtd_part"
+        },
+        {
+          "calculate": "datum.is_ultimo ? datum.mes_nome : ''",
+          "as": "ultimo_nome_part"
+        },
+        {
+          "calculate": "datum.row_i === 1 ? datum.mes_abrev : ''",
+          "as": "primeiro_abrev_part"
+        },
+        {
+          "calculate": "datum.is_ultimo ? datum.mes_abrev : ''",
+          "as": "ultimo_abrev_part"
+        },
+        {
+          "joinaggregate": [
+            {
+              "op": "sum",
+              "field": "ultimo_qtd_part",
+              "as": "ultimo_qtd"
+            },
+            {
+              "op": "sum",
+              "field": "primeiro_qtd_part",
+              "as": "primeiro_qtd"
+            },
+            {
+              "op": "max",
+              "field": "ultimo_nome_part",
+              "as": "ultimo_nome"
+            },
+            {
+              "op": "max",
+              "field": "primeiro_abrev_part",
+              "as": "primeiro_abrev"
+            },
+            {
+              "op": "max",
+              "field": "ultimo_abrev_part",
+              "as": "ultimo_abrev"
+            }
+          ]
+        },
+        {
+          "calculate": "isValid(datum.prev_qtd) && datum.prev_qtd != null ? datum.qtd - datum.prev_qtd : null",
+          "as": "delta_val"
+        },
+        {
+          "calculate": "datum.ultimo_qtd > 0 ? datum.qtd / datum.ultimo_qtd : 0",
+          "as": "pct_ultimo"
+        },
+        {
+          "calculate": "min(246, 250 - (datum.max_qtd > 0 ? (datum.qtd / datum.max_qtd) * 136 : 0))",
+          "as": "bar_y"
+        },
+        {
+          "calculate": "datum.qtd >= 1000000 ? replace(format(datum.qtd / 1000000, '.2f'), '.', ',') + ' MM' : (datum.qtd >= 1000 ? replace(format(datum.qtd / 1000, datum.qtd >= 10000 ? '.1f' : '.2f'), '.', ',') + ' Mil' : replace(format(round(datum.qtd), ',d'), ',', '.') + ' Unid.')",
+          "as": "qtd_label"
+        },
+        {
+          "calculate": "datum.delta_val != null ? abs(datum.delta_val) : 0",
+          "as": "delta_abs"
+        },
+        {
+          "calculate": "datum.delta_val != null ? (datum.delta_val >= 0 ? '+' : '-') : ''",
+          "as": "delta_sign"
+        },
+        {
+          "calculate": "datum.delta_val == null ? 'Base inicial' : (datum.delta_abs >= 1000000 ? datum.delta_sign + replace(format(datum.delta_abs / 1000000, '.2f'), '.', ',') + ' MM' : (datum.delta_abs >= 1000 ? datum.delta_sign + replace(format(datum.delta_abs / 1000, datum.delta_abs >= 10000 ? '.1f' : '.2f'), '.', ',') + ' Mil' : datum.delta_sign + replace(format(round(datum.delta_abs), ',d'), ',', '.') + ' Unid.'))",
+          "as": "delta_txt"
+        },
+        {
+          "calculate": "datum.delta_val == null ? 'Base' : datum.delta_txt",
+          "as": "delta_bar_label"
+        },
+        {
+          "calculate": "replace(format(datum.pct_ultimo * 100, '.1f'), '.', ',') + '%'",
+          "as": "pct_ultimo_label"
+        },
+        {
+          "calculate": "datum.ultimo_qtd >= 1000000 ? replace(format(datum.ultimo_qtd / 1000000, '.2f'), '.', ',') + ' MM' : (datum.ultimo_qtd >= 1000 ? replace(format(datum.ultimo_qtd / 1000, datum.ultimo_qtd >= 10000 ? '.1f' : '.2f'), '.', ',') + ' Mil' : replace(format(round(datum.ultimo_qtd), ',d'), ',', '.') + ' Unid.')",
+          "as": "ultimo_txt"
+        },
+        {
+          "calculate": "datum.qtd_meses > 1 ? datum.ultimo_qtd - datum.primeiro_qtd : 0",
+          "as": "cresc_total"
+        },
+        {
+          "calculate": "datum.cresc_total >= 1000000 ? '+' + replace(format(datum.cresc_total / 1000000, '.2f'), '.', ',') + ' MM' : (datum.cresc_total >= 1000 ? '+' + replace(format(datum.cresc_total / 1000, datum.cresc_total >= 10000 ? '.1f' : '.2f'), '.', ',') + ' Mil' : '+' + replace(format(round(datum.cresc_total), ',d'), ',', '.') + ' Unid.')",
+          "as": "cresc_txt"
+        },
+        {
+          "calculate": "datum.qtd_meses > 1 ? ('Exibindo ' + toString(datum.qtd_meses) + ' de 12 meses (' + datum.primeiro_abrev + '–' + datum.ultimo_abrev + ')  •  Frota em ' + datum.ultimo_nome + ': ' + datum.ultimo_txt + '  •  Ganho no período: ' + datum.cresc_txt) : ('Mês selecionado: ' + datum.ultimo_nome + '  •  Frota 2026: ' + datum.ultimo_txt)",
+          "as": "resumo_txt"
+        }
+      ],
+      "layer": [
+        {
+          "description": "Resumo Dinâmico no Topo",
+          "transform": [
+            {
+              "filter": "datum.row_i === 1"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "top",
+            "fontSize": 10.5,
+            "fontWeight": "bold",
+            "color": "#38BDF8"
+          },
+          "encoding": {
+            "x": {
+              "value": 18
+            },
+            "y": {
+              "value": 59
+            },
+            "text": {
+              "field": "resumo_txt",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "description": "Barras por Mês (Padrão Azul com destaque Ciano no último mês)",
+          "mark": {
+            "type": "rect",
+            "width": {
+              "band": 0.58
+            },
+            "cornerRadiusTopLeft": 4,
+            "cornerRadiusTopRight": 4,
+            "tooltip": true
+          },
+          "encoding": {
+            "x": {
+              "field": "mes_abrev",
+              "type": "nominal",
+              "scale": {
+                "domain": [
+                  "Jan",
+                  "Fev",
+                  "Mar",
+                  "Abr",
+                  "Mai",
+                  "Jun",
+                  "Jul",
+                  "Ago",
+                  "Set",
+                  "Out",
+                  "Nov",
+                  "Dez"
+                ],
+                "paddingInner": 0.24,
+                "paddingOuter": 0.30
+              },
+              "axis": null
+            },
+            "y": {
+              "field": "bar_y",
+              "type": "quantitative",
+              "scale": {
+                "domain": [
+                  0,
+                  296
+                ],
+                "range": [
+                  0,
+                  296
+                ]
+              },
+              "axis": null
+            },
+            "y2": {
+              "value": 250
+            },
+            "color": {
+              "condition": [
+                {
+                  "test": "datum.is_ultimo",
+                  "value": "#38BDF8"
+                }
+              ],
+              "value": "#2563EB"
+            },
+            "tooltip": [
+              {
+                "field": "mes_nome",
+                "type": "nominal",
+                "title": "Mês"
+              },
+              {
+                "field": "qtd",
+                "type": "quantitative",
+                "title": "Quantidades",
+                "format": ",.0f"
+              },
+              {
+                "field": "delta_txt",
+                "type": "nominal",
+                "title": "Incremento vs Mês Ant."
+              },
+              {
+                "field": "pct_ultimo_label",
+                "type": "nominal",
+                "title": "% do Último Mês"
+              }
+            ]
+          }
+        },
+        {
+          "description": "Quantidade acima da barra",
+          "mark": {
+            "type": "text",
+            "align": "center",
+            "baseline": "bottom",
+            "dy": -16,
+            "fontSize": 10.5,
+            "fontWeight": "bold",
+            "color": "#FFFFFF"
+          },
+          "encoding": {
+            "x": {
+              "field": "mes_abrev",
+              "type": "nominal",
+              "scale": {
+                "domain": [
+                  "Jan",
+                  "Fev",
+                  "Mar",
+                  "Abr",
+                  "Mai",
+                  "Jun",
+                  "Jul",
+                  "Ago",
+                  "Set",
+                  "Out",
+                  "Nov",
+                  "Dez"
+                ],
+                "paddingInner": 0.24,
+                "paddingOuter": 0.30
+              },
+              "axis": null
+            },
+            "y": {
+              "field": "bar_y",
+              "type": "quantitative",
+              "scale": {
+                "domain": [
+                  0,
+                  296
+                ],
+                "range": [
+                  0,
+                  296
+                ]
+              },
+              "axis": null
+            },
+            "text": {
+              "field": "qtd_label",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "description": "Incremento mensal acima da barra",
+          "mark": {
+            "type": "text",
+            "align": "center",
+            "baseline": "bottom",
+            "dy": -4,
+            "fontSize": 9.2,
+            "fontWeight": "bold",
+            "color": "#94A3B8"
+          },
+          "encoding": {
+            "x": {
+              "field": "mes_abrev",
+              "type": "nominal",
+              "scale": {
+                "domain": [
+                  "Jan",
+                  "Fev",
+                  "Mar",
+                  "Abr",
+                  "Mai",
+                  "Jun",
+                  "Jul",
+                  "Ago",
+                  "Set",
+                  "Out",
+                  "Nov",
+                  "Dez"
+                ],
+                "paddingInner": 0.24,
+                "paddingOuter": 0.30
+              },
+              "axis": null
+            },
+            "y": {
+              "field": "bar_y",
+              "type": "quantitative",
+              "scale": {
+                "domain": [
+                  0,
+                  296
+                ],
+                "range": [
+                  0,
+                  296
+                ]
+              },
+              "axis": null
+            },
+            "text": {
+              "field": "delta_bar_label",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "description": "Rótulo ativo do Mês no eixo X (sobrepõe o rótulo base para meses com dados)",
+          "mark": {
+            "type": "text",
+            "align": "center",
+            "baseline": "top",
+            "fontSize": 11.5,
+            "fontWeight": "bold"
+          },
+          "encoding": {
+            "x": {
+              "field": "mes_abrev",
+              "type": "nominal",
+              "scale": {
+                "domain": [
+                  "Jan",
+                  "Fev",
+                  "Mar",
+                  "Abr",
+                  "Mai",
+                  "Jun",
+                  "Jul",
+                  "Ago",
+                  "Set",
+                  "Out",
+                  "Nov",
+                  "Dez"
+                ],
+                "paddingInner": 0.24,
+                "paddingOuter": 0.30
+              },
+              "axis": null
+            },
+            "y": {
+              "value": 258
+            },
+            "color": {
+              "condition": [
+                {
+                  "test": "datum.is_ultimo",
+                  "value": "#38BDF8"
+                }
+              ],
+              "value": "#CBD5E1"
+            },
+            "text": {
+              "field": "mes_abrev",
+              "type": "nominal"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+table 'Modelos e Combustíveis'
+	lineageTag: 68fc1e8f-9cae-4ea5-80c3-0ed31f6a8103
+
+	column 'Marca Modelo'
+		dataType: string
+		lineageTag: f37f5e26-25aa-481b-be9c-c3d27ccaa296
+		summarizeBy: none
+		sourceColumn: Marca Modelo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo de Combustível'
+		dataType: string
+		lineageTag: 95bb7cc5-ecc5-4b4a-84ef-470ee4d35d8c
+		summarizeBy: none
+		sourceColumn: Tipo de Combustível
+
+		annotation SummarizationSetBy = Automatic
+
+	column '% de Certeza'
+		dataType: double
+		lineageTag: e41f71e8-f35b-4cd2-8bb8-319b97b9eba6
+		summarizeBy: sum
+		sourceColumn: % de Certeza
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Categoria
+		dataType: string
+		lineageTag: fb967038-0a0c-4796-b776-81afddf3726e
+		summarizeBy: none
+		sourceColumn: Categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column Origem
+		dataType: string
+		lineageTag: ad490fe4-a5ed-4c06-bc1b-4a23ee7d2b93
+		summarizeBy: none
+		sourceColumn: Origem
+
+		annotation SummarizationSetBy = Automatic
+
+	column Marca
+		dataType: string
+		lineageTag: e6f72adc-5348-4c67-af93-9805ba543eca
+		summarizeBy: none
+		sourceColumn: Marca
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Grupo Combustivel'
+		dataType: string
+		lineageTag: 5046a616-72b6-4b8d-ba1e-a7f94ba9929d
+		summarizeBy: none
+		sourceColumn: Grupo Combustivel
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Modelos e Combustíveis' = m
+		mode: import
+		source =
+				let
+				  Origem = Excel.Workbook(File.Contents("C:\000 - Karl\116 - Dashbords\Projetos_Power_BI\Veiculos\000_Bases\Marca Modelo com Combustivel.xlsx"), null, true),
+				  #"Navegação 1" = Origem{[Item = "Modelos e Combustíveis", Kind = "Sheet"]}[Data],
+				  #"Cabeçalhos promovidos" = Table.PromoteHeaders(#"Navegação 1", [PromoteAllScalars = true]),
+				  #"Tipo de coluna alterado" = Table.TransformColumnTypes(#"Cabeçalhos promovidos", {{"Marca Modelo", type text}, {"Tipo de Combustível", type text}, {"% de Certeza", type number}, {"Categoria", type text}, {"Origem", type text}, {"Marca", type text}})
+				in
+				  #"Tipo de coluna alterado"
+
+	annotation PBI_ResultType = Table
+

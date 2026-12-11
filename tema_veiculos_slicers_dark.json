@@ -1,0 +1,304 @@
+{
+  "name": "Veiculos Dark - Segmentacao Nativa",
+  "dataColors": [
+    "#38BDF8",
+    "#6366F1",
+    "#818CF8",
+    "#A855F7",
+    "#06B6D4",
+    "#F59E0B",
+    "#10B981",
+    "#EC4899",
+    "#3B82F6",
+    "#14B8A6"
+  ],
+  "visualStyles": {
+    "*": {
+      "*": {
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ],
+        "visualTooltip": [
+          {
+            "show": false
+          }
+        ],
+        "visualHeaderTooltip": [
+          {}
+        ],
+        "outspacePane": [
+          {
+            "border": false
+          }
+        ],
+        "filterCard": [
+          {
+            "$id": "Available",
+            "border": false
+          }
+        ],
+        "background": [
+          {
+            "transparency": 100
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "transparency": 100,
+            "color": {
+              "solid": {
+                "color": "#FAFAFA"
+              }
+            }
+          }
+        ],
+        "outspace": [
+          {
+            "transparency": 100
+          }
+        ]
+      }
+    },
+    "advancedSlicerVisual": {
+      "*": {
+        "visualHeader": [
+          {
+            "show": true,
+            "background": {
+              "solid": {
+                "color": "#07172A"
+              }
+            },
+            "border": {
+              "solid": {
+                "color": "#07172A"
+              }
+            },
+            "foreground": {
+              "solid": {
+                "color": "#38BDF8"
+              }
+            },
+            "transparency": 0,
+            "showOptionsMenu": false,
+            "showFocusModeButton": false,
+            "showFilterRestatementButton": false,
+            "showTooltipButton": false,
+            "showPinButton": false,
+            "showVisualErrorButton": true,
+            "showVisualInformationButton": true,
+            "showVisualWarningButton": true
+          }
+        ],
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#07172A"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#0078D4"
+              }
+            },
+            "radius": 14,
+            "width": 1
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "alignment": "left",
+            "bold": true,
+            "fontColor": {
+              "solid": {
+                "color": "#94A3B8"
+              }
+            },
+            "fontFamily": "Segoe UI",
+            "fontSize": 10
+          }
+        ],
+        "subTitle": [
+          {
+            "show": false
+          }
+        ],
+        "spacing": [
+          {
+            "spaceBelowTitle": 6,
+            "customizeSpacing": true,
+            "verticalSpacing": 2
+          },
+          {
+            "$id": "default",
+            "verticalSpacing": 0
+          }
+        ],
+        "padding": [
+          {
+            "left": 8,
+            "top": 6,
+            "bottom": 8,
+            "right": 8
+          },
+          {
+            "$id": "default",
+            "paddingSelection": "Custom",
+            "leftMargin": 6,
+            "topMargin": 2,
+            "bottomMargin": 2,
+            "rightMargin": 6
+          }
+        ],
+        "layout": [
+          {
+            "autoGrid": false,
+            "cellPadding": 4,
+            "rowCount": 4,
+            "columnCount": 3
+          }
+        ],
+        "overFlow": [
+          {
+            "overFlowDirection": 0,
+            "overFlowStyle": 1
+          }
+        ],
+        "selection": [
+          {
+            "singleSelect": false,
+            "strictSingleSelect": false,
+            "selectAllCheckboxEnabled": false
+          }
+        ],
+        "shapeCustomRectangle": [
+          {
+            "$id": "default",
+            "tileShape": "rectangleRoundedByPixel",
+            "rectangleRoundedCurve": 6
+          }
+        ],
+        "fillCustom": [
+          {
+            "$id": "default",
+            "fillColor": {
+              "solid": {
+                "color": "#0E1A33"
+              }
+            }
+          },
+          {
+            "$id": "interaction:hover",
+            "fillColor": {
+              "solid": {
+                "color": "#162749"
+              }
+            }
+          },
+          {
+            "$id": "interaction:press",
+            "fillColor": {
+              "solid": {
+                "color": "#0284C7"
+              }
+            }
+          },
+          {
+            "$id": "selection:selected",
+            "fillColor": {
+              "solid": {
+                "color": "#0078D4"
+              }
+            }
+          }
+        ],
+        "outline": [
+          {
+            "$id": "default",
+            "lineColor": {
+              "solid": {
+                "color": "#1E2C5A"
+              }
+            },
+            "weight": 1
+          },
+          {
+            "$id": "interaction:hover",
+            "lineColor": {
+              "solid": {
+                "color": "#38BDF8"
+              }
+            },
+            "weight": 1
+          },
+          {
+            "$id": "selection:selected",
+            "show": true,
+            "lineColor": {
+              "solid": {
+                "color": "#38BDF8"
+              }
+            },
+            "weight": 2
+          }
+        ],
+        "shadowCustom": [
+          {
+            "$id": "default",
+            "show": false
+          }
+        ],
+        "value": [
+          {
+            "$id": "default",
+            "fontFamily": "Segoe UI",
+            "fontSize": 9,
+            "bold": false,
+            "horizontalAlignment": "center",
+            "fontColor": {
+              "solid": {
+                "color": "#CBD5E1"
+              }
+            }
+          },
+          {
+            "$id": "selection:selected",
+            "fontFamily": "Segoe UI",
+            "fontSize": 9,
+            "bold": true,
+            "fontColor": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

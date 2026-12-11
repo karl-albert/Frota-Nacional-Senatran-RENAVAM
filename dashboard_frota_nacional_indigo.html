@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frota Nacional de Veículos - Painel Analítico Executivo</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- ApexCharts -->
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        indigoDark: {
+                            950: '#060A17',
+                            900: '#0A1026',
+                            850: '#0E1738',
+                            800: '#131F4A',
+                            700: '#1D2D68',
+                            card: '#0C132E',
+                            border: '#1E2C5A',
+                        },
+                        accent: {
+                            cyan: '#00F0FF',
+                            blue: '#38BDF8',
+                            indigo: '#6366F1',
+                            purple: '#A855F7',
+                            amber: '#F59E0B',
+                            emerald: '#10B981',
+                            rose: '#F43F5E'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #060A17;
+            color: #F8FAFC;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 85%, rgba(56, 189, 248, 0.06) 0%, transparent 40%);
+            background-attachment: fixed;
+        }
+        .glass-card {
+            background: linear-gradient(135deg, rgba(14, 23, 56, 0.75) 0%, rgba(10, 16, 38, 0.85) 100%);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(42, 60, 115, 0.45);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+        }
+        .glass-card:hover {
+            border-color: rgba(99, 102, 241, 0.4);
+            box-shadow: 0 14px 30px -4px rgba(0, 0, 0, 0.5), 0 0 15px rgba(99, 102, 241, 0.1);
+            transition: all 0.25s ease-in-out;
+        }
+        .pill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            border-radius: 9999px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A1026;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E2D68;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #38BDF8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex text-slate-100 antialiased">
+
+    <!-- SIDEBAR (Matching Image 2) -->
+    <aside class="w-64 border-r border-indigoDark-border/60 bg-indigoDark-900/90 flex flex-col justify-between p-4 shrink-0 hidden md:flex">
+        <div>
+            <!-- Logo Section -->
+            <div class="flex items-center gap-3 px-2 py-3 mb-6 border-b border-indigoDark-border/40">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-accent-indigo to-accent-cyan flex items-center justify-center font-black text-slate-950 text-xl tracking-wider shadow-lg shadow-accent-indigo/20">
+                    FN
+                </div>
+                <div>
+                    <h1 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Frota Nacional</h1>
+                    <p class="text-sm font-extrabold text-white tracking-tight">Painel Analítico</p>
+                </div>
+            </div>
+
+            <!-- Categories Section -->
+            <div class="mb-4">
+                <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider px-3 mb-2">Categorias Principais</p>
+                <nav class="space-y-1">
+                    <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-accent-indigo/20 text-accent-blue border border-accent-indigo/40 font-semibold text-xs transition-all shadow-sm">
+                        <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                        <span>Visão Geral</span>
+                    </a>
+                    <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-indigoDark-850 text-xs font-medium transition-all">
+                        <i data-lucide="car" class="w-4 h-4"></i>
+                        <span>Automóveis & Utilitários</span>
+                    </a>
+                    <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-indigoDark-850 text-xs font-medium transition-all">
+                        <i data-lucide="bike" class="w-4 h-4"></i>
+                        <span>Motos & Ciclomotores</span>
+                    </a>
+                    <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-indigoDark-850 text-xs font-medium transition-all">
+                        <i data-lucide="truck" class="w-4 h-4"></i>
+                        <span>Caminhões & Carga</span>
+                    </a>
+                    <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-indigoDark-850 text-xs font-medium transition-all">
+                        <i data-lucide="map-pin" class="w-4 h-4"></i>
+                        <span>Estados & Municípios</span>
+                    </a>
+                    <a href="#" class="flex items-center gap-3 px-3 py-2 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-indigoDark-850 text-xs font-medium transition-all">
+                        <i data-lucide="calendar" class="w-4 h-4"></i>
+                        <span>Ano de Fabricação</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Bot Assistant Card (Matching Sr Bot in Image 2) -->
+        <div class="glass-card p-3 rounded-2xl border border-indigoDark-border/80 bg-gradient-to-b from-indigoDark-850 to-indigoDark-950 relative overflow-hidden">
+            <div class="flex items-center gap-2 mb-2">
+                <div class="w-7 h-7 rounded-lg bg-accent-indigo/30 flex items-center justify-center text-accent-cyan border border-accent-indigo/50">
+                    <i data-lucide="bot" class="w-4 h-4"></i>
+                </div>
+                <div>
+                    <h3 class="text-xs font-bold text-white">Sr. Bot Veículos</h3>
+                    <p class="text-[10px] text-slate-400">Inteligência Analítica</p>
+                </div>
+            </div>
+            <p class="text-[11px] text-slate-400 leading-relaxed mb-3">Dúvidas sobre o Relatório? Pergunte à IA sobre marcas, frotas e projeções.</p>
+            
+            <div class="bg-indigoDark-900/90 rounded-xl p-2.5 flex flex-col items-center justify-center mb-3 border border-indigoDark-border/40">
+                <div class="w-24 h-24 bg-white rounded-lg p-1 flex items-center justify-center shadow-inner">
+                    <!-- QR Code SVG -->
+                    <svg viewBox="0 0 100 100" class="w-full h-full">
+                        <rect x="10" y="10" width="25" height="25" fill="#0A1026" />
+                        <rect x="15" y="15" width="15" height="15" fill="#FFFFFF" />
+                        <rect x="18" y="18" width="9" height="9" fill="#0A1026" />
+                        <rect x="65" y="10" width="25" height="25" fill="#0A1026" />
+                        <rect x="70" y="15" width="15" height="15" fill="#FFFFFF" />
+                        <rect x="73" y="18" width="9" height="9" fill="#0A1026" />
+                        <rect x="10" y="65" width="25" height="25" fill="#0A1026" />
+                        <rect x="15" y="70" width="15" height="15" fill="#FFFFFF" />
+                        <rect x="18" y="73" width="9" height="9" fill="#0A1026" />
+                        <circle cx="50" cy="50" r="8" fill="#6366F1" />
+                        <rect x="45" y="15" width="6" height="10" fill="#0A1026" />
+                        <rect x="45" y="75" width="10" height="8" fill="#0A1026" />
+                        <rect x="65" y="45" width="8" height="12" fill="#0A1026" />
+                        <rect x="75" y="65" width="12" height="10" fill="#0A1026" />
+                    </svg>
+                </div>
+                <div class="flex items-center gap-1.5 mt-2">
+                    <span class="w-2 h-2 rounded-full bg-accent-emerald animate-pulse"></span>
+                    <span class="text-[10px] font-semibold text-accent-emerald">Online no Telegram</span>
+                </div>
+            </div>
+
+            <button class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-accent-indigo to-accent-purple hover:opacity-90 text-white text-xs font-bold transition-all shadow-md shadow-accent-indigo/25 flex items-center justify-center gap-1.5">
+                <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                <span>Abrir Chat Bot</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-1 flex flex-col p-4 md:p-6 overflow-y-auto space-y-5 max-w-[1600px] mx-auto w-full">
+
+        <!-- TOP HEADER BAR (Matching Image 2) -->
+        <header class="glass-card rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 border border-indigoDark-border">
+            <div>
+                <div class="flex items-center gap-2 mb-1">
+                    <span class="px-2 py-0.5 rounded-md bg-accent-indigo/20 text-accent-cyan text-[11px] font-bold border border-accent-indigo/40 uppercase tracking-wider">SENATRAN / RENAVAM</span>
+                    <h2 class="text-lg md:text-xl font-extrabold text-white tracking-tight">Resumo Geral da Frota de Veículos (Outubro / 2026)</h2>
+                </div>
+                <p class="text-xs text-slate-400">Consolidado Nacional (RENAVAM) • Análise de Volume, Segmentação Operacional e Evolução Temporal</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+                <!-- Theme Tags (Matching Image 2: Light, Matrix, Storm, Ocean) -->
+                <div class="flex items-center bg-indigoDark-950 p-1 rounded-xl border border-indigoDark-border/80 text-xs font-semibold">
+                    <button class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition-all flex items-center gap-1">
+                        <i data-lucide="sun" class="w-3 h-3 text-amber-400"></i>
+                        <span>Light</span>
+                    </button>
+                    <button class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition-all flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        <span>Matrix</span>
+                    </button>
+                    <button class="px-2.5 py-1 rounded-lg text-slate-400 hover:text-white transition-all flex items-center gap-1">
+                        <i data-lucide="zap" class="w-3 h-3 text-amber-500"></i>
+                        <span>Storm</span>
+                    </button>
+                    <button class="px-2.5 py-1 rounded-lg bg-accent-blue/20 text-accent-cyan border border-accent-blue/40 shadow-sm flex items-center gap-1">
+                        <i data-lucide="droplet" class="w-3 h-3"></i>
+                        <span>Ocean</span>
+                    </button>
+                </div>
+
+                <!-- Period Filter Dropdown -->
+                <div class="flex items-center gap-1.5 bg-indigoDark-950 border border-indigoDark-border/80 rounded-xl px-3 py-1.5 text-xs text-slate-200">
+                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-accent-blue"></i>
+                    <span class="font-semibold">Outubro / 2026</span>
+                    <i data-lucide="chevron-down" class="w-3 h-3 text-slate-400"></i>
+                </div>
+
+                <!-- Category Filter -->
+                <div class="flex items-center gap-1.5 bg-indigoDark-950 border border-indigoDark-border/80 rounded-xl px-3 py-1.5 text-xs text-slate-200">
+                    <i data-lucide="filter" class="w-3.5 h-3.5 text-accent-purple"></i>
+                    <span class="font-semibold">Todas as Categorias</span>
+                    <i data-lucide="chevron-down" class="w-3 h-3 text-slate-400"></i>
+                </div>
+
+                <!-- Region Filter -->
+                <div class="flex items-center gap-1.5 bg-indigoDark-950 border border-indigoDark-border/80 rounded-xl px-3 py-1.5 text-xs text-slate-200">
+                    <i data-lucide="globe" class="w-3.5 h-3.5 text-accent-cyan"></i>
+                    <span class="font-semibold">Todas as Regiões</span>
+                    <i data-lucide="chevron-down" class="w-3 h-3 text-slate-400"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- KPI CARDS ROW (6 Cards - Matching Image 2) -->
+        <section class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3.5">
+            <!-- Card 1 -->
+            <div class="glass-card p-3.5 rounded-2xl border-l-4 border-l-accent-cyan flex flex-col justify-between">
+                <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Frota Total Ativa</span>
+                    <span class="pill-badge bg-accent-emerald/15 text-accent-emerald border border-accent-emerald/30">
+                        <i data-lucide="trending-up" class="w-3 h-3"></i> 101,1% Meta
+                    </span>
+                </div>
+                <div class="text-2xl font-black text-white tracking-tight font-mono mb-1">
+                    136,42 <span class="text-sm text-accent-cyan font-bold">MM</span>
+                </div>
+                <div class="flex items-center justify-between text-[11px] text-slate-400 pt-2 border-t border-indigoDark-border/40">
+                    <span>Meta: 135,00 MM</span>
+                    <span class="text-accent-emerald font-semibold">+1,42 MM</span>
+                </div>
+                <div class="w-full bg-indigoDark-950 rounded-full h-1.5 mt-2 overflow-hidden">
+                    <div class="bg-gradient-to-r from-accent-blue to-accent-cyan h-full rounded-full" style="width: 100%"></div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="glass-card p-3.5 rounded-2xl border-l-4 border-l-accent-indigo flex flex-col justify-between">
+                <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Veículos Nacionais</span>
+                    <span class="pill-badge bg-accent-emerald/15 text-accent-emerald border border-accent-emerald/30">
+                        <i data-lucide="trending-up" class="w-3 h-3"></i> 84,2% Total
+                    </span>
+                </div>
+                <div class="text-2xl font-black text-white tracking-tight font-mono mb-1">
+                    114,87 <span class="text-sm text-accent-indigo font-bold">MM</span>
+                </div>
+                <div class="flex items-center justify-between text-[11px] text-slate-400 pt-2 border-t border-indigoDark-border/40">
+                    <span>Fábricas Brasil</span>
+                    <span class="text-slate-300 font-semibold">+985 mil MoM</span>
+                </div>
+                <div class="w-full bg-indigoDark-950 rounded-full h-1.5 mt-2 overflow-hidden">
+                    <div class="bg-gradient-to-r from-accent-indigo to-accent-purple h-full rounded-full" style="width: 84.2%"></div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="glass-card p-3.5 rounded-2xl border-l-4 border-l-accent-purple flex flex-col justify-between">
+                <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Veículos Importados</span>
+                    <span class="pill-badge bg-accent-amber/15 text-accent-amber border border-accent-amber/30">
+                        <i data-lucide="trending-up" class="w-3 h-3"></i> +12,6% MoM
+                    </span>
+                </div>
+                <div class="text-2xl font-black text-white tracking-tight font-mono mb-1">
+                    16,38 <span class="text-sm text-accent-purple font-bold">MM</span>
+                </div>
+                <div class="flex items-center justify-between text-[11px] text-slate-400 pt-2 border-t border-indigoDark-border/40">
+                    <span>Share Frota: 12,0%</span>
+                    <span class="text-accent-amber font-semibold">+293 mil MoM</span>
+                </div>
+                <div class="w-full bg-indigoDark-950 rounded-full h-1.5 mt-2 overflow-hidden">
+                    <div class="bg-gradient-to-r from-accent-purple to-accent-rose h-full rounded-full" style="width: 78%"></div>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="glass-card p-3.5 rounded-2xl border-l-4 border-l-accent-blue flex flex-col justify-between">
+                <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Automóveis (Carros)</span>
+                    <span class="pill-badge bg-accent-blue/15 text-accent-blue border border-accent-blue/30">
+                        45,5% Share
+                    </span>
+                </div>
+                <div class="text-2xl font-black text-white tracking-tight font-mono mb-1">
+                    62,15 <span class="text-sm text-accent-blue font-bold">MM</span>
+                </div>
+                <div class="flex items-center justify-between text-[11px] text-slate-400 pt-2 border-t border-indigoDark-border/40">
+                    <span>Líder: VW Gol</span>
+                    <span class="text-slate-300 font-semibold">1,52 MM</span>
+                </div>
+                <div class="w-full bg-indigoDark-950 rounded-full h-1.5 mt-2 overflow-hidden">
+                    <div class="bg-gradient-to-r from-accent-blue to-accent-cyan h-full rounded-full" style="width: 65%"></div>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="glass-card p-3.5 rounded-2xl border-l-4 border-l-accent-amber flex flex-col justify-between">
+                <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Motos & Ciclomotores</span>
+                    <span class="pill-badge bg-accent-amber/15 text-accent-amber border border-accent-amber/30">
+                        24,1% Share
+                    </span>
+                </div>
+                <div class="text-2xl font-black text-white tracking-tight font-mono mb-1">
+                    32,84 <span class="text-sm text-accent-amber font-bold">MM</span>
+                </div>
+                <div class="flex items-center justify-between text-[11px] text-slate-400 pt-2 border-t border-indigoDark-border/40">
+                    <span>Líder: Honda CG</span>
+                    <span class="text-slate-300 font-semibold">1,51 MM</span>
+                </div>
+                <div class="w-full bg-indigoDark-950 rounded-full h-1.5 mt-2 overflow-hidden">
+                    <div class="bg-gradient-to-r from-accent-amber to-amber-600 h-full rounded-full" style="width: 55%"></div>
+                </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="glass-card p-3.5 rounded-2xl border-l-4 border-l-accent-emerald flex flex-col justify-between">
+                <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Registros Out/2026</span>
+                    <span class="pill-badge bg-accent-emerald/15 text-accent-emerald border border-accent-emerald/30">
+                        <i data-lucide="sparkles" class="w-3 h-3"></i> Mês Ativo
+                    </span>
+                </div>
+                <div class="text-2xl font-black text-white tracking-tight font-mono mb-1">
+                    1,28 <span class="text-sm text-accent-emerald font-bold">MM</span>
+                </div>
+                <div class="flex items-center justify-between text-[11px] text-slate-400 pt-2 border-t border-indigoDark-border/40">
+                    <span>Total YTD 2026</span>
+                    <span class="text-accent-emerald font-semibold">17,13 MM</span>
+                </div>
+                <div class="w-full bg-indigoDark-950 rounded-full h-1.5 mt-2 overflow-hidden">
+                    <div class="bg-gradient-to-r from-accent-emerald to-teal-400 h-full rounded-full" style="width: 88%"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MIDDLE ROW (3 Visual Cards Matching Image 2) -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+
+            <!-- Card 1 (Left): Desempenho por Região (Tabela Executiva) -->
+            <div class="lg:col-span-4 glass-card p-4 rounded-2xl flex flex-col justify-between border border-indigoDark-border">
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <h3 class="text-sm font-extrabold text-white tracking-tight">Desempenho por Região</h3>
+                        <span class="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Consolidado Nacional</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 mb-3">Distribuição da frota veicular por macrorregião geográfica</p>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead>
+                                <tr class="border-b border-indigoDark-border/60 text-slate-400 text-[11px] font-semibold uppercase">
+                                    <th class="pb-2 font-bold">Região</th>
+                                    <th class="pb-2 text-right font-bold">Frota (MM)</th>
+                                    <th class="pb-2 text-right font-bold">Meta</th>
+                                    <th class="pb-2 text-right font-bold">% Ating.</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-indigoDark-border/30 font-medium">
+                                <tr class="hover:bg-indigoDark-850/50 transition-colors">
+                                    <td class="py-2.5 flex items-center gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-accent-blue"></span>
+                                        <span class="font-bold text-white">Sudeste</span>
+                                    </td>
+                                    <td class="py-2.5 text-right font-mono font-bold text-slate-200">62,50 MM</td>
+                                    <td class="py-2.5 text-right font-mono text-slate-400">60,00 MM</td>
+                                    <td class="py-2.5 text-right">
+                                        <span class="pill-badge bg-accent-emerald/15 text-accent-emerald">● 104,2%</span>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-indigoDark-850/50 transition-colors">
+                                    <td class="py-2.5 flex items-center gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-accent-indigo"></span>
+                                        <span class="font-bold text-white">Sul</span>
+                                    </td>
+                                    <td class="py-2.5 text-right font-mono font-bold text-slate-200">25,65 MM</td>
+                                    <td class="py-2.5 text-right font-mono text-slate-400">26,00 MM</td>
+                                    <td class="py-2.5 text-right">
+                                        <span class="pill-badge bg-accent-amber/15 text-accent-amber">● 98,7%</span>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-indigoDark-850/50 transition-colors">
+                                    <td class="py-2.5 flex items-center gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-accent-purple"></span>
+                                        <span class="font-bold text-white">Nordeste</span>
+                                    </td>
+                                    <td class="py-2.5 text-right font-mono font-bold text-slate-200">24,73 MM</td>
+                                    <td class="py-2.5 text-right font-mono text-slate-400">25,00 MM</td>
+                                    <td class="py-2.5 text-right">
+                                        <span class="pill-badge bg-accent-amber/15 text-accent-amber">● 98,9%</span>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-indigoDark-850/50 transition-colors">
+                                    <td class="py-2.5 flex items-center gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-accent-cyan"></span>
+                                        <span class="font-bold text-white">Centro-Oeste</span>
+                                    </td>
+                                    <td class="py-2.5 text-right font-mono font-bold text-slate-200">12,83 MM</td>
+                                    <td class="py-2.5 text-right font-mono text-slate-400">13,00 MM</td>
+                                    <td class="py-2.5 text-right">
+                                        <span class="pill-badge bg-accent-amber/15 text-accent-amber">● 98,7%</span>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-indigoDark-850/50 transition-colors">
+                                    <td class="py-2.5 flex items-center gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-accent-rose"></span>
+                                        <span class="font-bold text-white">Norte</span>
+                                    </td>
+                                    <td class="py-2.5 text-right font-mono font-bold text-slate-200">7,92 MM</td>
+                                    <td class="py-2.5 text-right font-mono text-slate-400">8,00 MM</td>
+                                    <td class="py-2.5 text-right">
+                                        <span class="pill-badge bg-accent-amber/15 text-accent-amber">● 99,0%</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-indigoDark-border/60 flex items-center justify-between text-xs font-bold">
+                    <span class="text-white uppercase tracking-wider">Total Brasil</span>
+                    <div class="flex items-center gap-3">
+                        <span class="font-mono text-accent-cyan text-sm">136,42 MM</span>
+                        <span class="pill-badge bg-accent-emerald/20 text-accent-emerald border border-accent-emerald/30">● 101,1%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 (Center): Curva de Pareto por Categorias (Matching Image 2) -->
+            <div class="lg:col-span-5 glass-card p-4 rounded-2xl flex flex-col justify-between border border-indigoDark-border">
+                <div class="flex items-center justify-between mb-1">
+                    <div>
+                        <h3 class="text-sm font-extrabold text-white tracking-tight">Curva de Pareto Categorias</h3>
+                        <p class="text-[11px] text-slate-400">Volume vs % Acumulado na Frota • Brasil</p>
+                    </div>
+                    <!-- Legend -->
+                    <div class="flex items-center gap-3 text-[10px] font-semibold">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded bg-accent-blue"></span>
+                            <span class="text-slate-300">Volume (MM)</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3 h-0.5 bg-accent-amber"></span>
+                            <span class="text-slate-300">% Acumulado</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ApexChart Container -->
+                <div id="paretoChart" class="w-full h-64 -ml-2"></div>
+
+                <!-- Footer Summary Pills -->
+                <div class="grid grid-cols-4 gap-2 pt-2 border-t border-indigoDark-border/40 text-center">
+                    <div class="bg-indigoDark-950/60 p-1.5 rounded-lg border border-indigoDark-border/40">
+                        <p class="text-[10px] text-slate-400">Carros</p>
+                        <p class="text-xs font-bold font-mono text-accent-blue">62,15 MM</p>
+                    </div>
+                    <div class="bg-indigoDark-950/60 p-1.5 rounded-lg border border-indigoDark-border/40">
+                        <p class="text-[10px] text-slate-400">Motos</p>
+                        <p class="text-xs font-bold font-mono text-accent-cyan">32,84 MM</p>
+                    </div>
+                    <div class="bg-indigoDark-950/60 p-1.5 rounded-lg border border-indigoDark-border/40">
+                        <p class="text-[10px] text-slate-400">Comercial</p>
+                        <p class="text-xs font-bold font-mono text-accent-indigo">18,45 MM</p>
+                    </div>
+                    <div class="bg-indigoDark-950/60 p-1.5 rounded-lg border border-indigoDark-border/40">
+                        <p class="text-[10px] text-slate-400">Carga/Outros</p>
+                        <p class="text-xs font-bold font-mono text-accent-purple">22,98 MM</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 (Right): Top 6 Fabricantes / Marcas (Matching Image 2) -->
+            <div class="lg:col-span-3 glass-card p-4 rounded-2xl flex flex-col justify-between border border-indigoDark-border">
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <h3 class="text-sm font-extrabold text-white tracking-tight">Top 6 Fabricantes</h3>
+                        <div class="flex items-center gap-2 text-[10px] font-semibold">
+                            <span class="flex items-center gap-1 text-accent-blue"><span class="w-2 h-2 rounded-full bg-accent-blue"></span> Frota</span>
+                            <span class="flex items-center gap-1 text-slate-400"><span class="w-2 h-2 rounded-full bg-indigoDark-700"></span> Meta</span>
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-slate-400 mb-3">Marcas com maior volume de veículos em circulação</p>
+
+                    <!-- Ranked Brands List -->
+                    <div class="space-y-3">
+                        <!-- 1. HONDA -->
+                        <div class="space-y-1">
+                            <div class="flex items-center justify-between text-xs">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-5 h-5 rounded-full bg-accent-blue/20 text-accent-cyan border border-accent-blue/40 flex items-center justify-center font-bold text-[10px]">1</span>
+                                    <span class="font-bold text-white">HONDA</span>
+                                </div>
+                                <span class="font-mono font-bold text-accent-blue text-[11px]">32,45 MM</span>
+                            </div>
+                            <div class="w-full bg-indigoDark-950 rounded-full h-2 overflow-hidden">
+                                <div class="bg-gradient-to-r from-accent-blue to-accent-cyan h-full rounded-full" style="width: 95%"></div>
+                            </div>
+                        </div>
+
+                        <!-- 2. FIAT -->
+                        <div class="space-y-1">
+                            <div class="flex items-center justify-between text-xs">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-5 h-5 rounded-full bg-indigoDark-800 text-slate-300 border border-indigoDark-border flex items-center justify-center font-bold text-[10px]">2</span>
+                                    <span class="font-bold text-white">FIAT</span>
+                                </div>
+                                <span class="font-mono font-bold text-slate-200 text-[11px]">22,80 MM</span>
+                            </div>
+                            <div class="w-full bg-indigoDark-950 rounded-full h-2 overflow-hidden">
+                                <div class="bg-gradient-to-r from-accent-indigo to-accent-blue h-full rounded-full" style="width: 78%"></div>
+                            </div>
+                        </div>
+
+                        <!-- 3. VOLKSWAGEN -->
+                        <div class="space-y-1">
+                            <div class="flex items-center justify-between text-xs">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-5 h-5 rounded-full bg-indigoDark-800 text-slate-300 border border-indigoDark-border flex items-center justify-center font-bold text-[10px]">3</span>
+                                    <span class="font-bold text-white">VOLKSWAGEN</span>
+                                </div>
+                                <span class="font-mono font-bold text-slate-200 text-[11px]">18,90 MM</span>
+                            </div>
+                            <div class="w-full bg-indigoDark-950 rounded-full h-2 overflow-hidden">
+                                <div class="bg-gradient-to-r from-accent-indigo to-accent-purple h-full rounded-full" style="width: 68%"></div>
+                            </div>
+                        </div>
+
+                        <!-- 4. CHEVROLET -->
+                        <div class="space-y-1">
+                            <div class="flex items-center justify-between text-xs">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-5 h-5 rounded-full bg-indigoDark-800 text-slate-300 border border-indigoDark-border flex items-center justify-center font-bold text-[10px]">4</span>
+                                    <span class="font-bold text-white">CHEVROLET (GM)</span>
+                                </div>
+                                <span class="font-mono font-bold text-slate-200 text-[11px]">16,50 MM</span>
+                            </div>
+                            <div class="w-full bg-indigoDark-950 rounded-full h-2 overflow-hidden">
+                                <div class="bg-gradient-to-r from-accent-purple to-pink-500 h-full rounded-full" style="width: 60%"></div>
+                            </div>
+                        </div>
+
+                        <!-- 5. TOYOTA -->
+                        <div class="space-y-1">
+                            <div class="flex items-center justify-between text-xs">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-5 h-5 rounded-full bg-indigoDark-800 text-slate-300 border border-indigoDark-border flex items-center justify-center font-bold text-[10px]">5</span>
+                                    <span class="font-bold text-white">TOYOTA</span>
+                                </div>
+                                <span class="font-mono font-bold text-slate-200 text-[11px]">8,75 MM</span>
+                            </div>
+                            <div class="w-full bg-indigoDark-950 rounded-full h-2 overflow-hidden">
+                                <div class="bg-gradient-to-r from-accent-cyan to-teal-400 h-full rounded-full" style="width: 42%"></div>
+                            </div>
+                        </div>
+
+                        <!-- 6. HYUNDAI -->
+                        <div class="space-y-1">
+                            <div class="flex items-center justify-between text-xs">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-5 h-5 rounded-full bg-indigoDark-800 text-slate-300 border border-indigoDark-border flex items-center justify-center font-bold text-[10px]">6</span>
+                                    <span class="font-bold text-white">HYUNDAI</span>
+                                </div>
+                                <span class="font-mono font-bold text-slate-200 text-[11px]">6,80 MM</span>
+                            </div>
+                            <div class="w-full bg-indigoDark-950 rounded-full h-2 overflow-hidden">
+                                <div class="bg-gradient-to-r from-accent-blue to-accent-indigo h-full rounded-full" style="width: 35%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-3 border-t border-indigoDark-border/50 text-center">
+                    <button class="text-[11px] font-bold text-accent-cyan hover:underline flex items-center justify-center gap-1 mx-auto">
+                        <span>Ver Todas as Marcas (40.611 Modelos)</span>
+                        <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- BOTTOM ROW (2 Tables Matching Image 2) -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+
+            <!-- Card 4: 5 Maiores Estados em Frota (Matching Image 2: 5 Maiores Meses) -->
+            <div class="glass-card p-4 rounded-2xl border border-indigoDark-border flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <h3 class="text-sm font-extrabold text-white tracking-tight">5 Maiores Estados em Frota</h3>
+                        <span class="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Ranking Histórico RENAVAM</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 mb-3">Top unidades federativas com maior concentração de veículos ativos</p>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead>
+                                <tr class="border-b border-indigoDark-border/60 text-slate-400 text-[11px] font-semibold uppercase">
+                                    <th class="pb-2 font-bold">Rank</th>
+                                    <th class="pb-2 font-bold">Estado / UF</th>
+                                    <th class="pb-2 font-bold">Região</th>
+                                    <th class="pb-2 text-right font-bold">Frota Real</th>
+                                    <th class="pb-2 text-right font-bold">Share Nacional</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-indigoDark-border/30 font-medium">
+                                <tr class="hover:bg-indigoDark-850/50 transition-colors">
+                                    <td class="py-2.5"><span class="w-6 h-6 rounded-lg bg-accent-indigo/25 text-accent-cyan border border-accent-indigo/40 inline-flex items-center justify-center font-bold text-xs">1º</span></td>
+                                    <td class="py-2.5 font-bold text-white">São Paulo (SP)</td>
+                                    <td class="py-2.5 text-slate-400">Sudeste</td>
+                                    <td class="py-2.5 text-right font-mono font-bold text-accent-blue">36,24 MM</td>
+                                    <td class="py-2.5 text-right"><span class="pill-badge bg-accent-emerald/15 text-accent-emerald">26,6%</span></td>
+                                </tr>
+                                <tr class="hover:bg-indigoDark-850/50 transition-colors">
+                                    <td class="py-2.5"><span class="w-6 h-6 rounded-lg bg-indigoDark-800 text-slate-300 border border-indigoDark-border inline-flex items-center justify-center font-bold text-xs">2º</span></td>
+                                    <td class="py-2.5 font-bold text-white">Minas Gerais (MG)</td>
+                                    <td class="py-2.5 text-slate-400">Sudeste</td>
+                                    <td class="py-2.5 text-right font-mono font-bold text-slate-200">14,96 MM</td>
+                                    <td class="py-2.5 text-right"><span class="pill-badge bg-accent-emerald/15 text-accent-emerald">11,0%</span></td>
+                                </tr>
+                                <tr class="hover:bg-indigoDark-850/50 transition-colors">
+                                    <td class="py-2.5"><span class="w-6 h-6 rounded-lg bg-indigoDark-800 text-slate-300 border border-indigoDark-border inline-flex items-center justify-center font-bold text-xs">3º</span></td>
+                                    <td class="py-2.5 font-bold text-white">Paraná (PR)</td>
+                                    <td class="py-2.5 text-slate-400">Sul</td>
+                                    <td class="py-2.5 text-right font-mono font-bold text-slate-200">10,07 MM</td>
+                                    <td class="py-2.5 text-right"><span class="pill-badge bg-accent-emerald/15 text-accent-emerald">7,4%</span></td>
+                                </tr>
+                                <tr class="hover:bg-indigoDark-850/50 transition-colors">
+                                    <td class="py-2.5"><span class="w-6 h-6 rounded-lg bg-indigoDark-800 text-slate-300 border border-indigoDark-border inline-flex items-center justify-center font-bold text-xs">4º</span></td>
+                                    <td class="py-2.5 font-bold text-white">Rio Grande do Sul (RS)</td>
+                                    <td class="py-2.5 text-slate-400">Sul</td>
+                                    <td class="py-2.5 text-right font-mono font-bold text-slate-200">8,70 MM</td>
+                                    <td class="py-2.5 text-right"><span class="pill-badge bg-accent-blue/15 text-accent-blue">6,4%</span></td>
+                                </tr>
+                                <tr class="hover:bg-indigoDark-850/50 transition-colors">
+                                    <td class="py-2.5"><span class="w-6 h-6 rounded-lg bg-indigoDark-800 text-slate-300 border border-indigoDark-border inline-flex items-center justify-center font-bold text-xs">5º</span></td>
+                                    <td class="py-2.5 font-bold text-white">Rio de Janeiro (RJ)</td>
+                                    <td class="py-2.5 text-slate-400">Sudeste</td>
+                                    <td class="py-2.5 text-right font-mono font-bold text-slate-200">8,52 MM</td>
+                                    <td class="py-2.5 text-right"><span class="pill-badge bg-accent-blue/15 text-accent-blue">6,2%</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="mt-3 pt-3 border-t border-indigoDark-border/60 flex items-center justify-between text-xs font-bold">
+                    <span class="text-slate-400 uppercase tracking-wider">Concentração Top 5 Estados</span>
+                    <span class="font-mono text-accent-cyan text-sm">78,49 MM (57,5% do Brasil)</span>
+                </div>
+            </div>
+
+            <!-- Card 5: 5 Maiores Anos em Produção (Matching Image 2: 5 Maiores Dias) -->
+            <div class="glass-card p-4 rounded-2xl border border-indigoDark-border flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <h3 class="text-sm font-extrabold text-white tracking-tight">5 Maiores Anos em Produção & Emplacamentos</h3>
+                        <span class="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Série Histórica</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 mb-3">Picos anuais da frota nacional por ano de fabricação</p>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead>
+                                <tr class="border-b border-indigoDark-border/60 text-slate-400 text-[11px] font-semibold uppercase">
+                                    <th class="pb-2 font-bold">#</th>
+                                    <th class="pb-2 font-bold">Ano Fabr.</th>
+                                    <th class="pb-2 font-bold">Marco da Indústria</th>
+                                    <th class="pb-2 text-right font-bold">Frota Ativa</th>
+                                    <th class="pb-2 text-right font-bold">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-indigoDark-border/30 font-medium">
+                                <tr class="hover:bg-indigoDark-850/50 transition-colors">
+                                    <td class="py-2.5"><span class="w-6 h-6 rounded-lg bg-accent-indigo/25 text-accent-cyan border border-accent-indigo/40 inline-flex items-center justify-center font-bold text-xs">1º</span></td>
+                                    <td class="py-2.5 font-bold text-white font-mono">2019</td>
+                                    <td class="py-2.5 text-slate-300">Auge Pré-Pandemia</td>
+                                    <td class="py-2.5 text-right font-mono font-bold text-accent-cyan">23,28 MM</td>
+                                    <td class="py-2.5 text-right"><span class="pill-badge bg-accent-emerald/15 text-accent-emerald">Estabilizado</span></td>
+                                </tr>
+                                <tr class="hover:bg-indigoDark-850/50 transition-colors">
+                                    <td class="py-2.5"><span class="w-6 h-6 rounded-lg bg-indigoDark-800 text-slate-300 border border-indigoDark-border inline-flex items-center justify-center font-bold text-xs">2º</span></td>
+                                    <td class="py-2.5 font-bold text-white font-mono">2025</td>
+                                    <td class="py-2.5 text-slate-300">Pico de Eletrificados/Importados</td>
+                                    <td class="py-2.5 text-right font-mono font-bold text-slate-200">21,63 MM</td>
+                                    <td class="py-2.5 text-right"><span class="pill-badge bg-accent-blue/15 text-accent-blue">Consolidado</span></td>
+                                </tr>
+                                <tr class="hover:bg-indigoDark-850/50 transition-colors">
+                                    <td class="py-2.5"><span class="w-6 h-6 rounded-lg bg-indigoDark-800 text-slate-300 border border-indigoDark-border inline-flex items-center justify-center font-bold text-xs">3º</span></td>
+                                    <td class="py-2.5 font-bold text-white font-mono">2024</td>
+                                    <td class="py-2.5 text-slate-300">Recuperação Plena Pós-Crise</td>
+                                    <td class="py-2.5 text-right font-mono font-bold text-slate-200">21,42 MM</td>
+                                    <td class="py-2.5 text-right"><span class="pill-badge bg-accent-blue/15 text-accent-blue">Consolidado</span></td>
+                                </tr>
+                                <tr class="hover:bg-indigoDark-850/50 transition-colors">
+                                    <td class="py-2.5"><span class="w-6 h-6 rounded-lg bg-indigoDark-800 text-slate-300 border border-indigoDark-border inline-flex items-center justify-center font-bold text-xs">4º</span></td>
+                                    <td class="py-2.5 font-bold text-white font-mono">2018</td>
+                                    <td class="py-2.5 text-slate-300">Ciclo de Expansão</td>
+                                    <td class="py-2.5 text-right font-mono font-bold text-slate-200">19,95 MM</td>
+                                    <td class="py-2.5 text-right"><span class="pill-badge bg-accent-emerald/15 text-accent-emerald">Estabilizado</span></td>
+                                </tr>
+                                <tr class="hover:bg-indigoDark-850/50 transition-colors">
+                                    <td class="py-2.5"><span class="w-6 h-6 rounded-lg bg-indigoDark-800 text-slate-300 border border-indigoDark-border inline-flex items-center justify-center font-bold text-xs">5º</span></td>
+                                    <td class="py-2.5 font-bold text-white font-mono">2023</td>
+                                    <td class="py-2.5 text-slate-300">Início dos Híbridos/Elétricos</td>
+                                    <td class="py-2.5 text-right font-mono font-bold text-slate-200">18,76 MM</td>
+                                    <td class="py-2.5 text-right"><span class="pill-badge bg-accent-emerald/15 text-accent-emerald">Estabilizado</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="mt-3 pt-3 border-t border-indigoDark-border/60 flex items-center justify-between text-xs font-bold">
+                    <span class="text-slate-400 uppercase tracking-wider">Volume 2026 em Aberto (10 meses)</span>
+                    <span class="font-mono text-accent-emerald text-sm">17,13 MM (Projeção: 20,5 MM)</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- INLINE SCRIPTS (Lucide & ApexCharts Pareto) -->
+    <script>
+        lucide.createIcons();
+
+        // ApexCharts - Pareto Chart (Combo Column + Line)
+        const paretoOptions = {
+            series: [{
+                name: 'Volume (MM)',
+                type: 'column',
+                data: [62.15, 32.84, 18.45, 12.50, 7.80, 2.68]
+            }, {
+                name: '% Acumulado',
+                type: 'line',
+                data: [45.5, 69.6, 83.1, 92.3, 98.0, 100.0]
+            }],
+            chart: {
+                height: 250,
+                type: 'line',
+                toolbar: { show: false },
+                background: 'transparent'
+            },
+            stroke: {
+                width: [0, 3],
+                curve: 'smooth'
+            },
+            plotOptions: {
+                bar: {
+                    columnWidth: '45%',
+                    borderRadius: 6,
+                    borderRadiusApplication: 'end'
+                }
+            },
+            fill: {
+                type: ['gradient', 'solid'],
+                gradient: {
+                    shade: 'dark',
+                    type: 'vertical',
+                    shadeIntensity: 0.5,
+                    gradientToColors: ['#00F0FF'],
+                    inverseColors: false,
+                    opacityFrom: 0.95,
+                    opacityTo: 0.65,
+                    stops: [0, 100]
+                }
+            },
+            colors: ['#38BDF8', '#F59E0B'],
+            labels: ['Carro', 'Moto', 'Comercial Leve', 'Reboque', 'Caminhão', 'Ônibus/Outros'],
+            xaxis: {
+                labels: {
+                    style: {
+                        colors: '#94A3B8',
+                        fontSize: '11px',
+                        fontFamily: 'Plus Jakarta Sans',
+                        fontWeight: 600
+                    }
+                },
+                axisBorder: { show: false },
+                axisTicks: { show: false }
+            },
+            yaxis: [{
+                title: { text: '' },
+                labels: {
+                    formatter: function (val) { return val + 'M'; },
+                    style: { colors: '#94A3B8', fontSize: '10px', fontFamily: 'JetBrains Mono' }
+                }
+            }, {
+                opposite: true,
+                title: { text: '' },
+                max: 100,
+                labels: {
+                    formatter: function (val) { return val + '%'; },
+                    style: { colors: '#F59E0B', fontSize: '10px', fontFamily: 'JetBrains Mono' }
+                }
+            }],
+            markers: {
+                size: [0, 5],
+                colors: ['#F59E0B'],
+                strokeColors: '#0A1026',
+                strokeWidth: 2,
+                hover: { size: 7 }
+            },
+            grid: {
+                borderColor: 'rgba(42, 60, 115, 0.35)',
+                strokeDashArray: 4
+            },
+            tooltip: {
+                theme: 'dark',
+                shared: true,
+                intersect: false,
+                y: {
+                    formatter: function (y, { seriesIndex }) {
+                        if (seriesIndex === 0) return y + ' Milhões';
+                        return y + '% da Frota Total';
+                    }
+                }
+            },
+            legend: { show: false }
+        };
+
+        const chart = new ApexCharts(document.querySelector("#paretoChart"), paretoOptions);
+        chart.render();
+    </script>
+</body>
+</html>

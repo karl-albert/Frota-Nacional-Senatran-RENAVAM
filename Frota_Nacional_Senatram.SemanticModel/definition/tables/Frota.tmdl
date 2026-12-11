@@ -1,0 +1,182 @@
+table Frota
+	lineageTag: 74838396-ca85-462b-8e41-ef341dde26e3
+
+	column Mês
+		dataType: string
+		lineageTag: b8a0c0b0-c532-4b16-9a23-09181795ba5b
+		summarizeBy: none
+		sourceColumn: Mês
+		sortByColumn: 'Mês Num'
+
+	column 'Mês Num'
+		dataType: int64
+		formatString: 0
+		lineageTag: b488e67e-ac22-4cef-8b9a-b02ec3d40f49
+		summarizeBy: sum
+		sourceColumn: Mês Num
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Referência'
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 6c225c45-01f2-47b6-a639-1cbe6b59a9d2
+		summarizeBy: none
+		sourceColumn: Data Referência
+
+		variation Variação
+			isDefault
+			relationship: cc52eeca-92f1-40e8-a963-5fc758e34048
+			defaultHierarchy: LocalDateTable_57c7578e-adb1-4394-8981-9916f1e6ec0e.'Hierarquia de datas'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column UF
+		dataType: string
+		lineageTag: b54bc9c0-2df3-4d3f-9c5e-9d48ac54d21b
+		summarizeBy: none
+		sourceColumn: UF
+
+	column Município
+		dataType: string
+		lineageTag: f956522a-0f2b-42a5-b747-40883603e41a
+		summarizeBy: none
+		sourceColumn: Município
+
+	column 'Marca Modelo'
+		dataType: string
+		lineageTag: cf244873-cb70-49c0-93bd-8dbe6d395f26
+		summarizeBy: none
+		sourceColumn: Marca Modelo
+
+	column 'Ano Fabricação Veículo CRV'
+		dataType: string
+		lineageTag: 4f4710f3-3435-4d43-a2e2-8827cbef4239
+		summarizeBy: none
+		sourceColumn: Ano Fabricação Veículo CRV
+
+	column 'Qtd. Veículos'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 955cfd52-efad-42cd-a0f0-b89e8c2cc8e9
+		summarizeBy: sum
+		sourceColumn: Qtd. Veículos
+
+	column ID_Estado_Municipios
+		dataType: string
+		lineageTag: 0bbed88a-bcc0-4404-9d81-701ec8b4ce04
+		summarizeBy: none
+		sourceColumn: ID_Estado_Municipios
+
+	column 'Mês Abrev' =
+			SWITCH(
+			    'Frota'[Mês Num],
+			    1, "Jan",
+			    2, "Fev",
+			    3, "Mar",
+			    4, "Abr",
+			    5, "Mai",
+			    6, "Jun",
+			    7, "Jul",
+			    8, "Ago",
+			    9, "Set",
+			    10, "Out",
+			    11, "Nov",
+			    12, "Dez",
+			    'Frota'[Mês]
+			)
+		dataType: string
+		lineageTag: 89a85ed1-847d-47b6-8c6f-a8220677b6fb
+		summarizeBy: none
+		sortByColumn: 'Mês Num'
+
+	partition Frota = m
+		mode: import
+		source =
+				let
+				  Origem = Folder.Files("C:\000 - Karl\116 - Dashbords\Projetos_Power_BI\Veiculos\000_Bases\Frota\"),
+				  #"Arquivos TXT" = Table.SelectRows(
+				    Origem,
+				    each Text.Upper([Extension]) = ".TXT"
+				      and not Text.StartsWith([Name], "~$")
+				      and ([Attributes]?[Hidden]? <> true)
+				  ),
+				  #"Mapa Meses" = Record.FromList(
+				    {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 3},
+				    {"janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro", "marco"}
+				  ),
+				  #"Com Metadados Arquivo" = Table.AddColumn(
+				    #"Arquivos TXT",
+				    "MetaArquivo",
+				    each
+				      let
+				        SemExtensao = Text.BeforeDelimiter([Name], ".", {0, RelativePosition.FromEnd}),
+				        PartesReversas = List.Reverse(Text.Split(SemExtensao, "_")),
+				        MesToken = List.First(
+				          List.Select(PartesReversas, (p) => Record.HasFields(#"Mapa Meses", Text.Lower(Text.Trim(p)))),
+				          null
+				        ),
+				        MesTexto = if MesToken <> null then Text.Proper(Text.Trim(MesToken)) else null,
+				        MesChave = if MesToken <> null then Text.Lower(Text.Trim(MesToken)) else null,
+				        MesNum = if MesChave <> null then Record.Field(#"Mapa Meses", MesChave) else null,
+				        MesCanonico = if MesNum = 3 then "Março" else MesTexto,
+				        AnoToken = List.First(
+				          List.Select(
+				            PartesReversas,
+				            (p) => Text.Length(Text.Trim(p)) = 4 and (try Int64.From(Text.Trim(p)) otherwise null) <> null
+				          ),
+				          null
+				        ),
+				        AnoNum = if AnoToken <> null then Int64.From(Text.Trim(AnoToken)) else null,
+				        DataRef = if AnoNum <> null and MesNum <> null then #date(AnoNum, MesNum, 1) else null
+				      in
+				        [#"Mês" = MesCanonico, #"Mês Num" = MesNum, #"Data Referência" = DataRef]
+				  ),
+				  #"Processar Conteudo" = Table.AddColumn(
+				    #"Com Metadados Arquivo",
+				    "Dados",
+				    each
+				      let
+				        Csv = Csv.Document([Content], [Delimiter = ";", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				        Cabecalhos = Table.PromoteHeaders(Csv, [PromoteAllScalars = false]),
+				        Filtrado2026 = Table.SelectRows(Cabecalhos, (r) => Text.Trim(r[#"Ano Fabricação Veículo CRV"]) = "2026")
+				      in
+				        Filtrado2026
+				  ),
+				  #"Colunas Selecionadas" = Table.SelectColumns(#"Processar Conteudo", {"MetaArquivo", "Dados"}),
+				  #"MetaArquivo Expandido" = Table.ExpandRecordColumn(
+				    #"Colunas Selecionadas",
+				    "MetaArquivo",
+				    {"Mês", "Mês Num", "Data Referência"},
+				    {"Mês", "Mês Num", "Data Referência"}
+				  ),
+				  #"Dados Expandidos" = Table.ExpandTableColumn(
+				    #"MetaArquivo Expandido",
+				    "Dados",
+				    {"UF", "Município", "Marca Modelo", "Ano Fabricação Veículo CRV", "Qtd. Veículos"},
+				    {"UF", "Município", "Marca Modelo", "Ano Fabricação Veículo CRV", "Qtd. Veículos"}
+				  ),
+				  #"Qtd Convertida" = Table.TransformColumns(
+				    #"Dados Expandidos",
+				    {{"Qtd. Veículos", (q) => Int64.From(Number.From(Text.Trim(q), "en-US")), Int64.Type}}
+				  ),
+				  #"ID Adicionado" = Table.AddColumn(#"Qtd Convertida", "ID_Estado_Municipios", each [UF] & [Município], type text),
+				  #"Tipo Alterado" = Table.TransformColumnTypes(
+				    #"ID Adicionado",
+				    {
+				      {"Mês", type text},
+				      {"Mês Num", Int64.Type},
+				      {"Data Referência", type date},
+				      {"UF", type text},
+				      {"Município", type text},
+				      {"Marca Modelo", type text},
+				      {"Ano Fabricação Veículo CRV", type text},
+				      {"Qtd. Veículos", Int64.Type},
+				      {"ID_Estado_Municipios", type text}
+				    }
+				  )
+				in
+				  #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+
