@@ -1,0 +1,35 @@
+name: Atualizar Veículos (Google Drive -> BigQuery)
+
+on:
+  schedule:
+    # Executa diariamente às 07:00 BRT (10:00 UTC)
+    - cron: "0 10 * * *"
+  workflow_dispatch:
+
+jobs:
+  atualizar-veiculos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Instalar dependências
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Sincronizar Google Drive -> BigQuery
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+          GCP_PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
+          GDRIVE_FOLDER_ID: ${{ vars.GDRIVE_FOLDER_ID || '1PAYZ2VAqckhzVJreg9qhjcIyyUHVgRa9' }}
+          DATASET_ID: ${{ vars.DATASET_ID || 'Veiculos' }}
+        run: python atualizar_veiculos_bigquery.py
