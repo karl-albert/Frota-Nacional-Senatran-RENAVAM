@@ -1,0 +1,226 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "Filtro Executivo de Tipo de Veículo (Deneb / Vega v5)",
+  "width": 190,
+  "height": 260,
+  "padding": 0,
+  "background": "transparent",
+  "usermeta": {
+    "deneb": {
+      "build": "1.7.0.0",
+      "metaVersion": 1,
+      "provider": "vega",
+      "providerVersion": "5.28.0"
+    },
+    "interactivity": {
+      "tooltip": true,
+      "contextMenu": true,
+      "selection": true,
+      "highlight": true
+    }
+  },
+  "signals": [
+    {
+      "name": "selected_tipo",
+      "value": null,
+      "on": [
+        {
+          "events": "@btn_tipo:click",
+          "update": "datum.tipo == selected_tipo ? null : datum.tipo"
+        }
+      ]
+    }
+  ],
+  "data": [
+    {
+      "name": "dataset"
+    },
+    {
+      "name": "tipos_data",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "formula",
+          "expr": "datum['Tipo 2'] != null ? datum['Tipo 2'] : (datum['Base Higienizada[Tipo 2]'] != null ? datum['Base Higienizada[Tipo 2]'] : '')",
+          "as": "tipo"
+        },
+        {
+          "type": "filter",
+          "expr": "datum.tipo != null && datum.tipo != '' && datum.tipo != 'Não se Aplica' && datum.tipo != 'Sem Informação' && datum.tipo != 'Não Identificado'"
+        },
+        {
+          "type": "aggregate",
+          "groupby": [
+            "tipo"
+          ]
+        },
+        {
+          "type": "window",
+          "sort": {
+            "field": "tipo",
+            "order": "ascending"
+          },
+          "ops": [
+            "row_number"
+          ],
+          "as": [
+            "idx"
+          ]
+        },
+        {
+          "type": "formula",
+          "expr": "14",
+          "as": "x"
+        },
+        {
+          "type": "formula",
+          "expr": "38 + (datum.idx - 1) * 35",
+          "as": "y"
+        }
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "rect",
+      "encode": {
+        "enter": {
+          "x": {
+            "value": 0
+          },
+          "y": {
+            "value": 0
+          },
+          "width": {
+            "value": 190
+          },
+          "height": {
+            "value": 260
+          },
+          "fill": {
+            "value": "#07172A"
+          },
+          "stroke": {
+            "value": "#0078D4"
+          },
+          "strokeWidth": {
+            "value": 1.5
+          },
+          "cornerRadius": {
+            "value": 16
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "enter": {
+          "x": {
+            "value": 16
+          },
+          "y": {
+            "value": 24
+          },
+          "text": {
+            "value": "TIPO DE VEÍCULO"
+          },
+          "fill": {
+            "value": "#94A3B8"
+          },
+          "font": {
+            "value": "Segoe UI, Arial, sans-serif"
+          },
+          "fontSize": {
+            "value": 10
+          },
+          "fontWeight": {
+            "value": "bold"
+          }
+        }
+      }
+    },
+    {
+      "name": "btn_tipo",
+      "type": "rect",
+      "from": {
+        "data": "tipos_data"
+      },
+      "encode": {
+        "enter": {
+          "cornerRadius": {
+            "value": 6
+          },
+          "width": {
+            "value": 162
+          },
+          "height": {
+            "value": 28
+          },
+          "cursor": {
+            "value": "pointer"
+          }
+        },
+        "update": {
+          "x": {
+            "field": "x"
+          },
+          "y": {
+            "field": "y"
+          },
+          "fill": {
+            "signal": "datum.tipo == selected_tipo || datum.__selected__ == 'on' ? '#0078D4' : '#0E1A33'"
+          },
+          "stroke": {
+            "signal": "datum.tipo == selected_tipo || datum.__selected__ == 'on' ? '#38BDF8' : '#1E2C5A'"
+          },
+          "strokeWidth": {
+            "signal": "datum.tipo == selected_tipo || datum.__selected__ == 'on' ? 1.5 : 1"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "tipos_data"
+      },
+      "encode": {
+        "enter": {
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "font": {
+            "value": "Segoe UI, Arial, sans-serif"
+          },
+          "fontSize": {
+            "value": 11
+          },
+          "cursor": {
+            "value": "pointer"
+          }
+        },
+        "update": {
+          "x": {
+            "signal": "datum.x + 12"
+          },
+          "y": {
+            "signal": "datum.y + 14"
+          },
+          "text": {
+            "field": "tipo"
+          },
+          "fill": {
+            "signal": "datum.tipo == selected_tipo || datum.__selected__ == 'on' ? '#FFFFFF' : '#94A3B8'"
+          },
+          "fontWeight": {
+            "signal": "datum.tipo == selected_tipo || datum.__selected__ == 'on' ? 'bold' : 'normal'"
+          }
+        }
+      }
+    }
+  ]
+}

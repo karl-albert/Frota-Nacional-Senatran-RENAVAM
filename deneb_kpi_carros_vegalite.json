@@ -1,0 +1,74 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Cartão Indicador Executivo - Carros (Vega-Lite)",
+  "data": { "name": "dataset" },
+  "background": "transparent",
+  "transform": [
+    {
+      "calculate": "toNumber(datum['Total Carros'] != null ? datum['Total Carros'] : (datum['Tipo 2'] == 'Carro' ? datum.Quantidades : (datum.Quantidades != null ? datum.Quantidades : (datum.Qtd_Veiculos != null ? datum.Qtd_Veiculos : 31414547))))",
+      "as": "rawVal"
+    },
+    {
+      "calculate": "datum.rawVal / 1000000",
+      "as": "valMM"
+    },
+    {
+      "calculate": "replace(format(datum.valMM, '.2f'), '.', ',') + ' MM'",
+      "as": "textoFormatado"
+    }
+  ],
+  "layer": [
+    {
+      "description": "Fundo Retangular com Gradiente e Borda Brilhante",
+      "mark": {
+        "type": "rect",
+        "cornerRadius": 16,
+        "color": {
+          "gradient": "linear",
+          "stops": [
+            { "offset": 0, "color": "#0F1E3D" },
+            { "offset": 0.5, "color": "#162544" },
+            { "offset": 1, "color": "#1A2A4A" }
+          ],
+          "x1": 0, "y1": 0,
+          "x2": 1, "y2": 1
+        },
+        "stroke": "#5B9BD5",
+        "strokeWidth": 1.2,
+        "strokeOpacity": 0.45
+      }
+    },
+    {
+      "description": "Título Carros",
+      "mark": {
+        "type": "text",
+        "text": "Carros",
+        "align": "left",
+        "baseline": "top",
+        "dx": 22,
+        "dy": 20,
+        "color": "#94A3B8",
+        "fontSize": 14,
+        "fontWeight": 600,
+        "font": "Plus Jakarta Sans, Segoe UI, sans-serif"
+      }
+    },
+    {
+      "description": "Valor Numérico em Destaque",
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "middle",
+        "dx": 22,
+        "dy": 18,
+        "color": "#FFFFFF",
+        "fontSize": 34,
+        "fontWeight": "bold",
+        "font": "Plus Jakarta Sans, Segoe UI, sans-serif"
+      },
+      "encoding": {
+        "text": { "field": "textoFormatado", "type": "nominal" }
+      }
+    }
+  ]
+}

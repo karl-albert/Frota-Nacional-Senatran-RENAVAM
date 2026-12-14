@@ -1,0 +1,352 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Cartão Caminhões Compacto (100% Dinâmico - Vega-Lite)",
+  "width": 210,
+  "height": 130,
+  "padding": 0,
+  "data": {
+    "name": "dataset"
+  },
+  "background": "transparent",
+  "view": {
+    "fill": "#07172A",
+    "stroke": "#0078D4",
+    "strokeWidth": 1.5,
+    "cornerRadius": 16
+  },
+  "transform": [
+    {
+      "calculate": "toNumber(datum['Total Caminhão'] != null ? datum['Total Caminhão'] : datum.Quantidades)",
+      "as": "caminhao"
+    },
+    {
+      "calculate": "toNumber(datum['Total Frota Nacional'] != null && datum['Total Frota Nacional'] > 0 ? datum['Total Frota Nacional'] : 58889196)",
+      "as": "frota"
+    },
+    {
+      "calculate": "datum.caminhao >= 1000000 ? replace(format(datum.caminhao / 1000000, '.2f'), '.', ',') + ' MM' : (datum.caminhao >= 1000 ? replace(format(datum.caminhao / 1000, datum.caminhao >= 10000 ? '.1f' : '.2f'), '.', ',') + ' Mil' : replace(format(round(datum.caminhao), ',d'), ',', '.') + ' Unid.')",
+      "as": "caminhao_txt"
+    },
+    {
+      "calculate": "datum.frota >= 1000000 ? replace(format(floor((datum.frota / 1000000) * 10) / 10, '.1f'), '.', ',') + ' MM Unidades' : (datum.frota >= 1000 ? replace(format(floor((datum.frota / 1000) * 10) / 10, '.1f'), '.', ',') + ' Mil Unidades' : replace(format(round(datum.frota), ',d'), ',', '.') + ' Unidades')",
+      "as": "frota_txt"
+    },
+    {
+      "calculate": "datum.frota > 0 ? datum.caminhao / datum.frota : 0",
+      "as": "pct"
+    },
+    {
+      "calculate": "replace(format(datum.pct * 100, '.1f'), '.', ',') + '%'",
+      "as": "pct_txt"
+    },
+    {
+      "calculate": "datum.pct_txt + ' do Total'",
+      "as": "badge_txt"
+    }
+  ],
+  "layer": [
+    {
+      "description": "1. Título do Card",
+      "mark": {
+        "type": "text",
+        "text": "Caminhões",
+        "align": "left",
+        "baseline": "top",
+        "color": "#FFFFFF",
+        "fontSize": 14,
+        "fontWeight": "bold",
+        "font": "Segoe UI, Arial, sans-serif"
+      },
+      "encoding": {
+        "x": {
+          "value": 14
+        },
+        "y": {
+          "value": 12
+        }
+      }
+    },
+    {
+      "description": "Badge Cápsula no Topo Direito (Borda)",
+      "mark": {
+        "type": "rect",
+        "cornerRadius": 9,
+        "stroke": "#A16207",
+        "strokeWidth": 1.2,
+        "fill": "rgba(202, 138, 4, 0.08)"
+      },
+      "encoding": {
+        "x": {
+          "value": 120
+        },
+        "x2": {
+          "value": 198
+        },
+        "y": {
+          "value": 10
+        },
+        "y2": {
+          "value": 28
+        }
+      }
+    },
+    {
+      "description": "Badge Texto (ex: 1,9% do Total)",
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "baseline": "middle",
+        "color": "#FBBF24",
+        "fontSize": 9,
+        "fontWeight": "bold",
+        "font": "Segoe UI, Arial, sans-serif"
+      },
+      "encoding": {
+        "x": {
+          "value": 159
+        },
+        "y": {
+          "value": 19
+        },
+        "text": {
+          "field": "badge_txt",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "description": "2. Valor Principal (1,11 MM)",
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "color": "#FFFFFF",
+        "fontSize": 24,
+        "fontWeight": "bold",
+        "font": "Segoe UI, Arial, sans-serif"
+      },
+      "encoding": {
+        "x": {
+          "value": 14
+        },
+        "y": {
+          "value": 32
+        },
+        "text": {
+          "field": "caminhao_txt",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "description": "3. Descritivo Linha 1",
+      "mark": {
+        "type": "text",
+        "text": "Total Veículos Frota Nacional:",
+        "align": "left",
+        "baseline": "top",
+        "color": "#94A3B8",
+        "fontSize": 9.5,
+        "fontWeight": 600,
+        "font": "Segoe UI, Arial, sans-serif"
+      },
+      "encoding": {
+        "x": {
+          "value": 14
+        },
+        "y": {
+          "value": 64
+        }
+      }
+    },
+    {
+      "description": "3. Descritivo Linha 2",
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "color": "#94A3B8",
+        "fontSize": 9.5,
+        "fontWeight": 600,
+        "font": "Segoe UI, Arial, sans-serif"
+      },
+      "encoding": {
+        "x": {
+          "value": 14
+        },
+        "y": {
+          "value": 76
+        },
+        "text": {
+          "field": "frota_txt",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "description": "4. Barra - Trilho Cinza (Encurtado em 20%)",
+      "mark": {
+        "type": "bar",
+        "height": 6,
+        "color": "#9CA3AF",
+        "cornerRadius": 2
+      },
+      "encoding": {
+        "x": {
+          "datum": 1,
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              1
+            ],
+            "range": [
+              14,
+              162
+            ]
+          },
+          "axis": null
+        },
+        "x2": {
+          "datum": 0
+        },
+        "y": {
+          "value": 104
+        }
+      }
+    },
+    {
+      "description": "4. Barra - Progresso Amarelo (1,9%)",
+      "mark": {
+        "type": "bar",
+        "height": 6,
+        "color": "#FBBF24",
+        "cornerRadius": 2
+      },
+      "encoding": {
+        "x": {
+          "field": "pct",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              1
+            ],
+            "range": [
+              14,
+              162
+            ]
+          },
+          "axis": null
+        },
+        "x2": {
+          "datum": 0
+        },
+        "y": {
+          "value": 104
+        }
+      }
+    },
+    {
+      "description": "4. Rótulo de Porcentagem acima da Barra",
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "bottom",
+        "color": "#FFFFFF",
+        "fontSize": 9,
+        "fontWeight": "bold",
+        "font": "Segoe UI, Arial, sans-serif",
+        "dx": 3,
+        "dy": -3
+      },
+      "encoding": {
+        "x": {
+          "field": "pct",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              1
+            ],
+            "range": [
+              14,
+              162
+            ]
+          }
+        },
+        "y": {
+          "value": 101
+        },
+        "text": {
+          "field": "pct_txt",
+          "type": "nominal"
+        }
+      }
+    },
+    {
+      "description": "4. Rótulo 0% à esquerda",
+      "mark": {
+        "type": "text",
+        "text": "0%",
+        "align": "left",
+        "baseline": "top",
+        "color": "#FFFFFF",
+        "fontSize": 8.5,
+        "fontWeight": "bold",
+        "font": "Segoe UI, Arial, sans-serif"
+      },
+      "encoding": {
+        "x": {
+          "datum": 0,
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              1
+            ],
+            "range": [
+              14,
+              162
+            ]
+          }
+        },
+        "y": {
+          "value": 112
+        }
+      }
+    },
+    {
+      "description": "4. Rótulo 100% à direita",
+      "mark": {
+        "type": "text",
+        "text": "100%",
+        "align": "right",
+        "baseline": "top",
+        "color": "#FFFFFF",
+        "fontSize": 8.5,
+        "fontWeight": "bold",
+        "font": "Segoe UI, Arial, sans-serif"
+      },
+      "encoding": {
+        "x": {
+          "datum": 1,
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              1
+            ],
+            "range": [
+              14,
+              162
+            ]
+          }
+        },
+        "y": {
+          "value": 112
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,343 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "789d3b34932e4563bd18",
+  "position": {
+    "x": 250,
+    "y": 182,
+    "z": 1000,
+    "height": 317,
+    "width": 732,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Frota Total Atual"
+                    }
+                  },
+                  "Property": "Faixa Ano"
+                }
+              },
+              "queryRef": "Frota Total Atual.Faixa Ano",
+              "nativeQueryRef": "Faixa Ano"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "% Eletrificação Frota Atual"
+                }
+              },
+              "queryRef": "Medidas.% Eletrificação Frota Atual",
+              "nativeQueryRef": "% Eletrificação Frota Atual"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Frota Atual Elétricos"
+                }
+              },
+              "queryRef": "Medidas.Frota Atual Elétricos",
+              "nativeQueryRef": "Frota Atual Elétricos"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Frota Atual Total"
+                }
+              },
+              "queryRef": "Medidas.Frota Atual Total",
+              "nativeQueryRef": "Frota Atual Total"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v5.json\",\n  \"usermeta\": {\n    \"deneb\": {\n      \"build\": \"\",\n      \"metaVersion\": 1,\n      \"provider\": \"vegaLite\",\n      \"providerVersion\": \"5.20.1\"\n    },\n    \"interactivity\": {\n      \"tooltip\": true,\n      \"contextMenu\": true,\n      \"selection\": false,\n      \"dataPointLimit\": 100\n    },\n    \"information\": {\n      \"name\": \"Curva de Eletrificação por Ano de Fabricação\",\n      \"author\": \"Antigravity\"\n    },\n    \"dataset\": [\n      {\n        \"key\": \"__0__\",\n        \"name\": \"Faixa Ano\",\n        \"kind\": \"column\",\n        \"type\": \"text\"\n      },\n      {\n        \"key\": \"__1__\",\n        \"name\": \"% Eletrificação Frota Atual\",\n        \"kind\": \"measure\",\n        \"type\": \"numeric\"\n      },\n      {\n        \"key\": \"__2__\",\n        \"name\": \"Frota Atual Elétricos\",\n        \"kind\": \"measure\",\n        \"type\": \"numeric\"\n      },\n      {\n        \"key\": \"__3__\",\n        \"name\": \"Frota Atual Total\",\n        \"kind\": \"measure\",\n        \"type\": \"numeric\"\n      }\n    ]\n  },\n  \"data\": {\n    \"name\": \"dataset\"\n  },\n  \"background\": \"transparent\",\n  \"padding\": 0,\n  \"width\": 702,\n  \"height\": 284,\n  \"view\": {\n    \"fill\": \"transparent\",\n    \"stroke\": null\n  },\n  \"config\": {\n    \"font\": \"Segoe UI, Arial, sans-serif\"\n  },\n  \"transform\": [\n    {\n      \"filter\": \"indexof([''≤2000'',''01-10'',''11-15'',''16-19'',''20-23'',''2024'',''2025'',''2026''], datum[''Faixa Ano'']) >= 0\"\n    },\n    {\n      \"calculate\": \"isValid(datum[''% Eletrificação Frota Atual'']) ? toNumber(datum[''% Eletrificação Frota Atual'']) : 0\",\n      \"as\": \"pct\"\n    },\n    {\n      \"calculate\": \"isValid(datum[''Frota Atual Elétricos'']) ? toNumber(datum[''Frota Atual Elétricos'']) : 0\",\n      \"as\": \"elet\"\n    },\n    {\n      \"calculate\": \"isValid(datum[''Frota Atual Total'']) ? toNumber(datum[''Frota Atual Total'']) : 0\",\n      \"as\": \"tot\"\n    },\n    {\n      \"calculate\": \"datum.pct * 100 >= 1 ? replace(format(datum.pct * 100, ''.1f''), ''.'', '','') + ''%'' : replace(format(datum.pct * 100, ''.2f''), ''.'', '','') + ''%''\",\n      \"as\": \"pct_lbl\"\n    },\n    {\n      \"calculate\": \"datum.elet >= 1000000 ? replace(format(datum.elet / 1000000, ''.2f''), ''.'', '','') + '' MM'' : (datum.elet >= 1000 ? replace(format(datum.elet / 1000, ''.1f''), ''.'', '','') + '' Mil'' : replace(format(round(datum.elet), '',d''), '','', ''.''))\",\n      \"as\": \"elet_lbl\"\n    },\n    {\n      \"calculate\": \"datum[''Faixa Ano''] == ''2026''\",\n      \"as\": \"is_last\"\n    },\n    {\n      \"calculate\": \"datum[''Faixa Ano''] == ''≤2000'' ? [''Até'', ''2000''] : (datum[''Faixa Ano''] == ''01-10'' ? [''2001–'', ''2010''] : (datum[''Faixa Ano''] == ''11-15'' ? [''2011–'', ''2015''] : (datum[''Faixa Ano''] == ''16-19'' ? [''2016–'', ''2019''] : (datum[''Faixa Ano''] == ''20-23'' ? [''2020–'', ''2023''] : [datum[''Faixa Ano'']]))))\",\n      \"as\": \"faixa_lbl\"\n    }\n  ],\n  \"layer\": [\n    {\n      \"data\": {\n        \"values\": [\n          {}\n        ]\n      },\n      \"mark\": {\n        \"type\": \"text\",\n        \"text\": \"Curva de Eletrificação por Ano de Fabricação\",\n        \"align\": \"left\",\n        \"baseline\": \"top\",\n        \"color\": \"#F8FAFC\",\n        \"fontSize\": 13,\n        \"fontWeight\": \"bold\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 16\n        },\n        \"y\": {\n          \"value\": 12\n        }\n      }\n    },\n    {\n      \"data\": {\n        \"values\": [\n          {}\n        ]\n      },\n      \"mark\": {\n        \"type\": \"text\",\n        \"text\": \"Participação % de Elétricos & Híbridos sobre a frota motorizada por faixa etária\",\n        \"align\": \"left\",\n        \"baseline\": \"top\",\n        \"color\": \"#7E93AD\",\n        \"fontSize\": 9.5\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 16\n        },\n        \"y\": {\n          \"value\": 30\n        }\n      }\n    },\n    {\n      \"data\": {\n        \"values\": [\n          {}\n        ]\n      },\n      \"mark\": {\n        \"type\": \"text\",\n        \"text\": \"Evolução histórica da penetração elétrica na frota circulante até a safra 2026\",\n        \"align\": \"left\",\n        \"baseline\": \"top\",\n        \"color\": \"#10B981\",\n        \"fontSize\": 9.5,\n        \"fontWeight\": \"bold\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 16\n        },\n        \"y\": {\n          \"value\": 46\n        }\n      }\n    },\n    {\n      \"data\": {\n        \"values\": [\n          {}\n        ]\n      },\n      \"mark\": {\n        \"type\": \"rule\",\n        \"color\": \"#1A3354\",\n        \"strokeDash\": [\n          3,\n          3\n        ],\n        \"strokeWidth\": 1\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 24\n        },\n        \"x2\": {\n          \"value\": 678\n        },\n        \"y\": {\n          \"value\": 94\n        }\n      }\n    },\n    {\n      \"data\": {\n        \"values\": [\n          {}\n        ]\n      },\n      \"mark\": {\n        \"type\": \"rule\",\n        \"color\": \"#1A3354\",\n        \"strokeDash\": [\n          3,\n          3\n        ],\n        \"strokeWidth\": 1\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 24\n        },\n        \"x2\": {\n          \"value\": 678\n        },\n        \"y\": {\n          \"value\": 137\n        }\n      }\n    },\n    {\n      \"data\": {\n        \"values\": [\n          {}\n        ]\n      },\n      \"mark\": {\n        \"type\": \"rule\",\n        \"color\": \"#1A3354\",\n        \"strokeDash\": [\n          3,\n          3\n        ],\n        \"strokeWidth\": 1\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 24\n        },\n        \"x2\": {\n          \"value\": 678\n        },\n        \"y\": {\n          \"value\": 179\n        }\n      }\n    },\n    {\n      \"data\": {\n        \"values\": [\n          {}\n        ]\n      },\n      \"mark\": {\n        \"type\": \"rule\",\n        \"color\": \"#1A3354\",\n        \"strokeDash\": [\n          3,\n          3\n        ],\n        \"strokeWidth\": 1\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 24\n        },\n        \"x2\": {\n          \"value\": 678\n        },\n        \"y\": {\n          \"value\": 222\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"rect\",\n        \"width\": 36,\n        \"cornerRadius\": 4,\n        \"fill\": \"#071426\",\n        \"stroke\": \"#132B4A\",\n        \"strokeWidth\": 1\n      },\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"Faixa Ano\",\n          \"type\": \"nominal\",\n          \"scale\": {\n            \"domain\": [\n              \"≤2000\",\n              \"01-10\",\n              \"11-15\",\n              \"16-19\",\n              \"20-23\",\n              \"2024\",\n              \"2025\",\n              \"2026\"\n            ],\n            \"range\": [\n              36,\n              666\n            ]\n          },\n          \"axis\": null\n        },\n        \"y\": {\n          \"value\": 88\n        },\n        \"y2\": {\n          \"value\": 244\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"area\",\n        \"interpolate\": \"monotone\",\n        \"color\": {\n          \"x1\": 1,\n          \"y1\": 1,\n          \"x2\": 1,\n          \"y2\": 0,\n          \"gradient\": \"linear\",\n          \"stops\": [\n            {\n              \"offset\": 0,\n              \"color\": \"rgba(16, 185, 129, 0.03)\"\n            },\n            {\n              \"offset\": 1,\n              \"color\": \"rgba(16, 185, 129, 0.28)\"\n            }\n          ]\n        }\n      },\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"Faixa Ano\",\n          \"type\": \"nominal\",\n          \"scale\": {\n            \"domain\": [\n              \"≤2000\",\n              \"01-10\",\n              \"11-15\",\n              \"16-19\",\n              \"20-23\",\n              \"2024\",\n              \"2025\",\n              \"2026\"\n            ],\n            \"range\": [\n              36,\n              666\n            ]\n          }\n        },\n        \"y\": {\n          \"field\": \"pct\",\n          \"type\": \"quantitative\",\n          \"scale\": {\n            \"domainMin\": 0,\n            \"range\": [\n              222,\n              100\n            ]\n          },\n          \"axis\": null\n        },\n        \"y2\": {\n          \"datum\": 0\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"line\",\n        \"interpolate\": \"monotone\",\n        \"color\": \"#10B981\",\n        \"strokeWidth\": 2.5\n      },\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"Faixa Ano\",\n          \"type\": \"nominal\",\n          \"scale\": {\n            \"domain\": [\n              \"≤2000\",\n              \"01-10\",\n              \"11-15\",\n              \"16-19\",\n              \"20-23\",\n              \"2024\",\n              \"2025\",\n              \"2026\"\n            ],\n            \"range\": [\n              36,\n              666\n            ]\n          }\n        },\n        \"y\": {\n          \"field\": \"pct\",\n          \"type\": \"quantitative\",\n          \"scale\": {\n            \"domainMin\": 0,\n            \"range\": [\n              222,\n              100\n            ]\n          }\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"point\",\n        \"filled\": true,\n        \"size\": 55,\n        \"stroke\": \"#0B1B30\",\n        \"strokeWidth\": 1.5\n      },\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"Faixa Ano\",\n          \"type\": \"nominal\",\n          \"scale\": {\n            \"domain\": [\n              \"≤2000\",\n              \"01-10\",\n              \"11-15\",\n              \"16-19\",\n              \"20-23\",\n              \"2024\",\n              \"2025\",\n              \"2026\"\n            ],\n            \"range\": [\n              36,\n              666\n            ]\n          }\n        },\n        \"y\": {\n          \"field\": \"pct\",\n          \"type\": \"quantitative\",\n          \"scale\": {\n            \"domainMin\": 0,\n            \"range\": [\n              222,\n              100\n            ]\n          }\n        },\n        \"color\": {\n          \"condition\": {\n            \"test\": \"datum.is_last\",\n            \"value\": \"#38BDF8\"\n          },\n          \"value\": \"#10B981\"\n        },\n        \"tooltip\": [\n          {\n            \"field\": \"Faixa Ano\",\n            \"type\": \"nominal\",\n            \"title\": \"Faixa de Ano\"\n          },\n          {\n            \"field\": \"% Eletrificação Frota Atual\",\n            \"type\": \"quantitative\",\n            \"format\": \".2%\",\n            \"title\": \"% Eletrificado\"\n          },\n          {\n            \"field\": \"Frota Atual Elétricos\",\n            \"type\": \"quantitative\",\n            \"format\": \",.0f\",\n            \"title\": \"Elétricos & Híbridos\"\n          },\n          {\n            \"field\": \"Frota Atual Total\",\n            \"type\": \"quantitative\",\n            \"format\": \",.0f\",\n            \"title\": \"Frota Total na Faixa\"\n          }\n        ]\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"dy\": -13,\n        \"fontSize\": 10,\n        \"fontWeight\": \"bold\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"Faixa Ano\",\n          \"type\": \"nominal\",\n          \"scale\": {\n            \"domain\": [\n              \"≤2000\",\n              \"01-10\",\n              \"11-15\",\n              \"16-19\",\n              \"20-23\",\n              \"2024\",\n              \"2025\",\n              \"2026\"\n            ],\n            \"range\": [\n              36,\n              666\n            ]\n          }\n        },\n        \"y\": {\n          \"field\": \"pct\",\n          \"type\": \"quantitative\",\n          \"scale\": {\n            \"domainMin\": 0,\n            \"range\": [\n              222,\n              100\n            ]\n          }\n        },\n        \"color\": {\n          \"condition\": {\n            \"test\": \"datum.is_last\",\n            \"value\": \"#38BDF8\"\n          },\n          \"value\": \"#F8FAFC\"\n        },\n        \"text\": {\n          \"field\": \"pct_lbl\",\n          \"type\": \"nominal\"\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"dy\": 13,\n        \"color\": \"#7E93AD\",\n        \"fontSize\": 8.5\n      },\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"Faixa Ano\",\n          \"type\": \"nominal\",\n          \"scale\": {\n            \"domain\": [\n              \"≤2000\",\n              \"01-10\",\n              \"11-15\",\n              \"16-19\",\n              \"20-23\",\n              \"2024\",\n              \"2025\",\n              \"2026\"\n            ],\n            \"range\": [\n              36,\n              666\n            ]\n          }\n        },\n        \"y\": {\n          \"field\": \"pct\",\n          \"type\": \"quantitative\",\n          \"scale\": {\n            \"domainMin\": 0,\n            \"range\": [\n              222,\n              100\n            ]\n          }\n        },\n        \"text\": {\n          \"field\": \"elet_lbl\",\n          \"type\": \"nominal\"\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"fontSize\": 9.5,\n        \"fontWeight\": \"bold\",\n        \"baseline\": \"top\",\n        \"lineHeight\": 11\n      },\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"Faixa Ano\",\n          \"type\": \"nominal\",\n          \"scale\": {\n            \"domain\": [\n              \"≤2000\",\n              \"01-10\",\n              \"11-15\",\n              \"16-19\",\n              \"20-23\",\n              \"2024\",\n              \"2025\",\n              \"2026\"\n            ],\n            \"range\": [\n              36,\n              666\n            ]\n          }\n        },\n        \"y\": {\n          \"value\": 252\n        },\n        \"color\": {\n          \"condition\": {\n            \"test\": \"datum.is_last\",\n            \"value\": \"#38BDF8\"\n          },\n          \"value\": \"#CBD5E1\"\n        },\n        \"text\": {\n          \"field\": \"faixa_lbl\",\n          \"type\": \"nominal\"\n        }\n      }\n    }\n  ]\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenuSelector": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectionMaxDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            },
+            "selectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'simple'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.3'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "295D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "706D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "editor": [
+        {
+          "properties": {
+            "theme": {
+              "expr": {
+                "Literal": {
+                  "Value": "'light'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0B1B30'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1A3354'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "10L"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

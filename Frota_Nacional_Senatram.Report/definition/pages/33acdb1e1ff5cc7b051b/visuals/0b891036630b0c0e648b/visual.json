@@ -1,0 +1,361 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "0b891036630b0c0e648b",
+  "position": {
+    "x": 884,
+    "y": 511,
+    "z": 4000,
+    "height": 317,
+    "width": 622,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Modelos e Combustíveis"
+                    }
+                  },
+                  "Property": "Tipo de Combustível"
+                }
+              },
+              "queryRef": "Modelos e Combustíveis.Tipo de Combustível",
+              "nativeQueryRef": "Tipo de Combustível"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Quantidades"
+                }
+              },
+              "queryRef": "Medidas.Quantidades",
+              "nativeQueryRef": "Quantidades"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Mes_Referencia_Ativo"
+                }
+              },
+              "queryRef": "Medidas.Mes_Referencia_Ativo",
+              "nativeQueryRef": "Mes_Referencia_Ativo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Modo_Exibicao_Ativo"
+                }
+              },
+              "queryRef": "Medidas.Modo_Exibicao_Ativo",
+              "nativeQueryRef": "Modo_Exibicao_Ativo"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Medidas"
+                  }
+                },
+                "Property": "Quantidades"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v5.json\",\n  \"usermeta\": {\n    \"deneb\": {\n      \"build\": \"\",\n      \"metaVersion\": 1,\n      \"provider\": \"vegaLite\",\n      \"providerVersion\": \"5.20.1\"\n    },\n    \"interactivity\": {\n      \"tooltip\": true,\n      \"contextMenu\": true,\n      \"selection\": false,\n      \"dataPointLimit\": 30\n    },\n    \"information\": {\n      \"name\": \"Painel de Eletrificação | Mix de Combustíveis\",\n      \"author\": \"UX Redesign\"\n    },\n    \"dataset\": [\n      {\n        \"key\": \"__0__\",\n        \"name\": \"Tipo de Combustível\",\n        \"kind\": \"column\",\n        \"type\": \"text\"\n      },\n      {\n        \"key\": \"__1__\",\n        \"name\": \"Quantidades\",\n        \"kind\": \"measure\",\n        \"type\": \"numeric\"\n      },\n      {\n        \"key\": \"__2__\",\n        \"name\": \"Mes_Referencia_Ativo\",\n        \"kind\": \"measure\",\n        \"type\": \"text\"\n      },\n      {\n        \"key\": \"__3__\",\n        \"name\": \"Modo_Exibicao_Ativo\",\n        \"kind\": \"measure\",\n        \"type\": \"text\"\n      }\n    ]\n  },\n  \"width\": 590,\n  \"height\": 284,\n  \"padding\": 0,\n  \"background\": \"transparent\",\n  \"view\": {\n    \"fill\": \"transparent\",\n    \"stroke\": null\n  },\n  \"config\": {\n    \"font\": \"Segoe UI, Arial, sans-serif\"\n  },\n  \"layer\": [\n    {\n      \"data\": {\n        \"values\": [\n          {}\n        ]\n      },\n      \"layer\": [\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"text\": \"Painel de Eletrificação | Mix de Combustíveis\",\n            \"align\": \"left\",\n            \"baseline\": \"top\",\n            \"color\": \"#F8FAFC\",\n            \"fontSize\": 14,\n            \"fontWeight\": \"bold\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 4\n            },\n            \"y\": {\n              \"value\": 2\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"rect\",\n            \"width\": 9,\n            \"height\": 9,\n            \"cornerRadius\": 2,\n            \"color\": \"#2563EB\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 8\n            },\n            \"y\": {\n              \"value\": 43\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"text\": \"Combustão\",\n            \"align\": \"left\",\n            \"baseline\": \"middle\",\n            \"color\": \"#CBD5E1\",\n            \"fontSize\": 9.5,\n            \"fontWeight\": \"600\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 17\n            },\n            \"y\": {\n              \"value\": 43\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"rect\",\n            \"width\": 9,\n            \"height\": 9,\n            \"cornerRadius\": 2,\n            \"color\": \"#10B981\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 104\n            },\n            \"y\": {\n              \"value\": 43\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"text\": \"Elétricos & Híbridos\",\n            \"align\": \"left\",\n            \"baseline\": \"middle\",\n            \"color\": \"#34D399\",\n            \"fontSize\": 9.5,\n            \"fontWeight\": \"600\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 113\n            },\n            \"y\": {\n              \"value\": 43\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"rect\",\n            \"width\": 9,\n            \"height\": 9,\n            \"cornerRadius\": 2,\n            \"color\": \"#64748B\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 234\n            },\n            \"y\": {\n              \"value\": 43\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"text\": \"Sem Motor / Não Ident.\",\n            \"align\": \"left\",\n            \"baseline\": \"middle\",\n            \"color\": \"#7E93AD\",\n            \"fontSize\": 9.5,\n            \"fontWeight\": \"600\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 243\n            },\n            \"y\": {\n              \"value\": 43\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"rule\",\n            \"color\": \"#152B47\",\n            \"strokeWidth\": 1\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 4\n            },\n            \"x2\": {\n              \"value\": 586\n            },\n            \"y\": {\n              \"value\": 58\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"data\": {\n        \"name\": \"dataset\"\n      },\n      \"transform\": [\n        {\n          \"aggregate\": [\n            {\n              \"op\": \"max\",\n              \"field\": \"Mes_Referencia_Ativo\",\n              \"as\": \"mes_ref\"\n            },\n            {\n              \"op\": \"max\",\n              \"field\": \"Modo_Exibicao_Ativo\",\n              \"as\": \"modo_ativo\"\n            }\n          ]\n        },\n        {\n          \"calculate\": \"''Matriz energética resumida (abas 3 e 4)  •  Ref.: '' + (isValid(datum.mes_ref) && datum.mes_ref !== '''' ? datum.mes_ref + ''/2026'' : ''2026'') + (datum.modo_ativo === ''Valores Mensais'' ? '' (Mensal)'' : '' (Acum. YTD)'')\",\n          \"as\": \"sub_txt\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"top\",\n        \"color\": \"#7E93AD\",\n        \"fontSize\": 10\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 4\n        },\n        \"y\": {\n          \"value\": 21\n        },\n        \"text\": {\n          \"field\": \"sub_txt\",\n          \"type\": \"nominal\"\n        }\n      }\n    },\n    {\n      \"data\": {\n        \"name\": \"dataset\"\n      },\n      \"transform\": [\n        {\n          \"calculate\": \"isValid(datum[''Tipo de Combustível'']) ? upper(trim(toString(datum[''Tipo de Combustível'']))) : ''''\",\n          \"as\": \"raw_c\"\n        },\n        {\n          \"calculate\": \"isValid(datum[''Quantidades'']) ? toNumber(datum[''Quantidades'']) : 0\",\n          \"as\": \"raw_qtd\"\n        },\n        {\n          \"calculate\": \"datum.raw_c === ''FLEX'' ? ''Flex'' : (datum.raw_c === ''GASOLINA'' ? ''Gasolina'' : (datum.raw_c === ''DIESEL'' ? ''Diesel'' : (datum.raw_c === ''ELÉTRICO'' ? ''Elétrico'' : (datum.raw_c === ''HÍBRIDO'' ? ''Híbrido'' : (datum.raw_c === ''HÍBRIDO PLUG-IN'' ? ''Híbrido Plug-in'' : (datum.raw_c === ''ÁLCOOL'' ? ''Álcool'' : ''Sem Motor / Outros''))))))\",\n          \"as\": \"comb_nome\"\n        },\n        {\n          \"aggregate\": [\n            {\n              \"op\": \"sum\",\n              \"field\": \"raw_qtd\",\n              \"as\": \"qtd\"\n            }\n          ],\n          \"groupby\": [\n            \"comb_nome\"\n          ]\n        },\n        {\n          \"filter\": \"datum.qtd > 0\"\n        },\n        {\n          \"calculate\": \"datum.comb_nome === ''Elétrico'' || datum.comb_nome === ''Híbrido'' || datum.comb_nome === ''Híbrido Plug-in'' ? ''EV'' : (datum.comb_nome === ''Sem Motor / Outros'' ? ''OT'' : ''CB'')\",\n          \"as\": \"cat_cor\"\n        },\n        {\n          \"calculate\": \"(datum.cat_cor === ''CB'' ? 2000000000 : (datum.cat_cor === ''EV'' ? 1000000000 : 0)) + datum.qtd\",\n          \"as\": \"sort_val\"\n        },\n        {\n          \"window\": [\n            {\n              \"op\": \"row_number\",\n              \"as\": \"row_i\"\n            }\n          ],\n          \"sort\": [\n            {\n              \"field\": \"sort_val\",\n              \"order\": \"descending\"\n            }\n          ],\n          \"frame\": [\n            null,\n            null\n          ]\n        },\n        {\n          \"calculate\": \"datum.cat_cor === ''CB'' ? datum.qtd : 0\",\n          \"as\": \"cb_part\"\n        },\n        {\n          \"calculate\": \"datum.cat_cor === ''EV'' ? datum.qtd : 0\",\n          \"as\": \"ev_part\"\n        },\n        {\n          \"calculate\": \"datum.cat_cor === ''CB'' ? datum.row_i : 999\",\n          \"as\": \"cb_imin\"\n        },\n        {\n          \"calculate\": \"datum.cat_cor === ''CB'' ? datum.row_i : 0\",\n          \"as\": \"cb_imax\"\n        },\n        {\n          \"calculate\": \"datum.cat_cor === ''CB'' ? 1 : 0\",\n          \"as\": \"cb_cnt_p\"\n        },\n        {\n          \"calculate\": \"datum.cat_cor === ''EV'' ? datum.row_i : 999\",\n          \"as\": \"ev_imin\"\n        },\n        {\n          \"calculate\": \"datum.cat_cor === ''EV'' ? datum.row_i : 0\",\n          \"as\": \"ev_imax\"\n        },\n        {\n          \"calculate\": \"datum.cat_cor === ''EV'' ? 1 : 0\",\n          \"as\": \"ev_cnt_p\"\n        },\n        {\n          \"joinaggregate\": [\n            {\n              \"op\": \"sum\",\n              \"field\": \"qtd\",\n              \"as\": \"tot\"\n            },\n            {\n              \"op\": \"max\",\n              \"field\": \"qtd\",\n              \"as\": \"max_qtd\"\n            },\n            {\n              \"op\": \"max\",\n              \"field\": \"row_i\",\n              \"as\": \"n_rows\"\n            },\n            {\n              \"op\": \"sum\",\n              \"field\": \"cb_part\",\n              \"as\": \"cb_qtd\"\n            },\n            {\n              \"op\": \"min\",\n              \"field\": \"cb_imin\",\n              \"as\": \"cb_min_i\"\n            },\n            {\n              \"op\": \"max\",\n              \"field\": \"cb_imax\",\n              \"as\": \"cb_max_i\"\n            },\n            {\n              \"op\": \"sum\",\n              \"field\": \"cb_cnt_p\",\n              \"as\": \"cb_count\"\n            },\n            {\n              \"op\": \"sum\",\n              \"field\": \"ev_part\",\n              \"as\": \"ev_qtd\"\n            },\n            {\n              \"op\": \"min\",\n              \"field\": \"ev_imin\",\n              \"as\": \"ev_min_i\"\n            },\n            {\n              \"op\": \"max\",\n              \"field\": \"ev_imax\",\n              \"as\": \"ev_max_i\"\n            },\n            {\n              \"op\": \"sum\",\n              \"field\": \"ev_cnt_p\",\n              \"as\": \"ev_count\"\n            }\n          ]\n        },\n        {\n          \"calculate\": \"datum.max_qtd > 0 ? 132 + max(datum.cat_cor === ''OT'' && (datum.qtd / datum.max_qtd) < 0.005 ? 2 : 6, (datum.qtd / datum.max_qtd) * 224) : 132\",\n          \"as\": \"bar_x2\"\n        },\n        {\n          \"calculate\": \"datum.tot > 0 ? datum.qtd / datum.tot : 0\",\n          \"as\": \"pct\"\n        },\n        {\n          \"calculate\": \"((datum.qtd) >= 1000000 ? replace(format((datum.qtd) / 1000000, ''.2f''), ''.'', '','') + '' MM'' : ((datum.qtd) >= 1000 ? replace(format((datum.qtd) / 1000, (datum.qtd) >= 10000 ? ''.1f'' : ''.2f''), ''.'', '','') + '' Mil'' : replace(format(round(datum.qtd), '',d''), '','', ''.'') + '' Unid.''))\",\n          \"as\": \"qtd_txt\"\n        },\n        {\n          \"calculate\": \"replace(format(datum.pct * 100, ''.1f''), ''.'', '','') + ''%''\",\n          \"as\": \"pct_txt\"\n        },\n        {\n          \"calculate\": \"datum.qtd_txt + ''  •  '' + datum.pct_txt\",\n          \"as\": \"right_txt\"\n        },\n        {\n          \"calculate\": \"66 + (206 / datum.n_rows) * (datum.cb_min_i - 0.5)\",\n          \"as\": \"cb_y1\"\n        },\n        {\n          \"calculate\": \"66 + (206 / datum.n_rows) * (datum.cb_max_i - 0.5)\",\n          \"as\": \"cb_y2\"\n        },\n        {\n          \"calculate\": \"(datum.cb_y1 + datum.cb_y2) / 2\",\n          \"as\": \"cb_ymid\"\n        },\n        {\n          \"calculate\": \"datum.cb_ymid - 25\",\n          \"as\": \"cb_box_y1\"\n        },\n        {\n          \"calculate\": \"datum.cb_ymid + 25\",\n          \"as\": \"cb_box_y2\"\n        },\n        {\n          \"calculate\": \"datum.tot > 0 ? replace(format((datum.cb_qtd / datum.tot) * 100, ''.1f''), ''.'', '','') + ''%'' : ''0,0%''\",\n          \"as\": \"cb_pct_txt\"\n        },\n        {\n          \"calculate\": \"((datum.cb_qtd) >= 1000000 ? replace(format((datum.cb_qtd) / 1000000, ''.2f''), ''.'', '','') + '' MM'' : ((datum.cb_qtd) >= 1000 ? replace(format((datum.cb_qtd) / 1000, (datum.cb_qtd) >= 10000 ? ''.1f'' : ''.2f''), ''.'', '','') + '' Mil'' : replace(format(round(datum.cb_qtd), '',d''), '','', ''.'') + '' Unid.''))\",\n          \"as\": \"cb_qtd_txt\"\n        },\n        {\n          \"calculate\": \"''Total Combustão''\",\n          \"as\": \"cb_label\"\n        },\n        {\n          \"calculate\": \"66 + (206 / datum.n_rows) * (datum.ev_min_i - 0.5)\",\n          \"as\": \"ev_y1\"\n        },\n        {\n          \"calculate\": \"66 + (206 / datum.n_rows) * (datum.ev_max_i - 0.5)\",\n          \"as\": \"ev_y2\"\n        },\n        {\n          \"calculate\": \"(datum.ev_y1 + datum.ev_y2) / 2\",\n          \"as\": \"ev_ymid\"\n        },\n        {\n          \"calculate\": \"datum.ev_ymid - 25\",\n          \"as\": \"ev_box_y1\"\n        },\n        {\n          \"calculate\": \"datum.ev_ymid + 25\",\n          \"as\": \"ev_box_y2\"\n        },\n        {\n          \"calculate\": \"datum.tot > 0 ? replace(format((datum.ev_qtd / datum.tot) * 100, ''.1f''), ''.'', '','') + ''%'' : ''0,0%''\",\n          \"as\": \"ev_pct_txt\"\n        },\n        {\n          \"calculate\": \"((datum.ev_qtd) >= 1000000 ? replace(format((datum.ev_qtd) / 1000000, ''.2f''), ''.'', '','') + '' MM'' : ((datum.ev_qtd) >= 1000 ? replace(format((datum.ev_qtd) / 1000, (datum.ev_qtd) >= 10000 ? ''.1f'' : ''.2f''), ''.'', '','') + '' Mil'' : replace(format(round(datum.ev_qtd), '',d''), '','', ''.'') + '' Unid.''))\",\n          \"as\": \"ev_qtd_txt\"\n        },\n        {\n          \"calculate\": \"''Total Elétricos & Híbridos''\",\n          \"as\": \"ev_label\"\n        }\n      ],\n      \"layer\": [\n        {\n          \"mark\": {\n            \"type\": \"rect\",\n            \"height\": 16,\n            \"cornerRadius\": 4,\n            \"tooltip\": true\n          },\n          \"encoding\": {\n            \"x\": {\n              \"field\": \"bar_x2\",\n              \"type\": \"quantitative\",\n              \"scale\": {\n                \"domain\": [\n                  0,\n                  590\n                ],\n                \"range\": [\n                  0,\n                  590\n                ]\n              },\n              \"axis\": null\n            },\n            \"x2\": {\n              \"datum\": 132\n            },\n            \"y\": {\n              \"field\": \"row_i\",\n              \"type\": \"ordinal\",\n              \"sort\": \"ascending\",\n              \"scale\": {\n                \"range\": [\n                  66,\n                  272\n                ]\n              },\n              \"axis\": null\n            },\n            \"color\": {\n              \"field\": \"cat_cor\",\n              \"type\": \"nominal\",\n              \"scale\": {\n                \"domain\": [\n                  \"CB\",\n                  \"EV\",\n                  \"OT\"\n                ],\n                \"range\": [\n                  \"#2563EB\",\n                  \"#10B981\",\n                  \"#64748B\"\n                ]\n              },\n              \"legend\": null\n            },\n            \"tooltip\": [\n              {\n                \"field\": \"comb_nome\",\n                \"type\": \"nominal\",\n                \"title\": \"Combustível\"\n              },\n              {\n                \"field\": \"qtd\",\n                \"type\": \"quantitative\",\n                \"title\": \"Veículos\",\n                \"format\": \",.0f\"\n              },\n              {\n                \"field\": \"pct_txt\",\n                \"type\": \"nominal\",\n                \"title\": \"% da Frota\"\n              }\n            ]\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"left\",\n            \"baseline\": \"middle\",\n            \"fontSize\": 10,\n            \"fontWeight\": \"bold\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 4\n            },\n            \"y\": {\n              \"field\": \"row_i\",\n              \"type\": \"ordinal\",\n              \"sort\": \"ascending\",\n              \"scale\": {\n                \"range\": [\n                  66,\n                  272\n                ]\n              },\n              \"axis\": null\n            },\n            \"color\": {\n              \"condition\": [\n                {\n                  \"test\": \"datum.cat_cor === ''EV''\",\n                  \"value\": \"#34D399\"\n                },\n                {\n                  \"test\": \"datum.cat_cor === ''OT''\",\n                  \"value\": \"#7E93AD\"\n                }\n              ],\n              \"value\": \"#F8FAFC\"\n            },\n            \"text\": {\n              \"field\": \"comb_nome\",\n              \"type\": \"nominal\"\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"right\",\n            \"baseline\": \"middle\",\n            \"color\": \"#CBD5E1\",\n            \"fontSize\": 9.5,\n            \"fontWeight\": \"600\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 458\n            },\n            \"y\": {\n              \"field\": \"row_i\",\n              \"type\": \"ordinal\",\n              \"sort\": \"ascending\",\n              \"scale\": {\n                \"range\": [\n                  66,\n                  272\n                ]\n              },\n              \"axis\": null\n            },\n            \"text\": {\n              \"field\": \"right_txt\",\n              \"type\": \"nominal\"\n            }\n          }\n        },\n        {\n          \"transform\": [\n            {\n              \"filter\": \"datum.row_i === 1 && datum.cb_qtd > 0 && datum.cb_count >= 2\"\n            }\n          ],\n          \"mark\": {\n            \"type\": \"rule\",\n            \"color\": \"#3B82F6\",\n            \"strokeWidth\": 1.6\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 465\n            },\n            \"x2\": {\n              \"value\": 474\n            },\n            \"y\": {\n              \"field\": \"cb_y1\",\n              \"type\": \"quantitative\",\n              \"scale\": {\n                \"domain\": [\n                  0,\n                  284\n                ],\n                \"range\": [\n                  0,\n                  284\n                ]\n              },\n              \"axis\": null\n            }\n          }\n        },\n        {\n          \"transform\": [\n            {\n              \"filter\": \"datum.row_i === 1 && datum.cb_qtd > 0 && datum.cb_count >= 2\"\n            }\n          ],\n          \"mark\": {\n            \"type\": \"rule\",\n            \"color\": \"#3B82F6\",\n            \"strokeWidth\": 1.6\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 474\n            },\n            \"y\": {\n              \"field\": \"cb_y1\",\n              \"type\": \"quantitative\",\n              \"scale\": {\n                \"domain\": [\n                  0,\n                  284\n                ],\n                \"range\": [\n                  0,\n                  284\n                ]\n              },\n              \"axis\": null\n            },\n            \"y2\": {\n              \"field\": \"cb_y2\",\n              \"type\": \"quantitative\"\n            }\n          }\n        },\n        {\n          \"transform\": [\n            {\n              \"filter\": \"datum.row_i === 1 && datum.cb_qtd > 0 && datum.cb_count >= 2\"\n            }\n          ],\n          \"mark\": {\n            \"type\": \"rule\",\n            \"color\": \"#3B82F6\",\n            \"strokeWidth\": 1.6\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 465\n            },\n            \"x2\": {\n              \"value\": 474\n            },\n            \"y\": {\n              \"field\": \"cb_y2\",\n              \"type\": \"quantitative\",\n              \"scale\": {\n                \"domain\": [\n                  0,\n                  284\n                ],\n                \"range\": [\n                  0,\n                  284\n                ]\n              },\n              \"axis\": null\n            }\n          }\n        },\n        {\n          \"transform\": [\n            {\n              \"filter\": \"datum.row_i === 1 && datum.cb_qtd > 0\"\n            }\n          ],\n          \"mark\": {\n            \"type\": \"rule\",\n            \"color\": \"#3B82F6\",\n            \"strokeWidth\": 1.6\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 474\n            },\n            \"x2\": {\n              \"value\": 484\n            },\n            \"y\": {\n              \"field\": \"cb_ymid\",\n              \"type\": \"quantitative\",\n              \"scale\": {\n                \"domain\": [\n                  0,\n                  284\n                ],\n                \"range\": [\n                  0,\n                  284\n                ]\n              },\n              \"axis\": null\n            }\n          }\n        },\n        {\n          \"transform\": [\n            {\n              \"filter\": \"datum.row_i === 1 && datum.cb_qtd > 0\"\n            }\n          ],\n          \"mark\": {\n            \"type\": \"rect\",\n            \"cornerRadius\": 6,\n            \"fill\": \"#0F223B\",\n            \"stroke\": \"#1E40AF\",\n            \"strokeWidth\": 1,\n            \"tooltip\": true\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 484\n            },\n            \"x2\": {\n              \"value\": 586\n            },\n            \"y\": {\n              \"field\": \"cb_box_y1\",\n              \"type\": \"quantitative\",\n              \"scale\": {\n                \"domain\": [\n                  0,\n                  284\n                ],\n                \"range\": [\n                  0,\n                  284\n                ]\n              },\n              \"axis\": null\n            },\n            \"y2\": {\n              \"field\": \"cb_box_y2\",\n              \"type\": \"quantitative\"\n            },\n            \"tooltip\": [\n              {\n                \"field\": \"cb_label\",\n                \"type\": \"nominal\",\n                \"title\": \"Grupo\"\n              },\n              {\n                \"field\": \"cb_qtd\",\n                \"type\": \"quantitative\",\n                \"title\": \"Total Veículos\",\n                \"format\": \",.0f\"\n              },\n              {\n                \"field\": \"cb_pct_txt\",\n                \"type\": \"nominal\",\n                \"title\": \"% da Frota\"\n              }\n            ]\n          }\n        },\n        {\n          \"transform\": [\n            {\n              \"filter\": \"datum.row_i === 1 && datum.cb_qtd > 0\"\n            }\n          ],\n          \"mark\": {\n            \"type\": \"text\",\n            \"text\": \"COMBUSTÃO\",\n            \"align\": \"center\",\n            \"baseline\": \"bottom\",\n            \"dy\": -8,\n            \"color\": \"#60A5FA\",\n            \"fontSize\": 8.5,\n            \"fontWeight\": \"bold\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 535\n            },\n            \"y\": {\n              \"field\": \"cb_ymid\",\n              \"type\": \"quantitative\",\n              \"scale\": {\n                \"domain\": [\n                  0,\n                  284\n                ],\n                \"range\": [\n                  0,\n                  284\n                ]\n              },\n              \"axis\": null\n            }\n          }\n        },\n        {\n          \"transform\": [\n            {\n              \"filter\": \"datum.row_i === 1 && datum.cb_qtd > 0\"\n            }\n          ],\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"center\",\n            \"baseline\": \"middle\",\n            \"dy\": 2,\n            \"color\": \"#F8FAFC\",\n            \"fontSize\": 12.5,\n            \"fontWeight\": \"bold\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 535\n            },\n            \"y\": {\n              \"field\": \"cb_ymid\",\n              \"type\": \"quantitative\",\n              \"scale\": {\n                \"domain\": [\n                  0,\n                  284\n                ],\n                \"range\": [\n                  0,\n                  284\n                ]\n              },\n              \"axis\": null\n            },\n            \"text\": {\n              \"field\": \"cb_pct_txt\",\n              \"type\": \"nominal\"\n            }\n          }\n        },\n        {\n          \"transform\": [\n            {\n              \"filter\": \"datum.row_i === 1 && datum.cb_qtd > 0\"\n            }\n          ],\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"center\",\n            \"baseline\": \"top\",\n            \"dy\": 11,\n            \"color\": \"#94A3B8\",\n            \"fontSize\": 8,\n            \"fontWeight\": \"600\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 535\n            },\n            \"y\": {\n              \"field\": \"cb_ymid\",\n              \"type\": \"quantitative\",\n              \"scale\": {\n                \"domain\": [\n                  0,\n                  284\n                ],\n                \"range\": [\n                  0,\n                  284\n                ]\n              },\n              \"axis\": null\n            },\n            \"text\": {\n              \"field\": \"cb_qtd_txt\",\n              \"type\": \"nominal\"\n            }\n          }\n        },\n        {\n          \"transform\": [\n            {\n              \"filter\": \"datum.row_i === 1 && datum.ev_qtd > 0 && datum.ev_count >= 2\"\n            }\n          ],\n          \"mark\": {\n            \"type\": \"rule\",\n            \"color\": \"#34D399\",\n            \"strokeWidth\": 1.6\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 465\n            },\n            \"x2\": {\n              \"value\": 474\n            },\n            \"y\": {\n              \"field\": \"ev_y1\",\n              \"type\": \"quantitative\",\n              \"scale\": {\n                \"domain\": [\n                  0,\n                  284\n                ],\n                \"range\": [\n                  0,\n                  284\n                ]\n              },\n              \"axis\": null\n            }\n          }\n        },\n        {\n          \"transform\": [\n            {\n              \"filter\": \"datum.row_i === 1 && datum.ev_qtd > 0 && datum.ev_count >= 2\"\n            }\n          ],\n          \"mark\": {\n            \"type\": \"rule\",\n            \"color\": \"#34D399\",\n            \"strokeWidth\": 1.6\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 474\n            },\n            \"y\": {\n              \"field\": \"ev_y1\",\n              \"type\": \"quantitative\",\n              \"scale\": {\n                \"domain\": [\n                  0,\n                  284\n                ],\n                \"range\": [\n                  0,\n                  284\n                ]\n              },\n              \"axis\": null\n            },\n            \"y2\": {\n              \"field\": \"ev_y2\",\n              \"type\": \"quantitative\"\n            }\n          }\n        },\n        {\n          \"transform\": [\n            {\n              \"filter\": \"datum.row_i === 1 && datum.ev_qtd > 0 && datum.ev_count >= 2\"\n            }\n          ],\n          \"mark\": {\n            \"type\": \"rule\",\n            \"color\": \"#34D399\",\n            \"strokeWidth\": 1.6\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 465\n            },\n            \"x2\": {\n              \"value\": 474\n            },\n            \"y\": {\n              \"field\": \"ev_y2\",\n              \"type\": \"quantitative\",\n              \"scale\": {\n                \"domain\": [\n                  0,\n                  284\n                ],\n                \"range\": [\n                  0,\n                  284\n                ]\n              },\n              \"axis\": null\n            }\n          }\n        },\n        {\n          \"transform\": [\n            {\n              \"filter\": \"datum.row_i === 1 && datum.ev_qtd > 0\"\n            }\n          ],\n          \"mark\": {\n            \"type\": \"rule\",\n            \"color\": \"#34D399\",\n            \"strokeWidth\": 1.6\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 474\n            },\n            \"x2\": {\n              \"value\": 484\n            },\n            \"y\": {\n              \"field\": \"ev_ymid\",\n              \"type\": \"quantitative\",\n              \"scale\": {\n                \"domain\": [\n                  0,\n                  284\n                ],\n                \"range\": [\n                  0,\n                  284\n                ]\n              },\n              \"axis\": null\n            }\n          }\n        },\n        {\n          \"transform\": [\n            {\n              \"filter\": \"datum.row_i === 1 && datum.ev_qtd > 0\"\n            }\n          ],\n          \"mark\": {\n            \"type\": \"rect\",\n            \"cornerRadius\": 6,\n            \"fill\": \"#0F223B\",\n            \"stroke\": \"#0E5A47\",\n            \"strokeWidth\": 1,\n            \"tooltip\": true\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 484\n            },\n            \"x2\": {\n              \"value\": 586\n            },\n            \"y\": {\n              \"field\": \"ev_box_y1\",\n              \"type\": \"quantitative\",\n              \"scale\": {\n                \"domain\": [\n                  0,\n                  284\n                ],\n                \"range\": [\n                  0,\n                  284\n                ]\n              },\n              \"axis\": null\n            },\n            \"y2\": {\n              \"field\": \"ev_box_y2\",\n              \"type\": \"quantitative\"\n            },\n            \"tooltip\": [\n              {\n                \"field\": \"ev_label\",\n                \"type\": \"nominal\",\n                \"title\": \"Grupo\"\n              },\n              {\n                \"field\": \"ev_qtd\",\n                \"type\": \"quantitative\",\n                \"title\": \"Total Veículos\",\n                \"format\": \",.0f\"\n              },\n              {\n                \"field\": \"ev_pct_txt\",\n                \"type\": \"nominal\",\n                \"title\": \"% da Frota\"\n              }\n            ]\n          }\n        },\n        {\n          \"transform\": [\n            {\n              \"filter\": \"datum.row_i === 1 && datum.ev_qtd > 0\"\n            }\n          ],\n          \"mark\": {\n            \"type\": \"text\",\n            \"text\": \"ELÉTRICOS + HÍB.\",\n            \"align\": \"center\",\n            \"baseline\": \"bottom\",\n            \"dy\": -8,\n            \"color\": \"#34D399\",\n            \"fontSize\": 8.5,\n            \"fontWeight\": \"bold\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 535\n            },\n            \"y\": {\n              \"field\": \"ev_ymid\",\n              \"type\": \"quantitative\",\n              \"scale\": {\n                \"domain\": [\n                  0,\n                  284\n                ],\n                \"range\": [\n                  0,\n                  284\n                ]\n              },\n              \"axis\": null\n            }\n          }\n        },\n        {\n          \"transform\": [\n            {\n              \"filter\": \"datum.row_i === 1 && datum.ev_qtd > 0\"\n            }\n          ],\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"center\",\n            \"baseline\": \"middle\",\n            \"dy\": 2,\n            \"color\": \"#F8FAFC\",\n            \"fontSize\": 12.5,\n            \"fontWeight\": \"bold\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 535\n            },\n            \"y\": {\n              \"field\": \"ev_ymid\",\n              \"type\": \"quantitative\",\n              \"scale\": {\n                \"domain\": [\n                  0,\n                  284\n                ],\n                \"range\": [\n                  0,\n                  284\n                ]\n              },\n              \"axis\": null\n            },\n            \"text\": {\n              \"field\": \"ev_pct_txt\",\n              \"type\": \"nominal\"\n            }\n          }\n        },\n        {\n          \"transform\": [\n            {\n              \"filter\": \"datum.row_i === 1 && datum.ev_qtd > 0\"\n            }\n          ],\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"center\",\n            \"baseline\": \"top\",\n            \"dy\": 11,\n            \"color\": \"#94A3B8\",\n            \"fontSize\": 8,\n            \"fontWeight\": \"600\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 535\n            },\n            \"y\": {\n              \"field\": \"ev_ymid\",\n              \"type\": \"quantitative\",\n              \"scale\": {\n                \"domain\": [\n                  0,\n                  284\n                ],\n                \"range\": [\n                  0,\n                  284\n                ]\n              },\n              \"axis\": null\n            },\n            \"text\": {\n              \"field\": \"ev_qtd_txt\",\n              \"type\": \"nominal\"\n            }\n          }\n        }\n      ]\n    }\n  ]\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenuSelector": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectionMaxDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            },
+            "selectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'simple'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.3'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "295D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "596D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "editor": [
+        {
+          "properties": {
+            "theme": {
+              "expr": {
+                "Literal": {
+                  "Value": "'light'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0B1B30'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1A3354'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "10L"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

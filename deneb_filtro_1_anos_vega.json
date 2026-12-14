@@ -1,0 +1,960 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "Slicer Executivo Independente (ANO DE FABRICAÇÃO) - Deneb 2.0 / Vega v5",
+  "width": 204,
+  "height": 200,
+  "padding": 0,
+  "autosize": "none",
+  "background": "transparent",
+  "usermeta": {
+    "deneb": {
+      "build": "2.0.1.0",
+      "metaVersion": 2,
+      "provider": "vega",
+      "providerVersion": "5.30.0"
+    },
+    "interactivity": {
+      "tooltip": true,
+      "contextMenu": true,
+      "contextMenuSelector": true,
+      "selection": true,
+      "selectionMode": "advanced",
+      "highlight": false,
+      "dataPointLimit": 250
+    },
+    "information": {
+      "name": "Filtro Independente - ANO DE FABRICAÇÃO",
+      "description": "Slicer Deneb independente apenas com Ano Fabricação Veículo CRV em Values (zero vazamento entre colunas e seleção múltipla livre)",
+      "author": "Antigravity",
+      "uuid": "8cd98ea4-8575-4a2e-b19c-e5cc97b14c3e",
+      "generated": "2026-12-01T03:48:00.000Z"
+    },
+    "config": "{}",
+    "datasets": {
+      "dataset": []
+    }
+  },
+  "signals": [
+    {
+      "name": "has_pbi_sel",
+      "update": "length(data('selected_rows')) > 0 && data('selected_rows')[0].cnt > 0"
+    },
+    {
+      "name": "sel_arr",
+      "update": "has_pbi_sel ? pluck(data('ds_sel'), 'val') : []"
+    },
+    {
+      "name": "pbi_sel",
+      "update": "has_pbi_sel ? sel_arr : []"
+    },
+    {
+      "name": "cur_snap",
+      "update": "has_pbi_sel ? (data('selected_rows')[0].cnt + '|' + join(sel_arr, ',')) : '0'"
+    },
+    {
+      "name": "col_key",
+      "update": "length(data('items_data')) > 0 ? data('items_data')[0].col_key : 'Ano Fabricação Veículo CRV'"
+    },
+    {
+      "name": "pbiCrossFilterSelection",
+      "value": {
+        "interacted": false,
+        "selected": [],
+        "snap": "0",
+        "cf": []
+      },
+      "on": [
+        {
+          "events": "@btn_item:click",
+          "update": "(!has_pbi_sel ? (pbiCrossFilterSelection && pbiCrossFilterSelection.interacted) : (pbiCrossFilterSelection && pbiCrossFilterSelection.interacted && (cur_snap == pbiCrossFilterSelection.snap || (length(pbiCrossFilterSelection.selected) > 0 && (length(pbiCrossFilterSelection.selected) == 0 ? length(pbi_sel) == 0 : (length(sel_arr) == length(pbiCrossFilterSelection.selected) && indexof(sel_arr, pbiCrossFilterSelection.selected[0]) >= 0 && (length(pbiCrossFilterSelection.selected) < 2 || indexof(sel_arr, pbiCrossFilterSelection.selected[1]) >= 0) && (length(pbiCrossFilterSelection.selected) < 3 || indexof(sel_arr, pbiCrossFilterSelection.selected[2]) >= 0) && (length(pbiCrossFilterSelection.selected) < 4 || indexof(sel_arr, pbiCrossFilterSelection.selected[3]) >= 0) && (length(pbiCrossFilterSelection.selected) < 5 || indexof(sel_arr, pbiCrossFilterSelection.selected[4]) >= 0) && (length(pbiCrossFilterSelection.selected) < 6 || indexof(sel_arr, pbiCrossFilterSelection.selected[5]) >= 0) && (length(pbiCrossFilterSelection.selected) < 7 || indexof(sel_arr, pbiCrossFilterSelection.selected[6]) >= 0) && (length(pbiCrossFilterSelection.selected) < 8 || indexof(sel_arr, pbiCrossFilterSelection.selected[7]) >= 0) && (length(pbiCrossFilterSelection.selected) < 9 || indexof(sel_arr, pbiCrossFilterSelection.selected[8]) >= 0) && (length(pbiCrossFilterSelection.selected) < 10 || indexof(sel_arr, pbiCrossFilterSelection.selected[9]) >= 0) && (length(pbiCrossFilterSelection.selected) < 11 || indexof(sel_arr, pbiCrossFilterSelection.selected[10]) >= 0) && (length(pbiCrossFilterSelection.selected) < 12 || indexof(sel_arr, pbiCrossFilterSelection.selected[11]) >= 0) && (length(pbiCrossFilterSelection.selected) < 13 || indexof(sel_arr, pbiCrossFilterSelection.selected[12]) >= 0) && (length(pbiCrossFilterSelection.selected) < 14 || indexof(sel_arr, pbiCrossFilterSelection.selected[13]) >= 0) && indexof(sel_arr, peek(pbiCrossFilterSelection.selected)) >= 0)))))) ? (length((indexof(pbiCrossFilterSelection.selected, datum.val) >= 0 ? (indexof(pbiCrossFilterSelection.selected, datum.val) > 0 && indexof(pbiCrossFilterSelection.selected, datum.val) < length(pbiCrossFilterSelection.selected) - 1 ? split(join(slice(pbiCrossFilterSelection.selected, 0, indexof(pbiCrossFilterSelection.selected, datum.val)), '~|~') + '~|~' + join(slice(pbiCrossFilterSelection.selected, indexof(pbiCrossFilterSelection.selected, datum.val) + 1), '~|~'), '~|~') : (indexof(pbiCrossFilterSelection.selected, datum.val) > 0 ? slice(pbiCrossFilterSelection.selected, 0, indexof(pbiCrossFilterSelection.selected, datum.val)) : slice(pbiCrossFilterSelection.selected, 1))) : split((length(pbiCrossFilterSelection.selected) > 0 ? join(pbiCrossFilterSelection.selected, '~|~') + '~|~' : '') + datum.val, '~|~'))) == 0 ? { \"interacted\": (has_pbi_sel ? true : false), \"selected\": [], \"snap\": (has_pbi_sel ? cur_snap : \"0\"), \"cf\": pbiCrossFilterClear() } : { \"interacted\": true, \"selected\": (indexof(pbiCrossFilterSelection.selected, datum.val) >= 0 ? (indexof(pbiCrossFilterSelection.selected, datum.val) > 0 && indexof(pbiCrossFilterSelection.selected, datum.val) < length(pbiCrossFilterSelection.selected) - 1 ? split(join(slice(pbiCrossFilterSelection.selected, 0, indexof(pbiCrossFilterSelection.selected, datum.val)), '~|~') + '~|~' + join(slice(pbiCrossFilterSelection.selected, indexof(pbiCrossFilterSelection.selected, datum.val) + 1), '~|~'), '~|~') : (indexof(pbiCrossFilterSelection.selected, datum.val) > 0 ? slice(pbiCrossFilterSelection.selected, 0, indexof(pbiCrossFilterSelection.selected, datum.val)) : slice(pbiCrossFilterSelection.selected, 1))) : split((length(pbiCrossFilterSelection.selected) > 0 ? join(pbiCrossFilterSelection.selected, '~|~') + '~|~' : '') + datum.val, '~|~')), \"snap\": cur_snap, \"cf\": pbiCrossFilterApply(event, (length((indexof(pbiCrossFilterSelection.selected, datum.val) >= 0 ? (indexof(pbiCrossFilterSelection.selected, datum.val) > 0 && indexof(pbiCrossFilterSelection.selected, datum.val) < length(pbiCrossFilterSelection.selected) - 1 ? split(join(slice(pbiCrossFilterSelection.selected, 0, indexof(pbiCrossFilterSelection.selected, datum.val)), '~|~') + '~|~' + join(slice(pbiCrossFilterSelection.selected, indexof(pbiCrossFilterSelection.selected, datum.val) + 1), '~|~'), '~|~') : (indexof(pbiCrossFilterSelection.selected, datum.val) > 0 ? slice(pbiCrossFilterSelection.selected, 0, indexof(pbiCrossFilterSelection.selected, datum.val)) : slice(pbiCrossFilterSelection.selected, 1))) : split((length(pbiCrossFilterSelection.selected) > 0 ? join(pbiCrossFilterSelection.selected, '~|~') + '~|~' : '') + datum.val, '~|~'))) > 0 ? \"indexof(split('\" + replace(replace(join((indexof(pbiCrossFilterSelection.selected, datum.val) >= 0 ? (indexof(pbiCrossFilterSelection.selected, datum.val) > 0 && indexof(pbiCrossFilterSelection.selected, datum.val) < length(pbiCrossFilterSelection.selected) - 1 ? split(join(slice(pbiCrossFilterSelection.selected, 0, indexof(pbiCrossFilterSelection.selected, datum.val)), '~|~') + '~|~' + join(slice(pbiCrossFilterSelection.selected, indexof(pbiCrossFilterSelection.selected, datum.val) + 1), '~|~'), '~|~') : (indexof(pbiCrossFilterSelection.selected, datum.val) > 0 ? slice(pbiCrossFilterSelection.selected, 0, indexof(pbiCrossFilterSelection.selected, datum.val)) : slice(pbiCrossFilterSelection.selected, 1))) : split((length(pbiCrossFilterSelection.selected) > 0 ? join(pbiCrossFilterSelection.selected, '~|~') + '~|~' : '') + datum.val, '~|~')), \"~|~\"), /\\\\/g, \"\\\\\\\\\"), /'/g, \"\\\\'\") + \"', '~|~'), (datum['\" + col_key + \"'] === null ? '__NULL__' : trim(toString(datum['\" + col_key + \"'])))) >= 0\" : \"true\"), { \"limit\": 2500, \"multiSelect\": [] }) }) : (length((indexof(pbi_sel, datum.val) >= 0 ? (indexof(pbi_sel, datum.val) > 0 && indexof(pbi_sel, datum.val) < length(pbi_sel) - 1 ? split(join(slice(pbi_sel, 0, indexof(pbi_sel, datum.val)), '~|~') + '~|~' + join(slice(pbi_sel, indexof(pbi_sel, datum.val) + 1), '~|~'), '~|~') : (indexof(pbi_sel, datum.val) > 0 ? slice(pbi_sel, 0, indexof(pbi_sel, datum.val)) : slice(pbi_sel, 1))) : split((length(pbi_sel) > 0 ? join(pbi_sel, '~|~') + '~|~' : '') + datum.val, '~|~'))) == 0 ? { \"interacted\": (has_pbi_sel ? true : false), \"selected\": [], \"snap\": (has_pbi_sel ? cur_snap : \"0\"), \"cf\": pbiCrossFilterClear() } : { \"interacted\": true, \"selected\": (indexof(pbi_sel, datum.val) >= 0 ? (indexof(pbi_sel, datum.val) > 0 && indexof(pbi_sel, datum.val) < length(pbi_sel) - 1 ? split(join(slice(pbi_sel, 0, indexof(pbi_sel, datum.val)), '~|~') + '~|~' + join(slice(pbi_sel, indexof(pbi_sel, datum.val) + 1), '~|~'), '~|~') : (indexof(pbi_sel, datum.val) > 0 ? slice(pbi_sel, 0, indexof(pbi_sel, datum.val)) : slice(pbi_sel, 1))) : split((length(pbi_sel) > 0 ? join(pbi_sel, '~|~') + '~|~' : '') + datum.val, '~|~')), \"snap\": cur_snap, \"cf\": pbiCrossFilterApply(event, (length((indexof(pbi_sel, datum.val) >= 0 ? (indexof(pbi_sel, datum.val) > 0 && indexof(pbi_sel, datum.val) < length(pbi_sel) - 1 ? split(join(slice(pbi_sel, 0, indexof(pbi_sel, datum.val)), '~|~') + '~|~' + join(slice(pbi_sel, indexof(pbi_sel, datum.val) + 1), '~|~'), '~|~') : (indexof(pbi_sel, datum.val) > 0 ? slice(pbi_sel, 0, indexof(pbi_sel, datum.val)) : slice(pbi_sel, 1))) : split((length(pbi_sel) > 0 ? join(pbi_sel, '~|~') + '~|~' : '') + datum.val, '~|~'))) > 0 ? \"indexof(split('\" + replace(replace(join((indexof(pbi_sel, datum.val) >= 0 ? (indexof(pbi_sel, datum.val) > 0 && indexof(pbi_sel, datum.val) < length(pbi_sel) - 1 ? split(join(slice(pbi_sel, 0, indexof(pbi_sel, datum.val)), '~|~') + '~|~' + join(slice(pbi_sel, indexof(pbi_sel, datum.val) + 1), '~|~'), '~|~') : (indexof(pbi_sel, datum.val) > 0 ? slice(pbi_sel, 0, indexof(pbi_sel, datum.val)) : slice(pbi_sel, 1))) : split((length(pbi_sel) > 0 ? join(pbi_sel, '~|~') + '~|~' : '') + datum.val, '~|~')), \"~|~\"), /\\\\/g, \"\\\\\\\\\"), /'/g, \"\\\\'\") + \"', '~|~'), (datum['\" + col_key + \"'] === null ? '__NULL__' : trim(toString(datum['\" + col_key + \"'])))) >= 0\" : \"true\"), { \"limit\": 2500, \"multiSelect\": [] }) })"
+        },
+        {
+          "events": "@btn_clear:click",
+          "update": "{ \"interacted\": (has_pbi_sel ? true : false), \"selected\": [], \"snap\": (has_pbi_sel ? cur_snap : \"0\"), \"cf\": pbiCrossFilterClear() }"
+        },
+        {
+          "events": {
+            "signal": "has_pbi_sel"
+          },
+          "update": "!has_pbi_sel ? { \"interacted\": false, \"selected\": [], \"snap\": \"0\", \"cf\": pbiCrossFilterSelection.cf } : pbiCrossFilterSelection"
+        }
+      ]
+    },
+    {
+      "name": "pbi_use_local",
+      "update": "(!has_pbi_sel ? (pbiCrossFilterSelection && pbiCrossFilterSelection.interacted) : (pbiCrossFilterSelection && pbiCrossFilterSelection.interacted && (cur_snap == pbiCrossFilterSelection.snap || (length(pbiCrossFilterSelection.selected) > 0 && (length(pbiCrossFilterSelection.selected) == 0 ? length(pbi_sel) == 0 : (length(sel_arr) == length(pbiCrossFilterSelection.selected) && indexof(sel_arr, pbiCrossFilterSelection.selected[0]) >= 0 && (length(pbiCrossFilterSelection.selected) < 2 || indexof(sel_arr, pbiCrossFilterSelection.selected[1]) >= 0) && (length(pbiCrossFilterSelection.selected) < 3 || indexof(sel_arr, pbiCrossFilterSelection.selected[2]) >= 0) && (length(pbiCrossFilterSelection.selected) < 4 || indexof(sel_arr, pbiCrossFilterSelection.selected[3]) >= 0) && (length(pbiCrossFilterSelection.selected) < 5 || indexof(sel_arr, pbiCrossFilterSelection.selected[4]) >= 0) && (length(pbiCrossFilterSelection.selected) < 6 || indexof(sel_arr, pbiCrossFilterSelection.selected[5]) >= 0) && (length(pbiCrossFilterSelection.selected) < 7 || indexof(sel_arr, pbiCrossFilterSelection.selected[6]) >= 0) && (length(pbiCrossFilterSelection.selected) < 8 || indexof(sel_arr, pbiCrossFilterSelection.selected[7]) >= 0) && (length(pbiCrossFilterSelection.selected) < 9 || indexof(sel_arr, pbiCrossFilterSelection.selected[8]) >= 0) && (length(pbiCrossFilterSelection.selected) < 10 || indexof(sel_arr, pbiCrossFilterSelection.selected[9]) >= 0) && (length(pbiCrossFilterSelection.selected) < 11 || indexof(sel_arr, pbiCrossFilterSelection.selected[10]) >= 0) && (length(pbiCrossFilterSelection.selected) < 12 || indexof(sel_arr, pbiCrossFilterSelection.selected[11]) >= 0) && (length(pbiCrossFilterSelection.selected) < 13 || indexof(sel_arr, pbiCrossFilterSelection.selected[12]) >= 0) && (length(pbiCrossFilterSelection.selected) < 14 || indexof(sel_arr, pbiCrossFilterSelection.selected[13]) >= 0) && indexof(sel_arr, peek(pbiCrossFilterSelection.selected)) >= 0))))))"
+    },
+    {
+      "name": "eff_sel",
+      "update": "pbi_use_local ? pbiCrossFilterSelection.selected : pbi_sel"
+    },
+    {
+      "name": "ano_content_h",
+      "update": "length(data('items_data')) > 0 ? max(140, data('items_data')[0].max_y + 24) : 140"
+    },
+    {
+      "name": "ano_max_scroll",
+      "update": "max(0, ano_content_h - 140)"
+    },
+    {
+      "name": "ano_thumb_h",
+      "update": "ano_max_scroll > 0 ? clamp(round(112 * (140 / ano_content_h)), 18, 112) : 112"
+    },
+    {
+      "name": "ano_thumb_travel",
+      "update": "max(1, 112 - ano_thumb_h)"
+    },
+    {
+      "name": "ano_drag",
+      "value": {
+        "active": false,
+        "startY": 0,
+        "startScroll": 0
+      },
+      "on": [
+        {
+          "events": "@scroll_thumb:mousedown",
+          "update": "{ \"active\": true, \"startY\": y(), \"startScroll\": ano_scroll_y }"
+        },
+        {
+          "events": "window:mouseup, view:mouseup",
+          "update": "{ \"active\": false, \"startY\": ano_drag.startY, \"startScroll\": ano_drag.startScroll }"
+        }
+      ]
+    },
+    {
+      "name": "ano_scroll_y",
+      "value": 0,
+      "on": [
+        {
+          "events": "@years_scroll_bg:wheel!, @btn_item:wheel!, @scroll_track:wheel!, @scroll_thumb:wheel!, @btn_scroll_up:wheel!, @btn_scroll_down:wheel!",
+          "consume": true,
+          "update": "clamp(round(ano_scroll_y + (abs(event.deltaY) >= 40 ? clamp(event.deltaY * 0.6, -116, 116) : event.deltaY * 20)), 0, ano_max_scroll)"
+        },
+        {
+          "events": "@btn_scroll_up:click",
+          "update": "clamp(ano_scroll_y - 87, 0, ano_max_scroll)"
+        },
+        {
+          "events": "@btn_scroll_down:click",
+          "update": "clamp(ano_scroll_y + 87, 0, ano_max_scroll)"
+        },
+        {
+          "events": "@scroll_track:click",
+          "update": "clamp(round(((clamp(y() - 48, 0, 112) - ano_thumb_h / 2) / ano_thumb_travel) * ano_max_scroll), 0, ano_max_scroll)"
+        },
+        {
+          "events": "[@scroll_thumb:mousedown, window:mouseup] > window:mousemove",
+          "update": "ano_drag.active ? clamp(round(ano_drag.startScroll + ((y() - ano_drag.startY) / ano_thumb_travel) * ano_max_scroll), 0, ano_max_scroll) : ano_scroll_y"
+        },
+        {
+          "events": "[@scroll_thumb:mousedown, view:mouseup] > view:mousemove",
+          "update": "ano_drag.active ? clamp(round(ano_drag.startScroll + ((y() - ano_drag.startY) / ano_thumb_travel) * ano_max_scroll), 0, ano_max_scroll) : ano_scroll_y"
+        }
+      ]
+    }
+  ],
+  "data": [
+    {
+      "name": "dataset"
+    },
+    {
+      "name": "selected_rows",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.__selected__ == 'on'"
+        },
+        {
+          "type": "aggregate",
+          "ops": [
+            "count"
+          ],
+          "as": [
+            "cnt"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ds_sel",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.__selected__ == 'on'"
+        },
+        {
+          "type": "formula",
+          "expr": "(datum['Ano Fabricação Veículo CRV'] != null || datum['Ano Fabricação Veículo CRV'] === null) ? 'Ano Fabricação Veículo CRV' : ((datum['I_Frota_por_UF_Municipio_Marca_e_Modelo_Ano_Outubro_2026[Ano Fabricação Veículo CRV]'] != null || datum['I_Frota_por_UF_Municipio_Marca_e_Modelo_Ano_Outubro_2026[Ano Fabricação Veículo CRV]'] === null) ? 'I_Frota_por_UF_Municipio_Marca_e_Modelo_Ano_Outubro_2026[Ano Fabricação Veículo CRV]' : ((datum['Ano'] != null || datum['Ano'] === null) ? 'Ano' : ('')))",
+          "as": "col_key"
+        },
+        {
+          "type": "filter",
+          "expr": "datum.col_key != ''"
+        },
+        {
+          "type": "formula",
+          "expr": "datum[datum.col_key] === null ? '__NULL__' : trim(toString(datum[datum.col_key]))",
+          "as": "val"
+        },
+        {
+          "type": "aggregate",
+          "groupby": [
+            "val"
+          ]
+        },
+        {
+          "type": "collect",
+          "sort": {
+            "field": "val",
+            "order": "descending"
+          }
+        }
+      ]
+    },
+    {
+      "name": "items_data",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "formula",
+          "expr": "(datum['Ano Fabricação Veículo CRV'] != null || datum['Ano Fabricação Veículo CRV'] === null) ? 'Ano Fabricação Veículo CRV' : ((datum['I_Frota_por_UF_Municipio_Marca_e_Modelo_Ano_Outubro_2026[Ano Fabricação Veículo CRV]'] != null || datum['I_Frota_por_UF_Municipio_Marca_e_Modelo_Ano_Outubro_2026[Ano Fabricação Veículo CRV]'] === null) ? 'I_Frota_por_UF_Municipio_Marca_e_Modelo_Ano_Outubro_2026[Ano Fabricação Veículo CRV]' : ((datum['Ano'] != null || datum['Ano'] === null) ? 'Ano' : ('')))",
+          "as": "col_key"
+        },
+        {
+          "type": "filter",
+          "expr": "datum.col_key != ''"
+        },
+        {
+          "type": "formula",
+          "expr": "datum[datum.col_key] === null ? '__NULL__' : trim(toString(datum[datum.col_key]))",
+          "as": "val"
+        },
+        {
+          "type": "formula",
+          "expr": "datum.val == '__NULL__' || datum.val == '' ? '-- (Em branco)' : datum.val",
+          "as": "label"
+        },
+        {
+          "type": "formula",
+          "expr": "datum.val != '__NULL__' && test(/^(18|19|20)\\d{2}$/, datum.val)",
+          "as": "is_year"
+        },
+        {
+          "type": "aggregate",
+          "groupby": [
+            "val",
+            "label",
+            "is_year",
+            "col_key"
+          ]
+        },
+        {
+          "type": "formula",
+          "expr": "datum.is_year ? 1 : 0",
+          "as": "tier"
+        },
+        {
+          "type": "formula",
+          "expr": "datum.is_year ? datum.val : (datum.val == '__NULL__' ? '000' : lower(replace(replace(replace(replace(replace(datum.label, /[áàâãÁÀÂÃ]/g, 'a'), /[éèêÉÈÊ]/g, 'e'), /[íìÍÌ]/g, 'i'), /[óòôõÓÒÔÕ]/g, 'o'), /[úùÚÙ]/g, 'u')))",
+          "as": "sort_val"
+        },
+        {
+          "type": "collect",
+          "sort": {
+            "field": [
+              "tier",
+              "sort_val"
+            ],
+            "order": [
+              "ascending",
+              "descending"
+            ]
+          }
+        },
+        {
+          "type": "formula",
+          "expr": "datum.is_year ? 0 : 29",
+          "as": "ny_h"
+        },
+        {
+          "type": "joinaggregate",
+          "fields": [
+            "ny_h"
+          ],
+          "ops": [
+            "sum"
+          ],
+          "as": [
+            "top_h"
+          ]
+        },
+        {
+          "type": "window",
+          "ops": [
+            "row_number"
+          ],
+          "groupby": [
+            "is_year"
+          ],
+          "as": [
+            "g_idx"
+          ]
+        },
+        {
+          "type": "formula",
+          "expr": "datum.is_year ? (datum.g_idx - 1) % 3 : 0",
+          "as": "col"
+        },
+        {
+          "type": "formula",
+          "expr": "datum.is_year ? floor((datum.g_idx - 1) / 3) : (datum.g_idx - 1)",
+          "as": "row"
+        },
+        {
+          "type": "formula",
+          "expr": "datum.is_year ? datum.col * 55 : 0",
+          "as": "x"
+        },
+        {
+          "type": "formula",
+          "expr": "datum.is_year ? 50 : 160",
+          "as": "btn_w"
+        },
+        {
+          "type": "formula",
+          "expr": "datum.is_year ? datum.top_h + datum.row * 29 : datum.row * 29",
+          "as": "y_base"
+        },
+        {
+          "type": "joinaggregate",
+          "fields": [
+            "y_base"
+          ],
+          "ops": [
+            "max"
+          ],
+          "as": [
+            "max_y"
+          ]
+        }
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "name": "card_bg",
+      "type": "rect",
+      "interactive": false,
+      "encode": {
+        "enter": {
+          "x": {
+            "value": 0
+          },
+          "y": {
+            "value": 0
+          },
+          "width": {
+            "value": 204
+          },
+          "height": {
+            "value": 200
+          },
+          "fill": {
+            "value": "#07172A"
+          },
+          "stroke": {
+            "value": "#0078D4"
+          },
+          "strokeWidth": {
+            "value": 1.5
+          },
+          "cornerRadius": {
+            "value": 14
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "enter": {
+          "x": {
+            "value": 14
+          },
+          "y": {
+            "value": 18
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "value": "ANO DE FABRICAÇÃO"
+          },
+          "fill": {
+            "value": "#94A3B8"
+          },
+          "font": {
+            "value": "Segoe UI, Arial, sans-serif"
+          },
+          "fontSize": {
+            "value": 10
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "letterSpacing": {
+            "value": 0.8
+          }
+        }
+      }
+    },
+    {
+      "name": "btn_clear",
+      "type": "rect",
+      "encode": {
+        "enter": {
+          "x": {
+            "value": 144
+          },
+          "y": {
+            "value": 9
+          },
+          "cornerRadius": {
+            "value": 9
+          }
+        },
+        "update": {
+          "width": {
+            "signal": "length(eff_sel) > 0 ? 46 : 0"
+          },
+          "height": {
+            "signal": "length(eff_sel) > 0 ? 18 : 0"
+          },
+          "cursor": {
+            "signal": "length(eff_sel) > 0 ? 'pointer' : 'default'"
+          },
+          "fill": {
+            "signal": "length(eff_sel) > 0 ? 'rgba(56, 189, 248, 0.16)' : 'transparent'"
+          },
+          "stroke": {
+            "signal": "length(eff_sel) > 0 ? '#38BDF8' : 'transparent'"
+          },
+          "strokeWidth": {
+            "value": 1
+          },
+          "opacity": {
+            "signal": "length(eff_sel) > 0 ? 1 : 0"
+          }
+        },
+        "hover": {
+          "fill": {
+            "signal": "length(eff_sel) > 0 ? 'rgba(56, 189, 248, 0.28)' : 'transparent'"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "enter": {
+          "x": {
+            "value": 167
+          },
+          "y": {
+            "value": 18
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "value": "Limpar"
+          },
+          "font": {
+            "value": "Segoe UI, Arial, sans-serif"
+          },
+          "fontSize": {
+            "value": 9
+          },
+          "fontWeight": {
+            "value": "bold"
+          }
+        },
+        "update": {
+          "fill": {
+            "value": "#38BDF8"
+          },
+          "opacity": {
+            "signal": "length(eff_sel) > 0 ? 1 : 0"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "enter": {
+          "x": {
+            "value": 14
+          },
+          "y": {
+            "value": 42
+          },
+          "text": {
+            "value": "Adicione 'Ano Fabricação' em Values"
+          },
+          "fill": {
+            "value": "#64748B"
+          },
+          "font": {
+            "value": "Segoe UI, Arial, sans-serif"
+          },
+          "fontSize": {
+            "value": 10
+          },
+          "fontStyle": {
+            "value": "italic"
+          }
+        },
+        "update": {
+          "opacity": {
+            "signal": "length(data('items_data')) == 0 ? 1 : 0"
+          }
+        }
+      }
+    },
+    {
+      "name": "years_box",
+      "type": "group",
+      "encode": {
+        "enter": {
+          "x": {
+            "value": 14
+          },
+          "y": {
+            "value": 34
+          },
+          "width": {
+            "value": 176
+          },
+          "height": {
+            "value": 140
+          },
+          "clip": {
+            "value": true
+          }
+        }
+      },
+      "marks": [
+        {
+          "name": "years_scroll_bg",
+          "type": "rect",
+          "encode": {
+            "enter": {
+              "x": {
+                "value": 0
+              },
+              "y": {
+                "value": 0
+              },
+              "width": {
+                "value": 165
+              },
+              "height": {
+                "value": 140
+              },
+              "fill": {
+                "value": "transparent"
+              }
+            }
+          }
+        },
+        {
+          "name": "btn_item",
+          "type": "rect",
+          "from": {
+            "data": "items_data"
+          },
+          "encode": {
+            "enter": {
+              "cornerRadius": {
+                "value": 6
+              },
+              "height": {
+                "value": 24
+              },
+              "cursor": {
+                "value": "pointer"
+              }
+            },
+            "update": {
+              "x": {
+                "field": "x"
+              },
+              "y": {
+                "signal": "datum.y_base - ano_scroll_y"
+              },
+              "width": {
+                "field": "btn_w"
+              },
+              "fill": {
+                "signal": "indexof(eff_sel, datum.val) >= 0 ? '#0078D4' : '#0E1A33'"
+              },
+              "stroke": {
+                "signal": "indexof(eff_sel, datum.val) >= 0 ? '#38BDF8' : '#1E2C5A'"
+              },
+              "strokeWidth": {
+                "signal": "indexof(eff_sel, datum.val) >= 0 ? 1.5 : 1"
+              },
+              "tooltip": {
+                "signal": "'Ano: ' + datum.label + (indexof(eff_sel, datum.val) >= 0 ? ' (Selecionado - clique para remover)' : ' (Clique para selecionar)')"
+              }
+            },
+            "hover": {
+              "fill": {
+                "signal": "indexof(eff_sel, datum.val) >= 0 ? '#0284C7' : '#162749'"
+              },
+              "stroke": {
+                "value": "#38BDF8"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "interactive": false,
+          "from": {
+            "data": "items_data"
+          },
+          "encode": {
+            "enter": {
+              "align": {
+                "value": "center"
+              },
+              "baseline": {
+                "value": "middle"
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              },
+              "fontSize": {
+                "value": 10
+              }
+            },
+            "update": {
+              "x": {
+                "signal": "datum.x + datum.btn_w / 2"
+              },
+              "y": {
+                "signal": "datum.y_base - ano_scroll_y + 12"
+              },
+              "text": {
+                "field": "label"
+              },
+              "fill": {
+                "signal": "indexof(eff_sel, datum.val) >= 0 ? '#FFFFFF' : '#CBD5E1'"
+              },
+              "fontWeight": {
+                "signal": "indexof(eff_sel, datum.val) >= 0 ? 'bold' : 'normal'"
+              }
+            }
+          }
+        },
+        {
+          "name": "btn_scroll_up",
+          "type": "rect",
+          "encode": {
+            "enter": {
+              "x": {
+                "value": 165
+              },
+              "y": {
+                "value": 0
+              },
+              "width": {
+                "value": 11
+              },
+              "height": {
+                "value": 12
+              },
+              "cornerRadius": {
+                "value": 3
+              },
+              "fill": {
+                "value": "#0E1A33"
+              },
+              "stroke": {
+                "value": "#1E2C5A"
+              },
+              "strokeWidth": {
+                "value": 1
+              }
+            },
+            "update": {
+              "cursor": {
+                "signal": "ano_scroll_y > 0 ? 'pointer' : 'default'"
+              },
+              "opacity": {
+                "signal": "ano_max_scroll > 0 ? (ano_scroll_y > 0 ? 1 : 0.35) : 0"
+              }
+            },
+            "hover": {
+              "stroke": {
+                "signal": "ano_scroll_y > 0 ? '#38BDF8' : '#1E2C5A'"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "interactive": false,
+          "encode": {
+            "enter": {
+              "x": {
+                "value": 170.5
+              },
+              "y": {
+                "value": 6.5
+              },
+              "align": {
+                "value": "center"
+              },
+              "baseline": {
+                "value": "middle"
+              },
+              "text": {
+                "value": "▲"
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              },
+              "fontSize": {
+                "value": 6.5
+              },
+              "fill": {
+                "value": "#94A3B8"
+              }
+            },
+            "update": {
+              "opacity": {
+                "signal": "ano_max_scroll > 0 ? (ano_scroll_y > 0 ? 1 : 0.35) : 0"
+              }
+            }
+          }
+        },
+        {
+          "name": "scroll_track",
+          "type": "rect",
+          "encode": {
+            "enter": {
+              "x": {
+                "value": 167
+              },
+              "y": {
+                "value": 14
+              },
+              "width": {
+                "value": 7
+              },
+              "height": {
+                "value": 112
+              },
+              "cornerRadius": {
+                "value": 3.5
+              },
+              "fill": {
+                "value": "#0A1428"
+              },
+              "stroke": {
+                "value": "#1E2C5A"
+              },
+              "strokeWidth": {
+                "value": 1
+              },
+              "cursor": {
+                "value": "pointer"
+              }
+            },
+            "update": {
+              "opacity": {
+                "signal": "ano_max_scroll > 0 ? 1 : 0"
+              }
+            }
+          }
+        },
+        {
+          "name": "scroll_thumb",
+          "type": "rect",
+          "encode": {
+            "enter": {
+              "x": {
+                "value": 167.5
+              },
+              "width": {
+                "value": 6
+              },
+              "cornerRadius": {
+                "value": 3
+              },
+              "cursor": {
+                "value": "ns-resize"
+              }
+            },
+            "update": {
+              "y": {
+                "signal": "ano_max_scroll > 0 ? 14 + (ano_scroll_y / ano_max_scroll) * ano_thumb_travel : 14"
+              },
+              "height": {
+                "signal": "ano_thumb_h"
+              },
+              "fill": {
+                "signal": "ano_drag.active ? '#38BDF8' : '#1D4ED8'"
+              },
+              "stroke": {
+                "value": "#38BDF8"
+              },
+              "strokeWidth": {
+                "value": 1
+              },
+              "opacity": {
+                "signal": "ano_max_scroll > 0 ? 1 : 0"
+              }
+            },
+            "hover": {
+              "fill": {
+                "value": "#38BDF8"
+              }
+            }
+          }
+        },
+        {
+          "name": "btn_scroll_down",
+          "type": "rect",
+          "encode": {
+            "enter": {
+              "x": {
+                "value": 165
+              },
+              "y": {
+                "value": 128
+              },
+              "width": {
+                "value": 11
+              },
+              "height": {
+                "value": 12
+              },
+              "cornerRadius": {
+                "value": 3
+              },
+              "fill": {
+                "value": "#0E1A33"
+              },
+              "stroke": {
+                "value": "#1E2C5A"
+              },
+              "strokeWidth": {
+                "value": 1
+              }
+            },
+            "update": {
+              "cursor": {
+                "signal": "ano_scroll_y < ano_max_scroll ? 'pointer' : 'default'"
+              },
+              "opacity": {
+                "signal": "ano_max_scroll > 0 ? (ano_scroll_y < ano_max_scroll ? 1 : 0.35) : 0"
+              }
+            },
+            "hover": {
+              "stroke": {
+                "signal": "ano_scroll_y < ano_max_scroll ? '#38BDF8' : '#1E2C5A'"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "interactive": false,
+          "encode": {
+            "enter": {
+              "x": {
+                "value": 170.5
+              },
+              "y": {
+                "value": 134.5
+              },
+              "align": {
+                "value": "center"
+              },
+              "baseline": {
+                "value": "middle"
+              },
+              "text": {
+                "value": "▼"
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              },
+              "fontSize": {
+                "value": 6.5
+              },
+              "fill": {
+                "value": "#94A3B8"
+              }
+            },
+            "update": {
+              "opacity": {
+                "signal": "ano_max_scroll > 0 ? (ano_scroll_y < ano_max_scroll ? 1 : 0.35) : 0"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "interactive": false,
+      "encode": {
+        "enter": {
+          "x": {
+            "value": 14
+          },
+          "y": {
+            "value": 187
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "font": {
+            "value": "Segoe UI, Arial, sans-serif"
+          },
+          "fontSize": {
+            "value": 8.5
+          },
+          "limit": {
+            "value": 176
+          }
+        },
+        "update": {
+          "text": {
+            "signal": "!(length(eff_sel) > 0) ? 'Clique para filtrar (múltiplos)' : (has_pbi_sel ? (length(eff_sel) == 1 ? ((eff_sel[0] == '__NULL__' ? '-- (Em branco)' : eff_sel[0]) + ' (1)') : (length(eff_sel) + ' anos selecionados')) : 'Ative Cross-filter Avançado')"
+          },
+          "fill": {
+            "signal": "!(length(eff_sel) > 0) ? '#64748B' : (has_pbi_sel ? '#38BDF8' : '#F59E0B')"
+          }
+        }
+      }
+    }
+  ]
+}

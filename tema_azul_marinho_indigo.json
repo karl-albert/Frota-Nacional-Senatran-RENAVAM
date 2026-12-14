@@ -1,0 +1,127 @@
+{
+    "name": "Azul Marinho Indigo Executivo",
+    "dataColors": [
+        "#38BDF8",
+        "#6366F1",
+        "#818CF8",
+        "#A855F7",
+        "#06B6D4",
+        "#F59E0B",
+        "#10B981",
+        "#EC4899",
+        "#3B82F6",
+        "#14B8A6"
+    ],
+    "background": "#080C1B",
+    "foreground": "#0F172A",
+    "tableAccent": "#38BDF8",
+    "visualStyles": {
+        "*": {
+            "*": {
+                "background": [
+                    {
+                        "color": {
+                            "solid": {
+                                "color": "#11182E"
+                            }
+                        },
+                        "transparency": 0
+                    }
+                ],
+                "border": [
+                    {
+                        "show": true,
+                        "color": {
+                            "solid": {
+                                "color": "#1E293B"
+                            }
+                        },
+                        "radius": 12
+                    }
+                ],
+                "dropShadow": [
+                    {
+                        "show": true,
+                        "color": {
+                            "solid": {
+                                "color": "#000000"
+                            }
+                        },
+                        "position": "Outer",
+                        "preset": "BottomRight"
+                    }
+                ],
+                "title": [
+                    {
+                        "show": true,
+                        "fontColor": {
+                            "solid": {
+                                "color": "#F8FAFC"
+                            }
+                        },
+                        "fontSize": 14,
+                        "fontFamily": "Segoe UI",
+                        "bold": true
+                    }
+                ],
+                "categoryAxis": [
+                    {
+                        "labelColor": {
+                            "solid": {
+                                "color": "#94A3B8"
+                            }
+                        },
+                        "fontSize": 11,
+                        "bold": false
+                    }
+                ],
+                "valueAxis": [
+                    {
+                        "labelColor": {
+                            "solid": {
+                                "color": "#94A3B8"
+                            }
+                        },
+                        "fontSize": 11
+                    }
+                ],
+                "labels": [
+                    {
+                        "show": true,
+                        "color": {
+                            "solid": {
+                                "color": "#F8FAFC"
+                            }
+                        },
+                        "fontSize": 10,
+                        "bold": true
+                    }
+                ]
+            }
+        },
+        "page": {
+            "*": {
+                "background": [
+                    {
+                        "color": {
+                            "solid": {
+                                "color": "#080C1B"
+                            }
+                        },
+                        "transparency": 0
+                    }
+                ],
+                "outspace": [
+                    {
+                        "color": {
+                            "solid": {
+                                "color": "#050814"
+                            }
+                        },
+                        "transparency": 0
+                    }
+                ]
+            }
+        }
+    }
+}

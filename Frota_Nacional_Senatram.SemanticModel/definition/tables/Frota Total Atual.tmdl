@@ -1,0 +1,149 @@
+table 'Frota Total Atual'
+	lineageTag: a9c3ea43-8e63-4953-8a1a-38122771b13e
+
+	column UF
+		dataType: string
+		lineageTag: 62278b45-b0d8-4b23-8d4b-9efb63b5caf1
+		summarizeBy: none
+		sourceColumn: UF
+
+	column Região
+		dataType: string
+		lineageTag: 46424af9-847a-4d1d-bce6-06afd88afc06
+		summarizeBy: none
+		sourceColumn: Região
+
+	column 'Marca Modelo'
+		dataType: string
+		lineageTag: 82698d94-8c67-4df6-831d-4b6e8bd50ae5
+		summarizeBy: none
+		sourceColumn: Marca Modelo
+
+	column 'Ano Fabricação Veículo CRV'
+		dataType: string
+		lineageTag: e4221bb3-da2c-4902-b725-a9349b68cef7
+		summarizeBy: none
+		sourceColumn: Ano Fabricação Veículo CRV
+
+	column 'Faixa Ano'
+		dataType: string
+		lineageTag: 61f8cebb-edb2-407f-9ebe-a381e86b8777
+		summarizeBy: none
+		sourceColumn: Faixa Ano
+		sortByColumn: 'Ordem Faixa Ano'
+
+	column 'Ordem Faixa Ano'
+		dataType: int64
+		isHidden
+		lineageTag: 319456c6-272e-41c5-83ce-a06ce52b0741
+		summarizeBy: sum
+		sourceColumn: Ordem Faixa Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Qtd. Veículos'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: e146ef1d-662c-4451-8220-4ffb6559bc95
+		summarizeBy: sum
+		sourceColumn: Qtd. Veículos
+
+	partition 'Frota Total Atual' = m
+		mode: import
+		source =
+				let
+				  Origem = Folder.Files("C:\000 - Karl\116 - Dashbords\Projetos_Power_BI\Veiculos\000_Bases\Frota\"),
+				  #"Arquivos TXT" = Table.SelectRows(
+				    Origem,
+				    each Text.Upper([Extension]) = ".TXT"
+				      and not Text.StartsWith([Name], "~$")
+				      and ([Attributes]?[Hidden]? <> true)
+				  ),
+				  #"Mapa Meses" = Record.FromList(
+				    {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 3},
+				    {"janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro", "marco"}
+				  ),
+				  #"Com Ordem" = Table.AddColumn(
+				    #"Arquivos TXT",
+				    "OrdemSnapshot",
+				    each
+				      let
+				        SemExtensao = Text.BeforeDelimiter([Name], ".", {0, RelativePosition.FromEnd}),
+				        PartesReversas = List.Reverse(Text.Split(SemExtensao, "_")),
+				        MesToken = List.First(
+				          List.Select(PartesReversas, (p) => Record.HasFields(#"Mapa Meses", Text.Lower(Text.Trim(p)))),
+				          null
+				        ),
+				        MesNum = if MesToken <> null then Record.Field(#"Mapa Meses", Text.Lower(Text.Trim(MesToken))) else 0,
+				        AnoToken = List.First(
+				          List.Select(
+				            PartesReversas,
+				            (p) => Text.Length(Text.Trim(p)) = 4 and (try Int64.From(Text.Trim(p)) otherwise null) <> null
+				          ),
+				          null
+				        ),
+				        AnoNum = if AnoToken <> null then Int64.From(Text.Trim(AnoToken)) else 0
+				      in
+				        AnoNum * 100 + MesNum,
+				    Int64.Type
+				  ),
+				  #"Mais Recente" = Table.FirstN(Table.Sort(#"Com Ordem", {{"OrdemSnapshot", Order.Descending}}), 1),
+				  #"Conteudo" = #"Mais Recente"{0}[Content],
+				  #"Csv" = Csv.Document(#"Conteudo", [Delimiter = ";", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Cabecalhos" = Table.PromoteHeaders(#"Csv", [PromoteAllScalars = false]),
+				  #"Qtd Convertida" = Table.TransformColumns(
+				    #"Cabecalhos",
+				    {{"Qtd. Veículos", (q) => Int64.From(Number.From(Text.Trim(q), "en-US")), Int64.Type}}
+				  ),
+				  #"Agrupado" = Table.Group(
+				    #"Qtd Convertida",
+				    {"UF", "Marca Modelo", "Ano Fabricação Veículo CRV"},
+				    {{"Qtd. Veículos", each List.Sum([#"Qtd. Veículos"]), Int64.Type}}
+				  ),
+				  #"Mapa Regioes" = [
+				    ACRE = "Norte", ALAGOAS = "Nordeste", AMAPA = "Norte", AMAZONAS = "Norte", BAHIA = "Nordeste",
+				    CEARA = "Nordeste", #"DISTRITO FEDERAL" = "Centro Oeste", #"ESPIRITO SANTO" = "Sudeste", GOIAS = "Centro Oeste",
+				    MARANHAO = "Nordeste", #"MATO GROSSO" = "Centro Oeste", #"MATO GROSSO DO SUL" = "Centro Oeste", #"MINAS GERAIS" = "Sudeste",
+				    PARA = "Norte", PARAIBA = "Nordeste", PARANA = "Sul", PERNAMBUCO = "Nordeste", PIAUI = "Nordeste",
+				    #"RIO DE JANEIRO" = "Sudeste", #"RIO GRANDE DO NORTE" = "Nordeste", #"RIO GRANDE DO SUL" = "Sul", RONDONIA = "Norte", RORAIMA = "Norte",
+				    #"SANTA CATARINA" = "Sul", #"SAO PAULO" = "Sudeste", SERGIPE = "Nordeste", TOCANTINS = "Norte"
+				  ],
+				  #"Com Regiao" = Table.AddColumn(
+				    #"Agrupado",
+				    "Região",
+				    each Record.FieldOrDefault(#"Mapa Regioes", Text.Upper(Text.Trim([UF])), "Sem Informação"),
+				    type text
+				  ),
+				  #"Com Faixa" = Table.AddColumn(
+				    #"Com Regiao",
+				    "FaixaInfo",
+				    each
+				      let
+				        AnoNum = try Int64.From(Text.Trim([#"Ano Fabricação Veículo CRV"])) otherwise null
+				      in
+				        if AnoNum = null or AnoNum < 1900 or AnoNum > 2026 then [Faixa = "N/I", Ordem = 99]
+				        else if AnoNum <= 2000 then [Faixa = "≤2000", Ordem = 1]
+				        else if AnoNum <= 2010 then [Faixa = "01-10", Ordem = 2]
+				        else if AnoNum <= 2015 then [Faixa = "11-15", Ordem = 3]
+				        else if AnoNum <= 2019 then [Faixa = "16-19", Ordem = 4]
+				        else if AnoNum <= 2023 then [Faixa = "20-23", Ordem = 5]
+				        else if AnoNum = 2024 then [Faixa = "2024", Ordem = 6]
+				        else if AnoNum = 2025 then [Faixa = "2025", Ordem = 7]
+				        else [Faixa = "2026", Ordem = 8]
+				  ),
+				  #"Faixa Expandida" = Table.ExpandRecordColumn(#"Com Faixa", "FaixaInfo", {"Faixa", "Ordem"}, {"Faixa Ano", "Ordem Faixa Ano"}),
+				  #"Tipo Alterado" = Table.TransformColumnTypes(
+				    #"Faixa Expandida",
+				    {
+				      {"UF", type text},
+				      {"Região", type text},
+				      {"Marca Modelo", type text},
+				      {"Ano Fabricação Veículo CRV", type text},
+				      {"Faixa Ano", type text},
+				      {"Ordem Faixa Ano", Int64.Type},
+				      {"Qtd. Veículos", Int64.Type}
+				    }
+				  )
+				in
+				  #"Tipo Alterado"
+

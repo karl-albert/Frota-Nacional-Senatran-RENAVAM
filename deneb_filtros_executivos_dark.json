@@ -1,0 +1,818 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "Painel Lateral Executivo de Filtros Dark - Frota Nacional (Deneb / Vega v5)",
+  "width": 240,
+  "height": 720,
+  "padding": 0,
+  "background": "transparent",
+  "usermeta": {
+    "deneb": {
+      "build": "1.7.0.0",
+      "metaVersion": 1,
+      "provider": "vega",
+      "providerVersion": "5.28.0"
+    },
+    "interactivity": {
+      "tooltip": true,
+      "contextMenu": true,
+      "selection": true,
+      "highlight": true,
+      "dataPointLimit": 500
+    },
+    "information": {
+      "name": "Filtros Executivos Dark - Frota Nacional",
+      "description": "Painel lateral de filtros com visual padronizado aos cards executivos (Dark Navy, contorno ciano, badges e estados interativos)",
+      "author": "Antigravity"
+    },
+    "dataset": [
+      {
+        "key": "__0__",
+        "name": "Ano Fabricação Veículo CRV",
+        "kind": "column",
+        "type": "text"
+      },
+      {
+        "key": "__1__",
+        "name": "Regionais",
+        "kind": "column",
+        "type": "text"
+      },
+      {
+        "key": "__2__",
+        "name": "Tipo 2",
+        "kind": "column",
+        "type": "text"
+      }
+    ]
+  },
+  "signals": [
+    {
+      "name": "sel_year",
+      "value": "2026",
+      "on": [
+        {
+          "events": "@year_chip:click",
+          "update": "datum.val"
+        }
+      ]
+    },
+    {
+      "name": "sel_region",
+      "value": "TODAS",
+      "on": [
+        {
+          "events": "@reg_chip:click",
+          "update": "datum.val"
+        }
+      ]
+    },
+    {
+      "name": "sel_tipo",
+      "value": "TODOS",
+      "on": [
+        {
+          "events": "@tipo_chip:click",
+          "update": "datum.val"
+        }
+      ]
+    }
+  ],
+  "data": [
+    {
+      "name": "dataset"
+    },
+    {
+      "name": "years_data",
+      "values": [
+        {
+          "val": "2026",
+          "label": "2026",
+          "col": 0,
+          "row": 0
+        },
+        {
+          "val": "2025",
+          "label": "2025",
+          "col": 1,
+          "row": 0
+        },
+        {
+          "val": "2024",
+          "label": "2024",
+          "col": 2,
+          "row": 0
+        },
+        {
+          "val": "2023",
+          "label": "2023",
+          "col": 0,
+          "row": 1
+        },
+        {
+          "val": "2022",
+          "label": "2022",
+          "col": 1,
+          "row": 1
+        },
+        {
+          "val": "2021",
+          "label": "2021",
+          "col": 2,
+          "row": 1
+        },
+        {
+          "val": "2020",
+          "label": "2020",
+          "col": 0,
+          "row": 2
+        },
+        {
+          "val": "2019",
+          "label": "2019",
+          "col": 1,
+          "row": 2
+        },
+        {
+          "val": "TODOS",
+          "label": "Todos",
+          "col": 2,
+          "row": 2
+        }
+      ]
+    },
+    {
+      "name": "regions_data",
+      "values": [
+        {
+          "val": "TODAS",
+          "label": "Todas as Regiões",
+          "col": 0,
+          "row": 0,
+          "span": 2
+        },
+        {
+          "val": "SUDESTE",
+          "label": "Sudeste",
+          "col": 0,
+          "row": 1,
+          "span": 1
+        },
+        {
+          "val": "SUL",
+          "label": "Sul",
+          "col": 1,
+          "row": 1,
+          "span": 1
+        },
+        {
+          "val": "CENTRO OESTE",
+          "label": "Centro-Oeste",
+          "col": 0,
+          "row": 2,
+          "span": 1
+        },
+        {
+          "val": "NORDESTE",
+          "label": "Nordeste",
+          "col": 1,
+          "row": 2,
+          "span": 1
+        },
+        {
+          "val": "NORTE",
+          "label": "Norte",
+          "col": 0,
+          "row": 3,
+          "span": 2
+        }
+      ]
+    },
+    {
+      "name": "tipos_data",
+      "values": [
+        {
+          "val": "TODOS",
+          "label": "Todos os Tipos",
+          "idx": 0
+        },
+        {
+          "val": "Carro",
+          "label": "Carro",
+          "idx": 1
+        },
+        {
+          "val": "Motocicleta",
+          "label": "Motocicleta",
+          "idx": 2
+        },
+        {
+          "val": "Comercial Leve",
+          "label": "Comercial Leve",
+          "idx": 3
+        },
+        {
+          "val": "Caminhão",
+          "label": "Caminhão",
+          "idx": 4
+        },
+        {
+          "val": "Ônibus",
+          "label": "Ônibus",
+          "idx": 5
+        },
+        {
+          "val": "Reboque",
+          "label": "Reboques / Semi",
+          "idx": 6
+        },
+        {
+          "val": "Máquina / Trator",
+          "label": "Máquinas / Trator",
+          "idx": 7
+        }
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "rect",
+      "description": "Fundo do Card Lateral com Borda Ciano",
+      "encode": {
+        "enter": {
+          "x": {
+            "value": 0
+          },
+          "y": {
+            "value": 0
+          },
+          "width": {
+            "value": 240
+          },
+          "height": {
+            "value": 720
+          },
+          "fill": {
+            "value": "#07172A"
+          },
+          "stroke": {
+            "value": "#0078D4"
+          },
+          "strokeWidth": {
+            "value": 1.5
+          },
+          "cornerRadius": {
+            "value": 16
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "description": "Título Principal do Painel",
+      "encode": {
+        "enter": {
+          "x": {
+            "value": 16
+          },
+          "y": {
+            "value": 24
+          },
+          "text": {
+            "value": "FILTROS EXECUTIVOS"
+          },
+          "fill": {
+            "value": "#FFFFFF"
+          },
+          "fontSize": {
+            "value": 13
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "font": {
+            "value": "Segoe UI, Arial, sans-serif"
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "description": "Separador Superior",
+      "encode": {
+        "enter": {
+          "x": {
+            "value": 16
+          },
+          "y": {
+            "value": 36
+          },
+          "width": {
+            "value": 208
+          },
+          "height": {
+            "value": 1
+          },
+          "fill": {
+            "value": "#1E2C5A"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "description": "Subtítulo 1: Ano de Fabricação",
+      "encode": {
+        "enter": {
+          "x": {
+            "value": 16
+          },
+          "y": {
+            "value": 56
+          },
+          "text": {
+            "value": "📅 ANO DE FABRICAÇÃO"
+          },
+          "fill": {
+            "value": "#38BDF8"
+          },
+          "fontSize": {
+            "value": 10.5
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "font": {
+            "value": "Segoe UI, Arial, sans-serif"
+          }
+        }
+      }
+    },
+    {
+      "type": "group",
+      "description": "Botões de Ano",
+      "from": {
+        "data": "years_data"
+      },
+      "marks": [
+        {
+          "type": "rect",
+          "name": "year_chip",
+          "encode": {
+            "enter": {
+              "cornerRadius": {
+                "value": 7
+              },
+              "cursor": {
+                "value": "pointer"
+              }
+            },
+            "update": {
+              "x": {
+                "signal": "16 + datum.col * 70"
+              },
+              "y": {
+                "signal": "68 + datum.row * 30"
+              },
+              "width": {
+                "value": 66
+              },
+              "height": {
+                "value": 24
+              },
+              "fill": {
+                "signal": "datum.val == sel_year ? '#0078D4' : '#0E1A33'"
+              },
+              "stroke": {
+                "signal": "datum.val == sel_year ? '#38BDF8' : '#1E2C5A'"
+              },
+              "strokeWidth": {
+                "signal": "datum.val == sel_year ? 1.5 : 1"
+              }
+            },
+            "hover": {
+              "stroke": {
+                "value": "#38BDF8"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "interactive": false,
+          "encode": {
+            "enter": {
+              "align": {
+                "value": "center"
+              },
+              "baseline": {
+                "value": "middle"
+              },
+              "fontSize": {
+                "value": 10.5
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              }
+            },
+            "update": {
+              "x": {
+                "signal": "16 + datum.col * 70 + 33"
+              },
+              "y": {
+                "signal": "68 + datum.row * 30 + 12"
+              },
+              "text": {
+                "field": "label"
+              },
+              "fill": {
+                "signal": "datum.val == sel_year ? '#FFFFFF' : '#94A3B8'"
+              },
+              "fontWeight": {
+                "signal": "datum.val == sel_year ? 'bold' : 'normal'"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "description": "Subtítulo 2: Região",
+      "encode": {
+        "enter": {
+          "x": {
+            "value": 16
+          },
+          "y": {
+            "value": 180
+          },
+          "text": {
+            "value": "📍 REGIÕES"
+          },
+          "fill": {
+            "value": "#38BDF8"
+          },
+          "fontSize": {
+            "value": 10.5
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "font": {
+            "value": "Segoe UI, Arial, sans-serif"
+          }
+        }
+      }
+    },
+    {
+      "type": "group",
+      "description": "Botões de Região",
+      "from": {
+        "data": "regions_data"
+      },
+      "marks": [
+        {
+          "type": "rect",
+          "name": "reg_chip",
+          "encode": {
+            "enter": {
+              "cornerRadius": {
+                "value": 7
+              },
+              "cursor": {
+                "value": "pointer"
+              }
+            },
+            "update": {
+              "x": {
+                "signal": "16 + datum.col * 106"
+              },
+              "y": {
+                "signal": "192 + datum.row * 30"
+              },
+              "width": {
+                "signal": "datum.span == 2 ? 208 : 102"
+              },
+              "height": {
+                "value": 24
+              },
+              "fill": {
+                "signal": "datum.val == sel_region ? '#0078D4' : '#0E1A33'"
+              },
+              "stroke": {
+                "signal": "datum.val == sel_region ? '#38BDF8' : '#1E2C5A'"
+              },
+              "strokeWidth": {
+                "signal": "datum.val == sel_region ? 1.5 : 1"
+              }
+            },
+            "hover": {
+              "stroke": {
+                "value": "#38BDF8"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "interactive": false,
+          "encode": {
+            "enter": {
+              "align": {
+                "value": "center"
+              },
+              "baseline": {
+                "value": "middle"
+              },
+              "fontSize": {
+                "value": 10
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              }
+            },
+            "update": {
+              "x": {
+                "signal": "16 + datum.col * 106 + (datum.span == 2 ? 104 : 51)"
+              },
+              "y": {
+                "signal": "192 + datum.row * 30 + 12"
+              },
+              "text": {
+                "field": "label"
+              },
+              "fill": {
+                "signal": "datum.val == sel_region ? '#FFFFFF' : '#94A3B8'"
+              },
+              "fontWeight": {
+                "signal": "datum.val == sel_region ? 'bold' : 'normal'"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "description": "Subtítulo 3: Tipo de Veículo",
+      "encode": {
+        "enter": {
+          "x": {
+            "value": 16
+          },
+          "y": {
+            "value": 335
+          },
+          "text": {
+            "value": "🚗 TIPO DE VEÍCULO"
+          },
+          "fill": {
+            "value": "#38BDF8"
+          },
+          "fontSize": {
+            "value": 10.5
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "font": {
+            "value": "Segoe UI, Arial, sans-serif"
+          }
+        }
+      }
+    },
+    {
+      "type": "group",
+      "description": "Lista de Tipos de Veículo",
+      "from": {
+        "data": "tipos_data"
+      },
+      "marks": [
+        {
+          "type": "rect",
+          "name": "tipo_chip",
+          "encode": {
+            "enter": {
+              "cornerRadius": {
+                "value": 7
+              },
+              "cursor": {
+                "value": "pointer"
+              },
+              "width": {
+                "value": 208
+              },
+              "height": {
+                "value": 27
+              }
+            },
+            "update": {
+              "x": {
+                "value": 16
+              },
+              "y": {
+                "signal": "348 + datum.idx * 32"
+              },
+              "fill": {
+                "signal": "datum.val == sel_tipo ? '#0078D4' : '#0E1A33'"
+              },
+              "stroke": {
+                "signal": "datum.val == sel_tipo ? '#38BDF8' : '#1E2C5A'"
+              },
+              "strokeWidth": {
+                "signal": "datum.val == sel_tipo ? 1.5 : 1"
+              }
+            },
+            "hover": {
+              "stroke": {
+                "value": "#38BDF8"
+              }
+            }
+          }
+        },
+        {
+          "type": "symbol",
+          "interactive": false,
+          "encode": {
+            "enter": {
+              "size": {
+                "value": 30
+              },
+              "shape": {
+                "value": "circle"
+              }
+            },
+            "update": {
+              "x": {
+                "value": 28
+              },
+              "y": {
+                "signal": "348 + datum.idx * 32 + 13.5"
+              },
+              "fill": {
+                "signal": "datum.val == sel_tipo ? '#FFFFFF' : '#38BDF8'"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "interactive": false,
+          "encode": {
+            "enter": {
+              "align": {
+                "value": "left"
+              },
+              "baseline": {
+                "value": "middle"
+              },
+              "fontSize": {
+                "value": 10.5
+              },
+              "font": {
+                "value": "Segoe UI, Arial, sans-serif"
+              }
+            },
+            "update": {
+              "x": {
+                "value": 40
+              },
+              "y": {
+                "signal": "348 + datum.idx * 32 + 13.5"
+              },
+              "text": {
+                "field": "label"
+              },
+              "fill": {
+                "signal": "datum.val == sel_tipo ? '#FFFFFF' : '#CBD5E1'"
+              },
+              "fontWeight": {
+                "signal": "datum.val == sel_tipo ? 'bold' : 'normal'"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "rect",
+      "description": "Rodapé Status Informativo",
+      "encode": {
+        "enter": {
+          "x": {
+            "value": 16
+          },
+          "y": {
+            "value": 625
+          },
+          "width": {
+            "value": 208
+          },
+          "height": {
+            "value": 75
+          },
+          "fill": {
+            "value": "#0A1326"
+          },
+          "stroke": {
+            "value": "#1E2C5A"
+          },
+          "strokeWidth": {
+            "value": 1
+          },
+          "cornerRadius": {
+            "value": 10
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "enter": {
+          "x": {
+            "value": 26
+          },
+          "y": {
+            "value": 643
+          },
+          "text": {
+            "value": "Filtros Ativos no Painel:"
+          },
+          "fill": {
+            "value": "#94A3B8"
+          },
+          "fontSize": {
+            "value": 9.5
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "font": {
+            "value": "Segoe UI, Arial, sans-serif"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "enter": {
+          "x": {
+            "value": 26
+          },
+          "y": {
+            "value": 662
+          },
+          "fontSize": {
+            "value": 10.5
+          },
+          "font": {
+            "value": "Segoe UI, Arial, sans-serif"
+          }
+        },
+        "update": {
+          "text": {
+            "signal": "'Ano: ' + sel_year + ' | ' + (sel_region == 'TODAS' ? 'Todas Reg.' : sel_region)"
+          },
+          "fill": {
+            "value": "#38BDF8"
+          },
+          "fontWeight": {
+            "value": "bold"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "enter": {
+          "x": {
+            "value": 26
+          },
+          "y": {
+            "value": 682
+          },
+          "fontSize": {
+            "value": 10
+          },
+          "font": {
+            "value": "Segoe UI, Arial, sans-serif"
+          }
+        },
+        "update": {
+          "text": {
+            "signal": "'Tipo: ' + (sel_tipo == 'TODOS' ? 'Todos os Tipos' : sel_tipo)"
+          },
+          "fill": {
+            "value": "#FBBF24"
+          },
+          "fontWeight": {
+            "value": "bold"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,818 @@
+table Medidas
+	lineageTag: 67884995-97fa-4a17-83a6-e9dfa03f76f7
+
+	measure Quantidades =
+			VAR Modo =
+			    SELECTEDVALUE('Modo Exibição'[Modo], "Valores Acumulados Ano")
+			VAR MesAlvo =
+			    IF(
+			        ISINSCOPE('Frota'[Mês])
+			            || ISINSCOPE('Frota'[Mês Abrev])
+			            || ISINSCOPE('Frota'[Mês Num])
+			            || ISINSCOPE('Frota'[Data Referência]),
+			        MAX('Frota'[Mês Num]),
+			        CALCULATE(
+			            MAX('Frota'[Mês Num]),
+			            ALLSELECTED()
+			        )
+			    )
+			VAR QtdAtual =
+			    CALCULATE(
+			        SUM('Frota'[Qtd. Veículos]),
+			        KEEPFILTERS('Frota'[Mês Num] = MesAlvo)
+			    )
+			VAR QtdAnterior =
+			    IF(
+			        MesAlvo > 1,
+			        CALCULATE(
+			            SUM('Frota'[Qtd. Veículos]),
+			            REMOVEFILTERS('Frota'[Mês], 'Frota'[Mês Abrev], 'Frota'[Mês Num], 'Frota'[Data Referência]),
+			            'Frota'[Mês Num] = MesAlvo - 1
+			        ),
+			        0
+			    )
+			RETURN
+			IF(
+			    Modo = "Valores Mensais",
+			    IF(ISBLANK(QtdAtual), BLANK(), QtdAtual - COALESCE(QtdAnterior, 0)),
+			    QtdAtual
+			)
+		displayFolder: 01. Totais & Base
+		lineageTag: ee9518c6-fa2b-4799-8b01-d1d5b7f09030
+
+	/// Total geral de veículos da frota nacional (todos os tipos e origens)
+	measure 'Total Frota Nacional' = [Quantidades]
+		formatString: #,##0
+		displayFolder: 01. Totais & Base
+		lineageTag: 9006f04c-20c5-4ae7-92ea-abb9ffd09da5
+
+	/// Total de veículos filtrados por Tipo 2 igual a Carro
+	measure 'Total Carros' =
+			IF(
+			    ISBLANK([Quantidades]),
+			    BLANK(),
+			    COALESCE(
+			        CALCULATE(
+			            [Quantidades],
+			            KEEPFILTERS('Base Higienizada'[Tipo 2] = "Carro")
+			        ),
+			        0
+			    )
+			)
+		formatString: #,##0
+		displayFolder: 02. Segmentação Frota (KPIs)
+		lineageTag: 8e3aec3a-f9de-4847-b34c-e1c27fe9b2a5
+
+	/// Total de veículos do Tipo 2 igual a Motocicleta
+	measure 'Total Motocicletas' =
+			IF(
+			    ISBLANK([Quantidades]),
+			    BLANK(),
+			    COALESCE(
+			        CALCULATE(
+			            [Quantidades],
+			            KEEPFILTERS('Base Higienizada'[Tipo 2] = "Motocicleta")
+			        ),
+			        0
+			    )
+			)
+		formatString: #,##0
+		displayFolder: 02. Segmentação Frota (KPIs)
+		lineageTag: 65a76b2d-1acf-465e-8be4-d6a5b09adb85
+
+	measure 'Total Comercial Leve' =
+			IF(
+			    ISBLANK([Quantidades]),
+			    BLANK(),
+			    COALESCE(
+			        CALCULATE(
+			            [Quantidades],
+			            KEEPFILTERS('Base Higienizada'[Tipo 2] = "Comercial Leve")
+			        ),
+			        0
+			    )
+			)
+		formatString: #,##0
+		displayFolder: 02. Segmentação Frota (KPIs)
+		lineageTag: 642e80ae-f5fe-40d2-bdce-131272f1ca35
+
+	measure 'Total Caminhão' =
+			IF(
+			    ISBLANK([Quantidades]),
+			    BLANK(),
+			    COALESCE(
+			        CALCULATE(
+			            [Quantidades],
+			            KEEPFILTERS('Base Higienizada'[Tipo 2] = "Caminhão")
+			        ),
+			        0
+			    )
+			)
+		formatString: #,##0
+		displayFolder: 02. Segmentação Frota (KPIs)
+		lineageTag: 827262af-0bbb-49fd-a71f-ccd62f9a64b2
+
+	measure 'Total Ônibus' =
+			IF(
+			    ISBLANK([Quantidades]),
+			    BLANK(),
+			    COALESCE(
+			        CALCULATE(
+			            [Quantidades],
+			            KEEPFILTERS('Base Higienizada'[Tipo 2] = "Ônibus")
+			        ),
+			        0
+			    )
+			)
+		formatString: #,##0
+		displayFolder: 02. Segmentação Frota (KPIs)
+		lineageTag: a2a2e359-376a-4ab4-b634-34a24075a9c0
+
+	/// Total de veículos dos demais tipos (Reboques, Semirreboques, Micro-ônibus, Máquina/Trator e Em branco)
+	measure 'Total Outros' =
+			IF(
+			    ISBLANK([Quantidades]),
+			    BLANK(),
+			    COALESCE(
+			        CALCULATE(
+			            [Quantidades],
+			            KEEPFILTERS(
+			                NOT ('Base Higienizada'[Tipo 2] IN {"Carro", "Motocicleta", "Comercial Leve", "Caminhão", "Ônibus"})
+			            )
+			        ),
+			        0
+			    )
+			)
+		formatString: #,##0
+		displayFolder: 02. Segmentação Frota (KPIs)
+		lineageTag: 0aa42f17-6af0-422b-aa1a-157ac94fe6fe
+
+	/// Total de veículos elétricos e híbridos (ELÉTRICO, HÍBRIDO, HÍBRIDO PLUG-IN)
+	measure 'Qtd Elétricos' =
+			CALCULATE(
+			    [Qtd_Veiculos],
+			    'Modelos e Combustíveis'[Tipo de Combustível] IN { "ELÉTRICO", "HÍBRIDO", "HÍBRIDO PLUG-IN" }
+			)
+		formatString: #,##0
+		displayFolder: 04. Eletrificação
+		lineageTag: db31a6db-7160-4f01-972b-396d482aff9b
+
+	/// Total de veículos a combustão (FLEX, GASOLINA, DIESEL, ÁLCOOL)
+	measure 'Qtd Combustão' =
+			CALCULATE(
+			    [Qtd_Veiculos],
+			    'Modelos e Combustíveis'[Tipo de Combustível] IN { "FLEX", "GASOLINA", "DIESEL", "ÁLCOOL" }
+			)
+		formatString: #,##0
+		displayFolder: 04. Eletrificação
+		lineageTag: c917749e-3cdb-4ea2-b075-7bb314cecc83
+
+	/// Percentual de veículos elétricos sobre o total de veículos motorizados (Elétricos + Combustão)
+	measure '% Eletrificação' =
+			DIVIDE(
+			    [Qtd Elétricos],
+			    [Qtd Elétricos] + [Qtd Combustão],
+			    0
+			)
+		formatString: 0.00%
+		displayFolder: 04. Eletrificação
+		lineageTag: 0a916d5d-3346-47cd-9bb6-520cbafc0519
+
+	/// Total de veículos motorizados (Elétricos + Combustão)
+	measure 'Qtd Motorizados' = [Qtd Elétricos] + [Qtd Combustão]
+		formatString: #,##0
+		displayFolder: 04. Eletrificação
+		lineageTag: 03ba87b5-f75f-45bf-bf64-90be3f79f2b0
+
+	/// Veículos sem motorização identificada (Reboques, Semirreboques, Indefinido, Não Identificado)
+	measure 'Qtd Sem Motor ou Indefinido' = MAX(0, [Quantidades] - [Qtd Motorizados])
+		formatString: #,##0
+		displayFolder: 04. Eletrificação
+		lineageTag: 29c3f12b-2472-451e-ae0c-cc513692f3fe
+
+	/// Total de veículos 100% elétricos (BEV)
+	measure 'Qtd Elétricos Puros' =
+			COALESCE(
+			    CALCULATE(
+			        [Qtd_Veiculos],
+			        'Modelos e Combustíveis'[Tipo de Combustível] = "ELÉTRICO"
+			    ),
+			    0
+			)
+		formatString: #,##0
+		displayFolder: 04. Eletrificação
+		lineageTag: 070f4715-7952-4b58-9066-dc896dc04d6c
+
+	/// Total de veículos híbridos (Híbrido + Híbrido Plug-in)
+	measure 'Qtd Híbridos' =
+			COALESCE(
+			    CALCULATE(
+			        [Qtd_Veiculos],
+			        'Modelos e Combustíveis'[Tipo de Combustível] IN { "HÍBRIDO", "HÍBRIDO PLUG-IN" }
+			    ),
+			    0
+			)
+		formatString: #,##0
+		displayFolder: 04. Eletrificação
+		lineageTag: 1cc9ce00-80d2-4d62-8ddf-f1587625dd5a
+
+	measure Qtd_Veiculos = [Quantidades]
+		formatString: #,##0
+		displayFolder: 01. Totais & Base
+		lineageTag: cab68835-e0d5-4ead-a9e1-e402c1bad576
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Mês de referência ativo conforme filtro/último snapshot disponível na tabela Frota
+	measure Mes_Referencia_Ativo =
+			IF(
+			    ISBLANK([Quantidades]),
+			    BLANK(),
+			    VAR MaxMes =
+			        CALCULATE(
+			            MAX('Frota'[Mês Num]),
+			            ALLSELECTED()
+			        )
+			    RETURN
+			    CALCULATE(
+			        MAX('Frota'[Mês]),
+			        ALLSELECTED(),
+			        'Frota'[Mês Num] = MaxMes
+			    )
+			)
+		displayFolder: 01. Totais & Base
+		lineageTag: 4a9a177d-cd10-4506-91e3-73a1beaa5d8f
+
+	/// Adição líquida de veículos no mês ativo em relação ao mês imediatamente anterior
+	measure 'Adicao Mensal Frota' =
+			VAR MesAtual =
+			    IF(
+			        ISINSCOPE('Frota'[Mês])
+			            || ISINSCOPE('Frota'[Mês Abrev])
+			            || ISINSCOPE('Frota'[Mês Num])
+			            || ISINSCOPE('Frota'[Data Referência]),
+			        MAX('Frota'[Mês Num]),
+			        CALCULATE(
+			            MAX('Frota'[Mês Num]),
+			            ALLSELECTED()
+			        )
+			    )
+			VAR QtdAtual = [Quantidades]
+			VAR QtdAnterior =
+			    IF(
+			        MesAtual > 1,
+			        CALCULATE(
+			            [Quantidades],
+			            REMOVEFILTERS('Frota'[Mês], 'Frota'[Mês Abrev], 'Frota'[Mês Num], 'Frota'[Data Referência]),
+			            'Frota'[Mês Num] = MesAtual - 1
+			        ),
+			        BLANK()
+			    )
+			RETURN
+			IF(ISBLANK(QtdAtual) || ISBLANK(QtdAnterior), BLANK(), QtdAtual - QtdAnterior)
+		formatString: +#,##0;-#,##0;0
+		displayFolder: 01. Totais & Base
+		lineageTag: 05b99dfb-36fe-430b-8da3-e2c3b90221b7
+
+	/// Total geral da frota circulante no país (todos os anos de fabricação, último snapshot)
+	measure 'Frota Atual Total' = SUM('Frota Total Atual'[Qtd. Veículos])
+		formatString: #,##0
+		displayFolder: 05. Frota Total Atual
+		lineageTag: e79b1fc7-4332-4d05-a3d9-7846014d75ec
+
+	/// Total de veículos elétricos e híbridos na frota total atual
+	measure 'Frota Atual Elétricos' =
+			CALCULATE(
+			    [Frota Atual Total],
+			    'Modelos e Combustíveis'[Tipo de Combustível] IN { "ELÉTRICO", "HÍBRIDO", "HÍBRIDO PLUG-IN" }
+			)
+		formatString: #,##0
+		displayFolder: 05. Frota Total Atual
+		lineageTag: 9a998c3d-005f-44ff-a2ca-4d951228156a
+
+	/// Total de veículos a combustão na frota total atual
+	measure 'Frota Atual Combustão' =
+			CALCULATE(
+			    [Frota Atual Total],
+			    'Modelos e Combustíveis'[Tipo de Combustível] IN { "FLEX", "GASOLINA", "DIESEL", "ÁLCOOL" }
+			)
+		formatString: #,##0
+		displayFolder: 05. Frota Total Atual
+		lineageTag: 18beaf93-afd6-491f-a85b-85807253f4c2
+
+	/// Total de veículos motorizados (Elétricos + Combustão) na frota total atual
+	measure 'Frota Atual Motorizados' = [Frota Atual Elétricos] + [Frota Atual Combustão]
+		formatString: #,##0
+		displayFolder: 05. Frota Total Atual
+		lineageTag: 93b36060-4829-4974-a917-4b700c7a0a66
+
+	/// Veículos sem motorização ou sem mapeamento de combustível na frota total atual
+	measure 'Frota Atual Sem Motor ou Indefinido' = MAX(0, [Frota Atual Total] - [Frota Atual Motorizados])
+		formatString: #,##0
+		displayFolder: 05. Frota Total Atual
+		lineageTag: a96af9d2-6b91-42a9-843f-d70719970507
+
+	/// Percentual de veículos elétricos e híbridos sobre os motorizados na frota total atual
+	measure '% Eletrificação Frota Atual' = DIVIDE([Frota Atual Elétricos], [Frota Atual Motorizados], 0)
+		formatString: 0.00%
+		displayFolder: 05. Frota Total Atual
+		lineageTag: 39840483-3055-4b74-bd48-56b8d3d42f42
+
+	/// Veículos fabricados em 2026 dentro da frota total atual
+	measure 'Frota Atual 2026' =
+			CALCULATE(
+			    [Frota Atual Total],
+			    'Frota Total Atual'[Ano Fabricação Veículo CRV] = "2026"
+			)
+		formatString: #,##0
+		displayFolder: 05. Frota Total Atual
+		lineageTag: 69b0bb08-13ab-435a-95a1-1357072a9acd
+
+	/// Participação da safra 2026 sobre a frota total do país
+	measure '% Safra 2026 na Frota Atual' = DIVIDE([Frota Atual 2026], [Frota Atual Total], 0)
+		formatString: 0.00%
+		displayFolder: 05. Frota Total Atual
+		lineageTag: 92eb1b62-6a4a-4177-a10c-f92dbd819579
+
+	/// Modo de exibição selecionado (Valores Acumulados Ano ou Valores Mensais)
+	measure Modo_Exibicao_Ativo = SELECTEDVALUE('Modo Exibição'[Modo], "Valores Acumulados Ano")
+		displayFolder: 01. Totais & Base
+		lineageTag: 3a7b8c9d-1e2f-4a5b-8c9d-0e1f2a3b4c5d
+
+	/// Soma bruta de emplacamentos na tabela Base_Fenabrave no contexto de filtro atual
+	measure 'Emplacamentos Base' = SUM('Base_Fenabrave'[Emplacamentos])
+		formatString: #,##0
+		displayFolder: Emplacamentos
+		lineageTag: ec5b1813-17db-494e-9ca0-b7c2302fa12a
+
+	/// Total de emplacamentos no mês de referência ativo (ou mês em escopo)
+	measure 'Emplacamentos Mensais' =
+			VAR AnoAlvo =
+			    IF(
+			        ISINSCOPE('Base_Fenabrave'[Ano])
+			            || ISINSCOPE('Base_Fenabrave'[Data Referência])
+			            || ISINSCOPE('Base_Fenabrave'[Período]),
+			        MAX('Base_Fenabrave'[Ano]),
+			        CALCULATE(
+			            MAX('Base_Fenabrave'[Ano]),
+			            ALLSELECTED('Base_Fenabrave')
+			        )
+			    )
+			VAR MesAlvo =
+			    IF(
+			        ISINSCOPE('Base_Fenabrave'[Mês])
+			            || ISINSCOPE('Base_Fenabrave'[Mês Num])
+			            || ISINSCOPE('Base_Fenabrave'[Data Referência])
+			            || ISINSCOPE('Base_Fenabrave'[Período]),
+			        MAX('Base_Fenabrave'[Mês Num]),
+			        CALCULATE(
+			            MAX('Base_Fenabrave'[Mês Num]),
+			            ALLSELECTED('Base_Fenabrave'),
+			            'Base_Fenabrave'[Ano] = AnoAlvo
+			        )
+			    )
+			RETURN
+			CALCULATE(
+			    SUM('Base_Fenabrave'[Emplacamentos]),
+			    KEEPFILTERS('Base_Fenabrave'[Ano] = AnoAlvo),
+			    KEEPFILTERS('Base_Fenabrave'[Mês Num] = MesAlvo)
+			)
+		formatString: #,##0
+		displayFolder: Emplacamentos
+		lineageTag: 2d3f2b0e-f837-4b2d-839b-e9896b62d8b5
+
+	/// Total acumulado de emplacamentos no ano (YTD) até o mês ativo
+	measure 'Emplacamentos Acumulados Ano' =
+			VAR AnoAlvo =
+			    IF(
+			        ISINSCOPE('Base_Fenabrave'[Ano])
+			            || ISINSCOPE('Base_Fenabrave'[Data Referência])
+			            || ISINSCOPE('Base_Fenabrave'[Período]),
+			        MAX('Base_Fenabrave'[Ano]),
+			        CALCULATE(
+			            MAX('Base_Fenabrave'[Ano]),
+			            ALLSELECTED('Base_Fenabrave')
+			        )
+			    )
+			VAR MesAlvo =
+			    IF(
+			        ISINSCOPE('Base_Fenabrave'[Mês])
+			            || ISINSCOPE('Base_Fenabrave'[Mês Num])
+			            || ISINSCOPE('Base_Fenabrave'[Data Referência])
+			            || ISINSCOPE('Base_Fenabrave'[Período]),
+			        MAX('Base_Fenabrave'[Mês Num]),
+			        CALCULATE(
+			            MAX('Base_Fenabrave'[Mês Num]),
+			            ALLSELECTED('Base_Fenabrave'),
+			            'Base_Fenabrave'[Ano] = AnoAlvo
+			        )
+			    )
+			RETURN
+			IF(
+			    ISBLANK([Emplacamentos Mensais]),
+			    BLANK(),
+			    CALCULATE(
+			        SUM('Base_Fenabrave'[Emplacamentos]),
+			        REMOVEFILTERS('Base_Fenabrave'[Mês], 'Base_Fenabrave'[Mês Num], 'Base_Fenabrave'[Data Referência], 'Base_Fenabrave'[Período]),
+			        KEEPFILTERS('Base_Fenabrave'[Ano] = AnoAlvo),
+			        'Base_Fenabrave'[Mês Num] <= MesAlvo
+			    )
+			)
+		formatString: #,##0
+		displayFolder: Emplacamentos
+		lineageTag: a7cb50ef-3f39-4048-a0c8-1f53a27fef2b
+
+	/// Total de emplacamentos respeitando o Modo de Exibição (Valores Mensais ou Valores Acumulados Ano)
+	measure 'Total Emplacamentos' =
+			VAR Modo = SELECTEDVALUE('Modo Exibição'[Modo], "Valores Mensais")
+			RETURN
+			IF(
+			    Modo = "Valores Acumulados Ano",
+			    [Emplacamentos Acumulados Ano],
+			    [Emplacamentos Mensais]
+			)
+		formatString: #,##0
+		displayFolder: Emplacamentos
+		lineageTag: 88a52521-81d7-477d-a6e7-1d8ddf85ded9
+
+	/// Variação absoluta de emplacamentos no mês ativo em relação ao mês imediatamente anterior
+	measure 'Variacao Mensal Emplacamentos' =
+			VAR AnoAlvo =
+			    IF(
+			        ISINSCOPE('Base_Fenabrave'[Ano])
+			            || ISINSCOPE('Base_Fenabrave'[Data Referência])
+			            || ISINSCOPE('Base_Fenabrave'[Período]),
+			        MAX('Base_Fenabrave'[Ano]),
+			        CALCULATE(
+			            MAX('Base_Fenabrave'[Ano]),
+			            ALLSELECTED('Base_Fenabrave')
+			        )
+			    )
+			VAR MesAlvo =
+			    IF(
+			        ISINSCOPE('Base_Fenabrave'[Mês])
+			            || ISINSCOPE('Base_Fenabrave'[Mês Num])
+			            || ISINSCOPE('Base_Fenabrave'[Data Referência])
+			            || ISINSCOPE('Base_Fenabrave'[Período]),
+			        MAX('Base_Fenabrave'[Mês Num]),
+			        CALCULATE(
+			            MAX('Base_Fenabrave'[Mês Num]),
+			            ALLSELECTED('Base_Fenabrave'),
+			            'Base_Fenabrave'[Ano] = AnoAlvo
+			        )
+			    )
+			VAR QtdAtual = [Emplacamentos Mensais]
+			VAR QtdAnterior =
+			    IF(
+			        MesAlvo > 1,
+			        CALCULATE(
+			            SUM('Base_Fenabrave'[Emplacamentos]),
+			            REMOVEFILTERS('Base_Fenabrave'[Mês], 'Base_Fenabrave'[Mês Num], 'Base_Fenabrave'[Data Referência], 'Base_Fenabrave'[Período]),
+			            KEEPFILTERS('Base_Fenabrave'[Ano] = AnoAlvo),
+			            'Base_Fenabrave'[Mês Num] = MesAlvo - 1
+			        ),
+			        BLANK()
+			    )
+			RETURN
+			IF(ISBLANK(QtdAtual) || ISBLANK(QtdAnterior), BLANK(), QtdAtual - QtdAnterior)
+		formatString: +#,##0;-#,##0;0
+		displayFolder: Emplacamentos
+		lineageTag: 57f916af-1143-4070-b19c-4ac1d2194368
+
+	/// Variação percentual de emplacamentos em relação ao mês imediatamente anterior
+	measure 'Variacao % Mensal Emplacamentos' =
+			VAR VarAbs = [Variacao Mensal Emplacamentos]
+			VAR QtdAtual = [Emplacamentos Mensais]
+			VAR QtdAnterior = QtdAtual - VarAbs
+			RETURN
+			IF(ISBLANK(VarAbs), BLANK(), DIVIDE(VarAbs, QtdAnterior, BLANK()))
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Emplacamentos
+		lineageTag: 71b2fa54-f42e-473e-a819-865c18969860
+
+	/// Mês e ano de referência ativo nos emplacamentos (ex: Nov/26)
+	measure 'Mes Referencia Emplacamentos' =
+			IF(
+			    ISBLANK([Total Emplacamentos]),
+			    BLANK(),
+			    VAR AnoAlvo =
+			        CALCULATE(
+			            MAX('Base_Fenabrave'[Ano]),
+			            ALLSELECTED('Base_Fenabrave')
+			        )
+			    VAR MaxMes =
+			        CALCULATE(
+			            MAX('Base_Fenabrave'[Mês Num]),
+			            ALLSELECTED('Base_Fenabrave'),
+			            'Base_Fenabrave'[Ano] = AnoAlvo
+			        )
+			    VAR NomeMes =
+			        CALCULATE(
+			            MAX('Base_Fenabrave'[Mês]),
+			            ALLSELECTED('Base_Fenabrave'),
+			            'Base_Fenabrave'[Ano] = AnoAlvo,
+			            'Base_Fenabrave'[Mês Num] = MaxMes
+			        )
+			    RETURN
+			    NomeMes & "/" & RIGHT(FORMAT(AnoAlvo, "0000"), 2)
+			)
+		displayFolder: Emplacamentos
+		lineageTag: 1f79f72b-6209-441e-af31-ad9027ea5bef
+
+	/// Emplacamentos de Automóveis (Carros)
+	measure 'Emplacamentos Carros' =
+			IF(
+			    ISBLANK([Total Emplacamentos]),
+			    BLANK(),
+			    COALESCE(
+			        CALCULATE(
+			            [Total Emplacamentos],
+			            KEEPFILTERS('Base_Fenabrave'[Tipo Veiculos] = "AUTOMOVEIS")
+			        ),
+			        0
+			    )
+			)
+		formatString: #,##0
+		displayFolder: Emplacamentos
+		lineageTag: 8ca30706-8958-4784-a469-6e6d6bcf3c34
+
+	/// Participação percentual de Carros sobre o total de emplacamentos
+	measure '% Carros Emplacamentos' = DIVIDE([Emplacamentos Carros], [Total Emplacamentos], 0)
+		formatString: 0.0%
+		displayFolder: Emplacamentos
+		lineageTag: 284fa1b5-5339-47df-9385-62c99a215aed
+
+	/// Emplacamentos de Motocicletas (Motos)
+	measure 'Emplacamentos Motocicletas' =
+			IF(
+			    ISBLANK([Total Emplacamentos]),
+			    BLANK(),
+			    COALESCE(
+			        CALCULATE(
+			            [Total Emplacamentos],
+			            KEEPFILTERS('Base_Fenabrave'[Tipo Veiculos] = "MOTOS")
+			        ),
+			        0
+			    )
+			)
+		formatString: #,##0
+		displayFolder: Emplacamentos
+		lineageTag: 5b2dd9a8-1271-46a4-ba98-bc6de09df098
+
+	/// Participação percentual de Motocicletas sobre o total de emplacamentos
+	measure '% Motocicletas Emplacamentos' = DIVIDE([Emplacamentos Motocicletas], [Total Emplacamentos], 0)
+		formatString: 0.0%
+		displayFolder: Emplacamentos
+		lineageTag: 5392ae5e-6793-4e57-8d85-e538ba6c9b1d
+
+	/// Emplacamentos de Comerciais Leves
+	measure 'Emplacamentos Comercial Leve' =
+			IF(
+			    ISBLANK([Total Emplacamentos]),
+			    BLANK(),
+			    COALESCE(
+			        CALCULATE(
+			            [Total Emplacamentos],
+			            KEEPFILTERS('Base_Fenabrave'[Tipo Veiculos] = "COMERCIAIS LEVES")
+			        ),
+			        0
+			    )
+			)
+		formatString: #,##0
+		displayFolder: Emplacamentos
+		lineageTag: df142c8b-2d54-4ff0-880c-ddeb941f52cc
+
+	/// Participação percentual de Comerciais Leves sobre o total de emplacamentos
+	measure '% Comercial Leve Emplacamentos' = DIVIDE([Emplacamentos Comercial Leve], [Total Emplacamentos], 0)
+		formatString: 0.0%
+		displayFolder: Emplacamentos
+		lineageTag: 48fcf562-69ff-4b4e-9ce1-73f76bb4c1fb
+
+	/// Emplacamentos de Caminhões
+	measure 'Emplacamentos Caminhões' =
+			IF(
+			    ISBLANK([Total Emplacamentos]),
+			    BLANK(),
+			    COALESCE(
+			        CALCULATE(
+			            [Total Emplacamentos],
+			            KEEPFILTERS('Base_Fenabrave'[Tipo Veiculos] = "CAMINHÕES")
+			        ),
+			        0
+			    )
+			)
+		formatString: #,##0
+		displayFolder: Emplacamentos
+		lineageTag: 48063383-0f7d-4508-99f0-bdc2e281997e
+
+	/// Participação percentual de Caminhões sobre o total de emplacamentos
+	measure '% Caminhões Emplacamentos' = DIVIDE([Emplacamentos Caminhões], [Total Emplacamentos], 0)
+		formatString: 0.0%
+		displayFolder: Emplacamentos
+		lineageTag: 68f953bf-7a0e-4a37-ad81-fb34ab3ebbce
+
+	/// Emplacamentos de Ônibus
+	measure 'Emplacamentos Ônibus' =
+			IF(
+			    ISBLANK([Total Emplacamentos]),
+			    BLANK(),
+			    COALESCE(
+			        CALCULATE(
+			            [Total Emplacamentos],
+			            KEEPFILTERS('Base_Fenabrave'[Tipo Veiculos] = "ONIBUS")
+			        ),
+			        0
+			    )
+			)
+		formatString: #,##0
+		displayFolder: Emplacamentos
+		lineageTag: 94bc5717-d33a-4be3-a945-a3fb6bbcb87d
+
+	/// Participação percentual de Ônibus sobre o total de emplacamentos
+	measure '% Ônibus Emplacamentos' = DIVIDE([Emplacamentos Ônibus], [Total Emplacamentos], 0)
+		formatString: 0.0%
+		displayFolder: Emplacamentos
+		lineageTag: d7c78647-5c03-40f4-9022-97fa2c1676e2
+
+	/// Emplacamentos dos demais tipos (Outros e Implementos Rodoviários)
+	measure 'Emplacamentos Outros' =
+			IF(
+			    ISBLANK([Total Emplacamentos]),
+			    BLANK(),
+			    COALESCE(
+			        CALCULATE(
+			            [Total Emplacamentos],
+			            KEEPFILTERS(NOT('Base_Fenabrave'[Tipo Veiculos] IN {"AUTOMOVEIS", "MOTOS", "COMERCIAIS LEVES", "CAMINHÕES", "ONIBUS"}))
+			        ),
+			        0
+			    )
+			)
+		formatString: #,##0
+		displayFolder: Emplacamentos
+		lineageTag: 6b60977f-56cc-47db-9fe2-278c3b28df2e
+
+	/// Participação percentual de Outros (incl. Implementos Rodoviários) sobre o total de emplacamentos
+	measure '% Outros Emplacamentos' = DIVIDE([Emplacamentos Outros], [Total Emplacamentos], 0)
+		formatString: 0.0%
+		displayFolder: Emplacamentos
+		lineageTag: f91f7038-8f63-4d75-8cb4-d3316b87228d
+
+	/// Emplacamentos realizados no canal Varejo
+	measure 'Emplacamentos Varejo' =
+			CALCULATE(
+			    [Total Emplacamentos],
+			    KEEPFILTERS('Base_Fenabrave'[Canal] = "Varejo")
+			)
+		formatString: #,##0
+		displayFolder: Emplacamentos
+		lineageTag: 9281f005-41d0-4831-ae33-d35d73fed096
+
+	/// Emplacamentos realizados no canal Venda Direta
+	measure 'Emplacamentos Venda Direta' =
+			CALCULATE(
+			    [Total Emplacamentos],
+			    KEEPFILTERS('Base_Fenabrave'[Canal] = "Venda Direta")
+			)
+		formatString: #,##0
+		displayFolder: Emplacamentos
+		lineageTag: 7c43bfcb-1e2d-4fa2-96af-ccb864775ed2
+
+	/// Emplacamentos sem abertura de canal (Canal = Total na Fenabrave)
+	measure 'Emplacamentos Demais Canais' =
+			CALCULATE(
+			    [Total Emplacamentos],
+			    KEEPFILTERS('Base_Fenabrave'[Canal] = "Total")
+			)
+		formatString: #,##0
+		displayFolder: Emplacamentos
+		lineageTag: 316a82b9-fb06-47a0-8be4-60b471fd8137
+
+	/// Participação percentual do canal/classificação sobre o total de emplacamentos
+	measure '% Canal Emplacamentos' =
+			DIVIDE(
+			    [Total Emplacamentos],
+			    CALCULATE([Total Emplacamentos], ALLSELECTED('Base_Fenabrave'[Canal])),
+			    0
+			)
+		formatString: 0.0%
+		displayFolder: Emplacamentos
+		lineageTag: a0e1d162-5cb1-4e28-bff7-d98dd4b68fc2
+
+	/// Total de emplacamentos elétricos e híbridos (Elétrico, Híbrido, Híbrido Plug-in)
+	measure 'Emplacamentos Elétricos' =
+			CALCULATE(
+			    [Total Emplacamentos],
+			    KEEPFILTERS('Base_Fenabrave'[Grupo Combustivel] = "Elétricos")
+			)
+		formatString: #,##0
+		displayFolder: Emplacamentos
+		lineageTag: 6b382c6c-7d24-477b-a61b-321bec14008f
+
+	/// Total de emplacamentos 100% elétricos (BEV)
+	measure 'Emplacamentos Elétricos Puros' =
+			CALCULATE(
+			    [Total Emplacamentos],
+			    KEEPFILTERS('Base_Fenabrave'[Tipo Combustivel] = "Elétrico")
+			)
+		formatString: #,##0
+		displayFolder: Emplacamentos
+		lineageTag: 71d15809-5f66-4715-a27d-b0b86f90c900
+
+	/// Total de emplacamentos híbridos (Híbrido + Híbrido Plug-in)
+	measure 'Emplacamentos Híbridos' =
+			CALCULATE(
+			    [Total Emplacamentos],
+			    KEEPFILTERS('Base_Fenabrave'[Tipo Combustivel] IN {"Híbrido", "Híbrido Plug-in"})
+			)
+		formatString: #,##0
+		displayFolder: Emplacamentos
+		lineageTag: 89a3d477-f046-49b5-9690-dc367204aae2
+
+	/// Total de emplacamentos a combustão (Flex, Gasolina, Diesel)
+	measure 'Emplacamentos Combustão' =
+			CALCULATE(
+			    [Total Emplacamentos],
+			    KEEPFILTERS('Base_Fenabrave'[Grupo Combustivel] = "Combustão")
+			)
+		formatString: #,##0
+		displayFolder: Emplacamentos
+		lineageTag: e0fc5dd4-ca91-4872-b438-fc5bb261ec3d
+
+	/// Total de emplacamentos motorizados (Elétricos + Combustão)
+	measure 'Emplacamentos Motorizados' = [Emplacamentos Elétricos] + [Emplacamentos Combustão]
+		formatString: #,##0
+		displayFolder: Emplacamentos
+		lineageTag: c7f60a38-bfe2-496f-bc03-20433911e8e5
+
+	/// Emplacamentos sem informação de combustível / sem motorização (Outros)
+	measure 'Emplacamentos Sem Info Combustível' =
+			CALCULATE(
+			    [Total Emplacamentos],
+			    KEEPFILTERS('Base_Fenabrave'[Grupo Combustivel] = "Outros")
+			)
+		formatString: #,##0
+		displayFolder: Emplacamentos
+		lineageTag: f6371bc7-f056-4398-ad04-946900c0d14c
+
+	/// Percentual de veículos elétricos e híbridos sobre o total de motorizados nos emplacamentos
+	measure '% Eletrificação Emplacamentos' = DIVIDE([Emplacamentos Elétricos], [Emplacamentos Motorizados], 0)
+		formatString: 0.0%
+		displayFolder: Emplacamentos
+		lineageTag: 84cab661-6598-47b7-bf0e-ce86ce5d062a
+
+	/// Percentual de veículos a combustão sobre o total de motorizados nos emplacamentos
+	measure '% Combustão Emplacamentos' = DIVIDE([Emplacamentos Combustão], [Emplacamentos Motorizados], 0)
+		formatString: 0.0%
+		displayFolder: Emplacamentos
+		lineageTag: 743d3aa0-a175-4096-b311-26d0c6937ad6
+
+	/// Participação percentual de cada tipo de combustível sobre o total de emplacamentos
+	measure '% Combustível Emplacamentos' =
+			DIVIDE(
+			    [Total Emplacamentos],
+			    CALCULATE([Total Emplacamentos], ALLSELECTED('Base_Fenabrave'[Tipo Combustivel], 'Base_Fenabrave'[Grupo Combustivel])),
+			    0
+			)
+		formatString: 0.0%
+		displayFolder: Emplacamentos
+		lineageTag: 9d9f38d4-7dbd-4e78-9f67-7b27f57a2498
+
+	/// Idade média exata da frota ponderada ano a ano (2026 - Ano de Fabricação, exclui Sem Informações)
+	measure 'Idade Média Frota Atual' =
+			VAR _Tabela =
+			    VALUES('Frota Total Atual'[Ano Fabricação Veículo CRV])
+			VAR _ComAno =
+			    ADDCOLUMNS(
+			        _Tabela,
+			        "@Qtd", [Frota Atual Total],
+			        "@AnoNum",
+			            VAR _Txt = TRIM('Frota Total Atual'[Ano Fabricação Veículo CRV])
+			            RETURN
+			                IF(
+			                    LEN(_Txt) = 4 && NOT ISERROR(VALUE(_Txt)),
+			                    VALUE(_Txt),
+			                    BLANK()
+			                )
+			    )
+			VAR _Valid =
+			    FILTER(
+			        _ComAno,
+			        NOT ISBLANK([@AnoNum]) && [@AnoNum] >= 1850 && [@AnoNum] <= 2026 && [@Qtd] > 0
+			    )
+			VAR _SomaPesos = SUMX(_Valid, (2026 - [@AnoNum]) * [@Qtd])
+			VAR _TotalConsiderado = SUMX(_Valid, [@Qtd])
+			RETURN
+			    DIVIDE(_SomaPesos, _TotalConsiderado)
+		formatString: #,##0.0 "anos"
+		lineageTag: dc244aa9-2961-4b65-b18a-646b2ce82256
+
+	column Value
+		isHidden
+		lineageTag: 11fa9ee0-0776-4427-9ee2-99d09535b21d
+		isNameInferred
+		sourceColumn: [Value]
+
+	partition Medidas = calculated
+		mode: import
+		source = { BLANK() }
+

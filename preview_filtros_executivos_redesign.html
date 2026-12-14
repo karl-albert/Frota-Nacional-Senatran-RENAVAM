@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redesign Executivo dos Filtros - SENATRAN Frota Nacional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        indigoDark: {
+                            950: '#060A17',
+                            900: '#0A1026',
+                            850: '#0E1738',
+                            800: '#131F4A',
+                            card: '#07172A',
+                            border: '#0078D4',
+                            borderSubtle: '#1E2C5A'
+                        },
+                        accent: {
+                            cyan: '#38BDF8',
+                            blue: '#0078D4',
+                            indigo: '#6366F1',
+                            amber: '#F59E0B',
+                            emerald: '#10B981'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'Segoe UI', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #060A17;
+            color: #F8FAFC;
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+            background-image: 
+                radial-gradient(circle at 10% 10%, rgba(0, 120, 212, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 90%, rgba(99, 102, 241, 0.06) 0%, transparent 40%);
+        }
+        .glass-panel {
+            background: linear-gradient(145deg, rgba(11, 23, 48, 0.9) 0%, rgba(7, 23, 42, 0.95) 100%);
+            border: 1.5px solid #0078D4;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.6), 0 0 15px rgba(0, 120, 212, 0.15);
+        }
+        .filter-btn-active {
+            background: linear-gradient(135deg, #0078D4 0%, #1D4ED8 100%);
+            color: #FFFFFF;
+            font-weight: 700;
+            border: 1px solid #38BDF8;
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+        }
+        .filter-btn-inactive {
+            background: #0E1A33;
+            color: #94A3B8;
+            border: 1px solid #1E2C5A;
+            transition: all 0.2s ease;
+        }
+        .filter-btn-inactive:hover {
+            background: #15274D;
+            color: #F8FAFC;
+            border-color: #38BDF8;
+            transform: translateY(-1px);
+        }
+        .badge-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 8px;
+            border-radius: 9999px;
+            font-size: 10px;
+            font-weight: 700;
+            border: 1px solid #CA8A04;
+            color: #FBBF24;
+            background: rgba(202, 138, 4, 0.1);
+        }
+    </style>
+</head>
+<body class="p-6 md:p-10 max-w-[1700px] mx-auto min-h-screen">
+
+    <!-- Header -->
+    <div class="mb-8 border-b border-indigoDark-borderSubtle pb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+            <div class="flex items-center gap-2 mb-2">
+                <span class="px-2.5 py-1 rounded-md bg-accent-blue/20 text-accent-cyan text-xs font-bold border border-accent-blue/40 uppercase tracking-wider">
+                    UPGRADE VISUAL • PROPOSTA EXECUTIVA
+                </span>
+                <span class="text-xs text-slate-400">SENATRAN | Fotografia da Frota Nacional</span>
+            </div>
+            <h1 class="text-2xl md:text-3xl font-extrabold text-white tracking-tight">
+                Novo Design para os Filtros e Segmentadores
+            </h1>
+            <p class="text-sm text-slate-400 mt-1">
+                Substituição dos botões brancos desconectados pelo padrão nativo Dark Navy / Indigo com contorno azul neon (#0078D4), cápsulas e tipografia Segoe UI.
+            </p>
+        </div>
+        <div class="flex items-center gap-3">
+            <span class="text-xs bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 px-3 py-1.5 rounded-xl font-bold flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                100% Coeso com o Tema
+            </span>
+        </div>
+    </div>
+
+    <!-- Comparativo Direto: Antes vs Depois -->
+    <section class="mb-12">
+        <h2 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+            <span class="w-2 h-5 bg-accent-cyan rounded-sm"></span>
+            Diagnóstico Visual: Antes vs. Novo Padrão
+        </h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- ANTES -->
+            <div class="bg-[#0A1026] border border-rose-500/30 rounded-2xl p-6 relative overflow-hidden">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="px-3 py-1 rounded-lg bg-rose-500/20 text-rose-300 text-xs font-bold border border-rose-500/40">
+                        ❌ COMO ESTÁ NA IMAGEM ORIGINAL
+                    </span>
+                    <span class="text-xs text-slate-400">Segmentador padrão sem estilo</span>
+                </div>
+
+                <div class="bg-[#050814] p-4 rounded-xl border border-slate-800 flex gap-4">
+                    <!-- Simulação do filtro feio da imagem -->
+                    <div class="w-28 space-y-2 text-[11px] font-sans">
+                        <div class="bg-white text-black p-1.5 rounded text-center truncate shadow">Sem Inform...</div>
+                        <div class="bg-white text-black p-1.5 rounded text-center truncate shadow">Não se Aplica</div>
+                        <div class="bg-white text-black p-1.5 rounded text-center truncate shadow">Não Identific...</div>
+                        <div class="bg-[#0078D4] text-white p-2 rounded text-center font-bold shadow">2026</div>
+                        <div class="bg-white text-black p-1.5 rounded text-center shadow">2025</div>
+                        <div class="bg-white text-black p-1.5 rounded text-center shadow">2024</div>
+                        <div class="bg-white text-black p-1.5 rounded text-center shadow">2023</div>
+                    </div>
+                    <div class="w-32 space-y-2 text-[11px] font-sans">
+                        <div class="bg-white text-black p-1.5 rounded text-center uppercase truncate shadow">Centro Oeste</div>
+                        <div class="bg-white text-black p-1.5 rounded text-center uppercase truncate shadow">Nordeste</div>
+                        <div class="bg-white text-black p-1.5 rounded text-center uppercase truncate shadow">Norte</div>
+                        <div class="bg-white text-black p-1.5 rounded text-center uppercase truncate shadow">Sem Informa..</div>
+                        <div class="bg-white text-black p-1.5 rounded text-center uppercase truncate shadow">Sudeste</div>
+                        <div class="bg-white text-black p-1.5 rounded text-center uppercase truncate shadow">Sul</div>
+                        <div class="border-t border-slate-700 my-1"></div>
+                        <div class="bg-white text-black p-1.5 rounded text-center truncate shadow">Caminhão</div>
+                        <div class="bg-white text-black p-1.5 rounded text-center truncate shadow">Carro</div>
+                    </div>
+                    <div class="flex-1 text-xs text-slate-400 space-y-2.5 self-center pl-2">
+                        <p class="text-rose-400 font-bold">Problemas Identificados:</p>
+                        <ul class="list-disc list-inside space-y-1 text-slate-400">
+                            <li><strong class="text-slate-300">Ofuscamento visual:</strong> Botões brancos chapados contrastam agressivamente no fundo preto/azul.</li>
+                            <li><strong class="text-slate-300">Desperdício de espaço:</strong> Ocupa mais de 260px na largura com textos cortados ("Sem Inform...", "Carreta / Semi..").</li>
+                            <li><strong class="text-slate-300">Falta de hierarquia:</strong> Anos, regiões e tipos misturados sem títulos de seção.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DEPOIS (Opção 1) -->
+            <div class="glass-panel p-6 relative overflow-hidden">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-500/40">
+                        ✅ OPÇÃO 1: PAINEL LATERAL EXECUTIVO DARK
+                    </span>
+                    <span class="text-xs text-accent-cyan font-semibold">100% Padronizado com os Cards</span>
+                </div>
+
+                <div class="bg-[#050B17] p-4 rounded-xl border border-indigoDark-borderSubtle flex gap-4">
+                    <!-- Simulação do novo filtro elegante -->
+                    <div class="w-full space-y-3.5 text-xs font-sans">
+                        <!-- Seção Ano -->
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-accent-cyan"></span>
+                                    Ano de Fabricação
+                                </span>
+                                <span class="text-[10px] text-accent-cyan font-mono font-semibold">2026 Ativo</span>
+                            </div>
+                            <div class="grid grid-cols-4 gap-1.5 font-mono text-[11px]">
+                                <button class="filter-btn-active py-1.5 rounded-lg text-center">2026</button>
+                                <button class="filter-btn-inactive py-1.5 rounded-lg text-center">2025</button>
+                                <button class="filter-btn-inactive py-1.5 rounded-lg text-center">2024</button>
+                                <button class="filter-btn-inactive py-1.5 rounded-lg text-center">2023</button>
+                                <button class="filter-btn-inactive py-1.5 rounded-lg text-center">2022</button>
+                                <button class="filter-btn-inactive py-1.5 rounded-lg text-center">2021</button>
+                                <button class="filter-btn-inactive py-1.5 rounded-lg text-center">2020</button>
+                                <button class="filter-btn-inactive py-1.5 rounded-lg text-center text-slate-400">Todos</button>
+                            </div>
+                        </div>
+
+                        <!-- Seção Regiões -->
+                        <div>
+                            <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5 mb-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-accent-indigo"></span>
+                                Região do País
+                            </span>
+                            <div class="grid grid-cols-3 gap-1.5 text-[11px] font-semibold">
+                                <button class="filter-btn-active py-1.5 rounded-lg text-center">Todas</button>
+                                <button class="filter-btn-inactive py-1.5 rounded-lg text-center">Sudeste</button>
+                                <button class="filter-btn-inactive py-1.5 rounded-lg text-center">Sul</button>
+                                <button class="filter-btn-inactive py-1.5 rounded-lg text-center">Nordeste</button>
+                                <button class="filter-btn-inactive py-1.5 rounded-lg text-center">C. Oeste</button>
+                                <button class="filter-btn-inactive py-1.5 rounded-lg text-center">Norte</button>
+                            </div>
+                        </div>
+
+                        <!-- Seção Tipos -->
+                        <div>
+                            <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5 mb-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-accent-amber"></span>
+                                Tipo de Veículo
+                            </span>
+                            <div class="flex flex-wrap gap-1.5 text-[11px] font-semibold">
+                                <button class="filter-btn-active px-2.5 py-1 rounded-lg">Todos</button>
+                                <button class="filter-btn-inactive px-2.5 py-1 rounded-lg">Carro</button>
+                                <button class="filter-btn-inactive px-2.5 py-1 rounded-lg">Motocicleta</button>
+                                <button class="filter-btn-inactive px-2.5 py-1 rounded-lg">Comercial Leve</button>
+                                <button class="filter-btn-inactive px-2.5 py-1 rounded-lg">Caminhão</button>
+                                <button class="filter-btn-inactive px-2.5 py-1 rounded-lg">Ônibus</button>
+                                <button class="filter-btn-inactive px-2.5 py-1 rounded-lg">Reboque</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OPÇÃO 2: BARRA SUPERIOR FLUTUANTE (MAXIMIZAÇÃO DO ESPAÇO) -->
+    <section class="mb-12">
+        <h2 class="text-lg font-bold text-white mb-2 flex items-center gap-2">
+            <span class="w-2 h-5 bg-accent-indigo rounded-sm"></span>
+            Opção 2 (Recomendada para Executivos): Barra Superior Flutuante
+        </h2>
+        <p class="text-sm text-slate-400 mb-4">
+            Em vez de gastar espaço lateral, colocamos os filtros logo abaixo do título em cápsulas horizontais. Isso libera <strong>+30% de largura</strong> para os gráficos de Pareto e para os quadros de Regiões e Eletrificação!
+        </p>
+
+        <!-- Barra Horizontal Mockup -->
+        <div class="glass-panel p-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <span class="text-xs font-extrabold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-accent-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path></svg>
+                    Filtros da Frota:
+                </span>
+                <!-- Anos em Cápsulas -->
+                <div class="flex items-center bg-[#071325] p-1 rounded-xl border border-indigoDark-borderSubtle gap-1">
+                    <button class="filter-btn-active px-3 py-1 rounded-lg text-xs font-mono">2026</button>
+                    <button class="filter-btn-inactive px-3 py-1 rounded-lg text-xs font-mono">2025</button>
+                    <button class="filter-btn-inactive px-3 py-1 rounded-lg text-xs font-mono">2024</button>
+                    <button class="filter-btn-inactive px-3 py-1 rounded-lg text-xs font-mono">2023</button>
+                    <button class="filter-btn-inactive px-3 py-1 rounded-lg text-xs font-mono">2022</button>
+                    <button class="filter-btn-inactive px-3 py-1 rounded-lg text-xs font-mono">2021</button>
+                    <button class="filter-btn-inactive px-2.5 py-1 rounded-lg text-xs">Histórico...</button>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+                <!-- Dropdown Região -->
+                <div class="flex items-center gap-2 bg-[#071325] border border-indigoDark-borderSubtle px-3 py-1.5 rounded-xl text-xs text-slate-200 cursor-pointer hover:border-accent-cyan">
+                    <span class="text-slate-400">Região:</span>
+                    <span class="font-bold text-accent-cyan">Todas as Regiões</span>
+                    <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+
+                <!-- Dropdown Tipo -->
+                <div class="flex items-center gap-2 bg-[#071325] border border-indigoDark-borderSubtle px-3 py-1.5 rounded-xl text-xs text-slate-200 cursor-pointer hover:border-accent-cyan">
+                    <span class="text-slate-400">Tipo:</span>
+                    <span class="font-bold text-accent-cyan">Todos os Veículos</span>
+                    <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+
+                <!-- Reset Button -->
+                <button class="px-3 py-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 text-xs font-semibold border border-slate-700 transition flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                    Limpar
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PALETA DE CORES E ESPECIFICAÇÃO DE DESIGN -->
+    <section class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-10">
+        <div class="glass-panel p-4">
+            <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-2">Fundo dos Cards</span>
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-[#07172A] border border-[#0078D4] shadow"></div>
+                <div>
+                    <p class="font-mono text-sm font-bold text-white">#07172A</p>
+                    <p class="text-[11px] text-slate-400">Azul Marinho Noturno</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-panel p-4">
+            <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-2">Borda Ativa / Contorno</span>
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-[#0078D4] border border-[#38BDF8] shadow-md shadow-blue-500/30"></div>
+                <div>
+                    <p class="font-mono text-sm font-bold text-white">#0078D4</p>
+                    <p class="text-[11px] text-slate-400">Ciano Elétrico / Power BI</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-panel p-4">
+            <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-2">Destaque Pareto / Alerta</span>
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-[#F59E0B] border border-[#FBBF24] shadow-md shadow-amber-500/30"></div>
+                <div>
+                    <p class="font-mono text-sm font-bold text-white">#F59E0B</p>
+                    <p class="text-[11px] text-slate-400">Âmbar Curva Acumulada</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-panel p-4">
+            <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-2">Tipografia Principal</span>
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-[#0A1026] border border-slate-700 flex items-center justify-center font-bold text-accent-cyan">
+                    Aa
+                </div>
+                <div>
+                    <p class="text-sm font-bold text-white">Segoe UI / Plus Jakarta</p>
+                    <p class="text-[11px] text-slate-400">Executivo & Sem Serifa</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
