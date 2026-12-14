@@ -1,0 +1,143 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "Cartão Indicador Executivo - Carros (Estilo Glassmorphism Dark Indigo)",
+  "width": 260,
+  "height": 115,
+  "padding": 6,
+  "autosize": { "type": "fit", "contains": "padding" },
+  "background": "transparent",
+  "signals": [
+    { "name": "cardW", "update": "width" },
+    { "name": "cardH", "update": "height" }
+  ],
+  "data": [
+    {
+      "name": "dataset",
+      "transform": [
+        {
+          "type": "formula",
+          "expr": "toNumber(datum['Total Carros'] != null ? datum['Total Carros'] : (datum['Tipo 2'] == 'Carro' ? datum.Quantidades : (datum.Quantidades != null ? datum.Quantidades : (datum.Qtd_Veiculos != null ? datum.Qtd_Veiculos : 31414547))))",
+          "as": "rawVal"
+        },
+        {
+          "type": "formula",
+          "expr": "datum.rawVal / 1000000",
+          "as": "valMM"
+        },
+        {
+          "type": "formula",
+          "expr": "replace(format(datum.valMM, '.2f'), '.', ',')",
+          "as": "numFormatado"
+        }
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "description": "Sombra Projetada do Cartão",
+      "type": "rect",
+      "encode": {
+        "enter": {
+          "x": { "value": 3 },
+          "y": { "value": 4 },
+          "width": { "signal": "cardW - 6" },
+          "height": { "signal": "cardH - 6" },
+          "cornerRadius": { "value": 16 },
+          "fill": { "value": "rgba(0, 0, 0, 0.45)" }
+        }
+      }
+    },
+    {
+      "description": "Fundo do Cartão com Gradiente Glassmorphism",
+      "type": "rect",
+      "encode": {
+        "enter": {
+          "x": { "value": 0 },
+          "y": { "value": 0 },
+          "width": { "signal": "cardW - 6" },
+          "height": { "signal": "cardH - 6" },
+          "cornerRadius": { "value": 16 },
+          "fill": {
+            "value": {
+              "gradient": "linear",
+              "x1": 0,
+              "y1": 0,
+              "x2": 1,
+              "y2": 1,
+              "stops": [
+                { "offset": 0.0, "color": "#0F1E3D" },
+                { "offset": 0.5, "color": "#162544" },
+                { "offset": 1.0, "color": "#1A2A4A" }
+              ]
+            }
+          },
+          "stroke": { "value": "rgba(91, 155, 213, 0.45)" },
+          "strokeWidth": { "value": 1.2 }
+        }
+      }
+    },
+    {
+      "description": "Brilho Sutil na Borda Superior (Reflexo de Vidro)",
+      "type": "rect",
+      "encode": {
+        "enter": {
+          "x": { "value": 12 },
+          "y": { "value": 1 },
+          "width": { "signal": "cardW - 30" },
+          "height": { "value": 1 },
+          "fill": { "value": "rgba(255, 255, 255, 0.25)" }
+        }
+      }
+    },
+    {
+      "description": "Título Carros",
+      "type": "text",
+      "encode": {
+        "enter": {
+          "x": { "value": 22 },
+          "y": { "value": 32 },
+          "text": { "value": "Carros" },
+          "fill": { "value": "#94A3B8" },
+          "font": { "value": "Plus Jakarta Sans, Segoe UI, sans-serif" },
+          "fontSize": { "value": 14 },
+          "fontWeight": { "value": 600 },
+          "baseline": { "value": "alphabetic" }
+        }
+      }
+    },
+    {
+      "description": "Número Principal Formatado com Vírgula",
+      "type": "text",
+      "from": { "data": "dataset" },
+      "encode": {
+        "enter": {
+          "x": { "value": 22 },
+          "y": { "value": 78 },
+          "text": { "signal": "datum.numFormatado" },
+          "fill": { "value": "#FFFFFF" },
+          "font": { "value": "Plus Jakarta Sans, Segoe UI, sans-serif" },
+          "fontSize": { "value": 36 },
+          "fontWeight": { "value": "bold" },
+          "baseline": { "value": "middle" }
+        }
+      }
+    },
+    {
+      "description": "Unidade MM ao Lado do Número",
+      "type": "text",
+      "from": { "data": "dataset" },
+      "encode": {
+        "enter": {
+          "x": { "signal": "26 + length(datum.numFormatado) * 20" },
+          "y": { "value": 81 },
+          "text": { "value": "MM" },
+          "fill": { "value": "#E2E8F0" },
+          "font": { "value": "Plus Jakarta Sans, Segoe UI, sans-serif" },
+          "fontSize": { "value": 22 },
+          "fontWeight": { "value": 600 },
+          "baseline": { "value": "middle" }
+        }
+      }
+    }
+  ]
+}

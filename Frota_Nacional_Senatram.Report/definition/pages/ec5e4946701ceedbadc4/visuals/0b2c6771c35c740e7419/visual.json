@@ -1,0 +1,375 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "0b2c6771c35c740e7419",
+  "position": {
+    "x": 250,
+    "y": 182,
+    "z": 1000,
+    "height": 317,
+    "width": 466,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Base_Fenabrave"
+                    }
+                  },
+                  "Property": "Tipo Veiculos"
+                }
+              },
+              "queryRef": "Base_Fenabrave.Tipo Veiculos",
+              "nativeQueryRef": "Tipo Veiculos"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Base_Fenabrave"
+                    }
+                  },
+                  "Property": "Grupo Combustivel"
+                }
+              },
+              "queryRef": "Base_Fenabrave.Grupo Combustivel",
+              "nativeQueryRef": "Grupo Combustivel"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Total Emplacamentos"
+                }
+              },
+              "queryRef": "Medidas.Total Emplacamentos",
+              "nativeQueryRef": "Total Emplacamentos"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Mes Referencia Emplacamentos"
+                }
+              },
+              "queryRef": "Medidas.Mes Referencia Emplacamentos",
+              "nativeQueryRef": "Mes Referencia Emplacamentos"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Modo_Exibicao_Ativo"
+                }
+              },
+              "queryRef": "Medidas.Modo_Exibicao_Ativo",
+              "nativeQueryRef": "Modo_Exibicao_Ativo"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Medidas"
+                  }
+                },
+                "Property": "Total Emplacamentos"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v5.json\",\n  \"usermeta\": {\n    \"deneb\": {\n      \"build\": \"\",\n      \"metaVersion\": 1,\n      \"provider\": \"vegaLite\",\n      \"providerVersion\": \"5.20.1\"\n    },\n    \"interactivity\": {\n      \"tooltip\": true,\n      \"contextMenu\": true,\n      \"selection\": false,\n      \"dataPointLimit\": 100\n    },\n    \"information\": {\n      \"name\": \"Emplacamentos Total por Tipo de Veículo\",\n      \"author\": \"UX Redesign\"\n    },\n    \"dataset\": [\n      {\n        \"key\": \"__0__\",\n        \"name\": \"Tipo Veiculos\",\n        \"kind\": \"column\",\n        \"type\": \"text\"\n      },\n      {\n        \"key\": \"__1__\",\n        \"name\": \"Grupo Combustivel\",\n        \"kind\": \"column\",\n        \"type\": \"text\"\n      },\n      {\n        \"key\": \"__2__\",\n        \"name\": \"Total Emplacamentos\",\n        \"kind\": \"measure\",\n        \"type\": \"numeric\"\n      },\n      {\n        \"key\": \"__3__\",\n        \"name\": \"Mes Referencia Emplacamentos\",\n        \"kind\": \"measure\",\n        \"type\": \"text\"\n      },\n      {\n        \"key\": \"__4__\",\n        \"name\": \"Modo_Exibicao_Ativo\",\n        \"kind\": \"measure\",\n        \"type\": \"text\"\n      }\n    ]\n  },\n  \"width\": 420,\n  \"height\": 284,\n  \"padding\": 0,\n  \"background\": \"transparent\",\n  \"view\": {\n    \"fill\": \"transparent\",\n    \"stroke\": null\n  },\n  \"config\": {\n    \"font\": \"Segoe UI, Arial, sans-serif\"\n  },\n  \"layer\": [\n    {\n      \"data\": {\n        \"values\": [\n          {}\n        ]\n      },\n      \"layer\": [\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"text\": \"Emplacamentos Total por Tipo de Veículo\",\n            \"align\": \"left\",\n            \"baseline\": \"top\",\n            \"color\": \"#F8FAFC\",\n            \"fontSize\": 14,\n            \"fontWeight\": \"bold\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 4\n            },\n            \"y\": {\n              \"value\": 2\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"text\": \"CATEGORIA\",\n            \"align\": \"left\",\n            \"baseline\": \"top\",\n            \"color\": \"#7E93AD\",\n            \"fontSize\": 8.5,\n            \"fontWeight\": \"bold\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 4\n            },\n            \"y\": {\n              \"value\": 42\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"text\": \"PROPORÇÃO NOS EMPLAC.\",\n            \"align\": \"left\",\n            \"baseline\": \"top\",\n            \"color\": \"#7E93AD\",\n            \"fontSize\": 8.5,\n            \"fontWeight\": \"bold\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 134\n            },\n            \"y\": {\n              \"value\": 42\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"text\": \"VOLUME • % ELÉTR.\",\n            \"align\": \"right\",\n            \"baseline\": \"top\",\n            \"color\": \"#7E93AD\",\n            \"fontSize\": 8.5,\n            \"fontWeight\": \"bold\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 416\n            },\n            \"y\": {\n              \"value\": 42\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"data\": {\n        \"name\": \"dataset\"\n      },\n      \"transform\": [\n        {\n          \"aggregate\": [\n            {\n              \"op\": \"max\",\n              \"field\": \"Mes Referencia Emplacamentos\",\n              \"as\": \"mes_ref\"\n            },\n            {\n              \"op\": \"max\",\n              \"field\": \"Modo_Exibicao_Ativo\",\n              \"as\": \"modo_ativo\"\n            }\n          ]\n        },\n        {\n          \"calculate\": \"''Volume e % eletrificada por tipo  •  Ref.: '' + (isValid(datum.mes_ref) && datum.mes_ref !== '''' ? datum.mes_ref : ''2026'') + (datum.modo_ativo === ''Valores Mensais'' ? '' (Mensal)'' : '' (Acum. YTD)'')\",\n          \"as\": \"sub_txt\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"top\",\n        \"color\": \"#7E93AD\",\n        \"fontSize\": 10\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 4\n        },\n        \"y\": {\n          \"value\": 21\n        },\n        \"text\": {\n          \"field\": \"sub_txt\",\n          \"type\": \"nominal\"\n        }\n      }\n    },\n    {\n      \"data\": {\n        \"name\": \"dataset\"\n      },\n      \"transform\": [\n        {\n          \"calculate\": \"datum[''Tipo Veiculos''] != null && trim(toString(datum[''Tipo Veiculos''])) !== '''' ? trim(toString(datum[''Tipo Veiculos''])) : ''OUTROS''\",\n          \"as\": \"tipo_nome\"\n        },\n        {\n          \"calculate\": \"datum[''Grupo Combustivel''] != null ? trim(toString(datum[''Grupo Combustivel''])) : ''''\",\n          \"as\": \"grupo\"\n        },\n        {\n          \"calculate\": \"isValid(datum[''Total Emplacamentos'']) ? toNumber(datum[''Total Emplacamentos'']) : 0\",\n          \"as\": \"raw_qtd\"\n        },\n        {\n          \"calculate\": \"datum.grupo === ''Elétricos'' ? datum.raw_qtd : 0\",\n          \"as\": \"ev_part\"\n        },\n        {\n          \"calculate\": \"datum.grupo === ''Combustão'' ? datum.raw_qtd : 0\",\n          \"as\": \"cb_part\"\n        },\n        {\n          \"aggregate\": [\n            {\n              \"op\": \"sum\",\n              \"field\": \"raw_qtd\",\n              \"as\": \"qtd\"\n            },\n            {\n              \"op\": \"sum\",\n              \"field\": \"ev_part\",\n              \"as\": \"ev_qtd\"\n            },\n            {\n              \"op\": \"sum\",\n              \"field\": \"cb_part\",\n              \"as\": \"cb_qtd\"\n            }\n          ],\n          \"groupby\": [\n            \"tipo_nome\"\n          ]\n        },\n        {\n          \"filter\": \"datum.qtd > 0\"\n        },\n        {\n          \"joinaggregate\": [\n            {\n              \"op\": \"sum\",\n              \"field\": \"qtd\",\n              \"as\": \"total_geral\"\n            },\n            {\n              \"op\": \"max\",\n              \"field\": \"qtd\",\n              \"as\": \"max_qtd\"\n            }\n          ]\n        },\n        {\n          \"calculate\": \"datum.ev_qtd + datum.cb_qtd\",\n          \"as\": \"mot_qtd\"\n        },\n        {\n          \"calculate\": \"datum.mot_qtd > 0 ? datum.ev_qtd / datum.mot_qtd : null\",\n          \"as\": \"pct_el\"\n        },\n        {\n          \"calculate\": \"datum.total_geral > 0 ? datum.qtd / datum.total_geral : 0\",\n          \"as\": \"pct_tot\"\n        },\n        {\n          \"calculate\": \"datum.max_qtd > 0 ? 134 + max(3, (datum.qtd / datum.max_qtd) * 144) : 134\",\n          \"as\": \"bar_x2\"\n        },\n        {\n          \"calculate\": \"278\",\n          \"as\": \"track_x2\"\n        },\n        {\n          \"calculate\": \"((datum.qtd) >= 1000000 ? replace(format((datum.qtd) / 1000000, ''.2f''), ''.'', '','') + '' MM'' : ((datum.qtd) >= 1000 ? replace(format((datum.qtd) / 1000, (datum.qtd) >= 10000 ? ''.1f'' : ''.2f''), ''.'', '','') + '' Mil'' : replace(format(round(datum.qtd), '',d''), '','', ''.'') + '' Unid.''))\",\n          \"as\": \"qtd_txt\"\n        },\n        {\n          \"calculate\": \"datum.pct_el == null ? ''—'' : (replace(format(datum.pct_el * 100, ''.2f''), ''.'', '','') + ''% elétr.'')\",\n          \"as\": \"el_txt\"\n        },\n        {\n          \"calculate\": \"datum.qtd_txt + ''  •  '' + datum.el_txt\",\n          \"as\": \"right_txt\"\n        },\n        {\n          \"calculate\": \"replace(format(datum.pct_tot * 100, ''.1f''), ''.'', '','') + ''%''\",\n          \"as\": \"pct_tot_txt\"\n        }\n      ],\n      \"layer\": [\n        {\n          \"mark\": {\n            \"type\": \"rect\",\n            \"height\": 16,\n            \"cornerRadius\": 4,\n            \"color\": \"#132944\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"field\": \"track_x2\",\n              \"type\": \"quantitative\",\n              \"scale\": {\n                \"domain\": [\n                  0,\n                  420\n                ],\n                \"range\": [\n                  0,\n                  420\n                ]\n              },\n              \"axis\": null\n            },\n            \"x2\": {\n              \"datum\": 134\n            },\n            \"y\": {\n              \"field\": \"tipo_nome\",\n              \"type\": \"nominal\",\n              \"sort\": {\n                \"field\": \"qtd\",\n                \"order\": \"descending\"\n              },\n              \"scale\": {\n                \"range\": [\n                  68,\n                  266\n                ]\n              },\n              \"axis\": null\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"rect\",\n            \"height\": 16,\n            \"cornerRadius\": 4,\n            \"color\": \"#38BDF8\",\n            \"tooltip\": true\n          },\n          \"encoding\": {\n            \"x\": {\n              \"field\": \"bar_x2\",\n              \"type\": \"quantitative\",\n              \"scale\": {\n                \"domain\": [\n                  0,\n                  420\n                ],\n                \"range\": [\n                  0,\n                  420\n                ]\n              },\n              \"axis\": null\n            },\n            \"x2\": {\n              \"datum\": 134\n            },\n            \"y\": {\n              \"field\": \"tipo_nome\",\n              \"type\": \"nominal\",\n              \"sort\": {\n                \"field\": \"qtd\",\n                \"order\": \"descending\"\n              },\n              \"scale\": {\n                \"range\": [\n                  68,\n                  266\n                ]\n              },\n              \"axis\": null\n            },\n            \"tooltip\": [\n              {\n                \"field\": \"tipo_nome\",\n                \"type\": \"nominal\",\n                \"title\": \"Categoria\"\n              },\n              {\n                \"field\": \"qtd\",\n                \"type\": \"quantitative\",\n                \"title\": \"Emplacamentos\",\n                \"format\": \",.0f\"\n              },\n              {\n                \"field\": \"pct_tot_txt\",\n                \"type\": \"nominal\",\n                \"title\": \"% do Total\"\n              },\n              {\n                \"field\": \"ev_qtd\",\n                \"type\": \"quantitative\",\n                \"title\": \"Elétricos & Híbridos\",\n                \"format\": \",.0f\"\n              },\n              {\n                \"field\": \"el_txt\",\n                \"type\": \"nominal\",\n                \"title\": \"% Eletrificada\"\n              }\n            ]\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"left\",\n            \"baseline\": \"middle\",\n            \"fontSize\": 9.5,\n            \"fontWeight\": \"bold\",\n            \"color\": \"#F8FAFC\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 4\n            },\n            \"y\": {\n              \"field\": \"tipo_nome\",\n              \"type\": \"nominal\",\n              \"sort\": {\n                \"field\": \"qtd\",\n                \"order\": \"descending\"\n              },\n              \"scale\": {\n                \"range\": [\n                  68,\n                  266\n                ]\n              },\n              \"axis\": null\n            },\n            \"text\": {\n              \"field\": \"tipo_nome\",\n              \"type\": \"nominal\"\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"right\",\n            \"baseline\": \"middle\",\n            \"fontSize\": 9,\n            \"fontWeight\": \"bold\",\n            \"color\": \"#CBD5E1\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 416\n            },\n            \"y\": {\n              \"field\": \"tipo_nome\",\n              \"type\": \"nominal\",\n              \"sort\": {\n                \"field\": \"qtd\",\n                \"order\": \"descending\"\n              },\n              \"scale\": {\n                \"range\": [\n                  68,\n                  266\n                ]\n              },\n              \"axis\": null\n            },\n            \"text\": {\n              \"field\": \"right_txt\",\n              \"type\": \"nominal\"\n            }\n          }\n        }\n      ]\n    }\n  ]\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenuSelector": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectionMaxDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            },
+            "selectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'simple'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.3'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "295D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "440D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "editor": [
+        {
+          "properties": {
+            "theme": {
+              "expr": {
+                "Literal": {
+                  "Value": "'light'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0B1B30'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1A3354'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "10L"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

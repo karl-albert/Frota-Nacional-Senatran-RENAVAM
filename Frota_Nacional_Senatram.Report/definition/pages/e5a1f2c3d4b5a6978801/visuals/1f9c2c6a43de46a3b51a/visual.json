@@ -1,0 +1,385 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "1f9c2c6a43de46a3b51a",
+  "position": {
+    "x": 250,
+    "y": 511,
+    "z": 3000,
+    "height": 317,
+    "width": 622,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Frota Atual Combustão"
+                }
+              },
+              "queryRef": "Medidas.Frota Atual Combustão",
+              "nativeQueryRef": "Frota Atual Combustão"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Frota Atual Elétricos"
+                }
+              },
+              "queryRef": "Medidas.Frota Atual Elétricos",
+              "nativeQueryRef": "Frota Atual Elétricos"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Frota Atual Sem Motor ou Indefinido"
+                }
+              },
+              "queryRef": "Medidas.Frota Atual Sem Motor ou Indefinido",
+              "nativeQueryRef": "Frota Atual Sem Motor ou Indefinido"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Qtd Combustão"
+                }
+              },
+              "queryRef": "Medidas.Qtd Combustão",
+              "nativeQueryRef": "Qtd Combustão"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Qtd Elétricos"
+                }
+              },
+              "queryRef": "Medidas.Qtd Elétricos",
+              "nativeQueryRef": "Qtd Elétricos"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Qtd Sem Motor ou Indefinido"
+                }
+              },
+              "queryRef": "Medidas.Qtd Sem Motor ou Indefinido",
+              "nativeQueryRef": "Qtd Sem Motor ou Indefinido"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Modo_Exibicao_Ativo"
+                }
+              },
+              "queryRef": "Medidas.Modo_Exibicao_Ativo",
+              "nativeQueryRef": "Modo_Exibicao_Ativo"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"data\": {\n    \"name\": \"dataset\"\n  },\n  \"background\": \"transparent\",\n  \"padding\": 0,\n  \"width\": 582,\n  \"height\": 284,\n  \"view\": {\n    \"fill\": \"transparent\",\n    \"stroke\": null\n  },\n  \"config\": {\n    \"font\": \"Segoe UI, Arial, sans-serif\"\n  },\n  \"transform\": [\n    {\n      \"calculate\": \"toNumber(datum[''Frota Atual Combustão''])\",\n      \"as\": \"a_comb\"\n    },\n    {\n      \"calculate\": \"toNumber(datum[''Frota Atual Elétricos''])\",\n      \"as\": \"a_elet\"\n    },\n    {\n      \"calculate\": \"toNumber(datum[''Frota Atual Sem Motor ou Indefinido''])\",\n      \"as\": \"a_sem\"\n    },\n    {\n      \"calculate\": \"datum.a_comb + datum.a_elet + datum.a_sem\",\n      \"as\": \"a_tot\"\n    },\n    {\n      \"calculate\": \"toNumber(datum[''Qtd Combustão''])\",\n      \"as\": \"b_comb\"\n    },\n    {\n      \"calculate\": \"toNumber(datum[''Qtd Elétricos''])\",\n      \"as\": \"b_elet\"\n    },\n    {\n      \"calculate\": \"toNumber(datum[''Qtd Sem Motor ou Indefinido''])\",\n      \"as\": \"b_sem\"\n    },\n    {\n      \"calculate\": \"datum.b_comb + datum.b_elet + datum.b_sem\",\n      \"as\": \"b_tot\"\n    },\n    {\n      \"calculate\": \"datum.a_tot > 0 ? datum.a_comb / datum.a_tot : 0\",\n      \"as\": \"a_p_comb\"\n    },\n    {\n      \"calculate\": \"datum.a_tot > 0 ? datum.a_elet / datum.a_tot : 0\",\n      \"as\": \"a_p_elet\"\n    },\n    {\n      \"calculate\": \"datum.b_tot > 0 ? datum.b_comb / datum.b_tot : 0\",\n      \"as\": \"b_p_comb\"\n    },\n    {\n      \"calculate\": \"datum.b_tot > 0 ? datum.b_elet / datum.b_tot : 0\",\n      \"as\": \"b_p_elet\"\n    },\n    {\n      \"calculate\": \"''Frota Total Atual (Todos os Anos)  •  '' + replace(format(datum.a_tot / 1000000, ''.2f''), ''.'', '','') + '' MM''\",\n      \"as\": \"a_title\"\n    },\n    {\n      \"calculate\": \"''Combustão: '' + replace(format(datum.a_p_comb * 100, ''.1f''), ''.'', '','') + ''%   |   Elétricos & Híbridos: '' + replace(format(datum.a_p_elet * 100, ''.2f''), ''.'', '','') + ''%   |   Sem Motor/Outros: '' + replace(format((1 - datum.a_p_comb - datum.a_p_elet) * 100, ''.1f''), ''.'', '','') + ''%''\",\n      \"as\": \"a_sub\"\n    },\n    {\n      \"calculate\": \"(datum[''Modo_Exibicao_Ativo''] === ''Valores Mensais'' ? ''Safra 2026 (Posição Mensal)  •  '' : ''Safra 2026 (Acum. YTD)  •  '') + ((datum.b_tot) >= 1000000 ? replace(format((datum.b_tot) / 1000000, ''.2f''), ''.'', '','') + '' MM'' : ((datum.b_tot) >= 1000 ? replace(format((datum.b_tot) / 1000, (datum.b_tot) >= 10000 ? ''.1f'' : ''.2f''), ''.'', '','') + '' Mil'' : replace(format(round(datum.b_tot), '',d''), '','', ''.'') + '' Unid.''))\",\n      \"as\": \"b_title\"\n    },\n    {\n      \"calculate\": \"''Combustão: '' + replace(format(datum.b_p_comb * 100, ''.1f''), ''.'', '','') + ''%   |   Elétricos & Híbridos: '' + replace(format(datum.b_p_elet * 100, ''.2f''), ''.'', '','') + ''%   |   Sem Motor/Outros: '' + replace(format((1 - datum.b_p_comb - datum.b_p_elet) * 100, ''.1f''), ''.'', '','') + ''%''\",\n      \"as\": \"b_sub\"\n    },\n    {\n      \"calculate\": \"18 + 546 * datum.a_p_comb\",\n      \"as\": \"a_x1\"\n    },\n    {\n      \"calculate\": \"18 + 546 * (datum.a_p_comb + max(0.008, datum.a_p_elet))\",\n      \"as\": \"a_x2\"\n    },\n    {\n      \"calculate\": \"18 + 546 * datum.b_p_comb\",\n      \"as\": \"b_x1\"\n    },\n    {\n      \"calculate\": \"18 + 546 * (datum.b_p_comb + datum.b_p_elet)\",\n      \"as\": \"b_x2\"\n    },\n    {\n      \"calculate\": \"datum.a_tot > 0 ? datum.a_sem / datum.a_tot : 0\",\n      \"as\": \"a_p_sem\"\n    },\n    {\n      \"calculate\": \"datum.b_tot > 0 ? datum.b_sem / datum.b_tot : 0\",\n      \"as\": \"b_p_sem\"\n    },\n    {\n      \"calculate\": \"replace(format(datum.a_p_comb * 100, ''.1f''), ''.'', '','') + ''%''\",\n      \"as\": \"a_pct_comb\"\n    },\n    {\n      \"calculate\": \"replace(format(datum.a_p_elet * 100, ''.2f''), ''.'', '','') + ''%''\",\n      \"as\": \"a_pct_elet\"\n    },\n    {\n      \"calculate\": \"replace(format(datum.a_p_sem * 100, ''.1f''), ''.'', '','') + ''%''\",\n      \"as\": \"a_pct_sem\"\n    },\n    {\n      \"calculate\": \"replace(format(datum.b_p_comb * 100, ''.1f''), ''.'', '','') + ''%''\",\n      \"as\": \"b_pct_comb\"\n    },\n    {\n      \"calculate\": \"replace(format(datum.b_p_elet * 100, ''.2f''), ''.'', '','') + ''%''\",\n      \"as\": \"b_pct_elet\"\n    },\n    {\n      \"calculate\": \"replace(format(datum.b_p_sem * 100, ''.1f''), ''.'', '','') + ''%''\",\n      \"as\": \"b_pct_sem\"\n    },\n    {\n      \"calculate\": \"(18 + datum.a_x1) / 2\",\n      \"as\": \"a_mid_comb\"\n    },\n    {\n      \"calculate\": \"datum.a_x1 - 18\",\n      \"as\": \"a_w_comb\"\n    },\n    {\n      \"calculate\": \"(datum.a_x1 + datum.a_x2) / 2\",\n      \"as\": \"a_mid_elet\"\n    },\n    {\n      \"calculate\": \"datum.a_x2 - datum.a_x1\",\n      \"as\": \"a_w_elet\"\n    },\n    {\n      \"calculate\": \"(datum.a_x2 + 564) / 2\",\n      \"as\": \"a_mid_sem\"\n    },\n    {\n      \"calculate\": \"564 - datum.a_x2\",\n      \"as\": \"a_w_sem\"\n    },\n    {\n      \"calculate\": \"(18 + datum.b_x1) / 2\",\n      \"as\": \"b_mid_comb\"\n    },\n    {\n      \"calculate\": \"datum.b_x1 - 18\",\n      \"as\": \"b_w_comb\"\n    },\n    {\n      \"calculate\": \"(datum.b_x1 + datum.b_x2) / 2\",\n      \"as\": \"b_mid_elet\"\n    },\n    {\n      \"calculate\": \"datum.b_x2 - datum.b_x1\",\n      \"as\": \"b_w_elet\"\n    },\n    {\n      \"calculate\": \"(datum.b_x2 + 564) / 2\",\n      \"as\": \"b_mid_sem\"\n    },\n    {\n      \"calculate\": \"564 - datum.b_x2\",\n      \"as\": \"b_w_sem\"\n    }\n  ],\n  \"layer\": [\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"text\": \"Proporção Combustão vs. Elétricos: Estoque Total vs. Safra 2026\",\n        \"align\": \"left\",\n        \"baseline\": \"top\",\n        \"color\": \"#F8FAFC\",\n        \"fontSize\": 13,\n        \"fontWeight\": \"bold\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 16\n        },\n        \"y\": {\n          \"value\": 12\n        }\n      },\n      \"data\": {\n        \"values\": [\n          {}\n        ]\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"text\": \"Contraste entre toda a frota circulante do país e os veículos fabricados em 2026\",\n        \"align\": \"left\",\n        \"baseline\": \"top\",\n        \"color\": \"#7E93AD\",\n        \"fontSize\": 9.5\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 16\n        },\n        \"y\": {\n          \"value\": 30\n        }\n      },\n      \"data\": {\n        \"values\": [\n          {}\n        ]\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"circle\",\n        \"size\": 45,\n        \"color\": \"#2563EB\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 22\n        },\n        \"y\": {\n          \"value\": 52\n        }\n      },\n      \"data\": {\n        \"values\": [\n          {}\n        ]\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"text\": \"Combustão\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"color\": \"#CBD5E1\",\n        \"fontSize\": 9.5\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 31\n        },\n        \"y\": {\n          \"value\": 52\n        }\n      },\n      \"data\": {\n        \"values\": [\n          {}\n        ]\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"circle\",\n        \"size\": 45,\n        \"color\": \"#10B981\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 106\n        },\n        \"y\": {\n          \"value\": 52\n        }\n      },\n      \"data\": {\n        \"values\": [\n          {}\n        ]\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"text\": \"Elétricos & Híbridos\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"color\": \"#CBD5E1\",\n        \"fontSize\": 9.5\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 115\n        },\n        \"y\": {\n          \"value\": 52\n        }\n      },\n      \"data\": {\n        \"values\": [\n          {}\n        ]\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"circle\",\n        \"size\": 45,\n        \"color\": \"#64748B\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 230\n        },\n        \"y\": {\n          \"value\": 52\n        }\n      },\n      \"data\": {\n        \"values\": [\n          {}\n        ]\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"text\": \"Sem Motor / Outros\",\n        \"align\": \"left\",\n        \"baseline\": \"middle\",\n        \"color\": \"#CBD5E1\",\n        \"fontSize\": 9.5\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 239\n        },\n        \"y\": {\n          \"value\": 52\n        }\n      },\n      \"data\": {\n        \"values\": [\n          {}\n        ]\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"top\",\n        \"color\": \"#F8FAFC\",\n        \"fontSize\": 11,\n        \"fontWeight\": \"bold\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 18\n        },\n        \"y\": {\n          \"value\": 80\n        },\n        \"text\": {\n          \"field\": \"a_title\",\n          \"type\": \"nominal\"\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"rect\",\n        \"cornerRadius\": 4,\n        \"color\": \"#64748B\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 18\n        },\n        \"x2\": {\n          \"value\": 564\n        },\n        \"y\": {\n          \"value\": 100\n        },\n        \"y2\": {\n          \"value\": 130\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"rect\",\n        \"cornerRadiusTopLeft\": 4,\n        \"cornerRadiusBottomLeft\": 4,\n        \"color\": \"#2563EB\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 18\n        },\n        \"x2\": {\n          \"field\": \"a_x1\",\n          \"type\": \"quantitative\",\n          \"scale\": null\n        },\n        \"y\": {\n          \"value\": 100\n        },\n        \"y2\": {\n          \"value\": 130\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"rect\",\n        \"color\": \"#10B981\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"a_x1\",\n          \"type\": \"quantitative\",\n          \"scale\": null\n        },\n        \"x2\": {\n          \"field\": \"a_x2\",\n          \"type\": \"quantitative\",\n          \"scale\": null\n        },\n        \"y\": {\n          \"value\": 100\n        },\n        \"y2\": {\n          \"value\": 130\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"top\",\n        \"color\": \"#94A3B8\",\n        \"fontSize\": 9.5\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 18\n        },\n        \"y\": {\n          \"value\": 138\n        },\n        \"text\": {\n          \"field\": \"a_sub\",\n          \"type\": \"nominal\"\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"top\",\n        \"color\": \"#F8FAFC\",\n        \"fontSize\": 11,\n        \"fontWeight\": \"bold\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 18\n        },\n        \"y\": {\n          \"value\": 176\n        },\n        \"text\": {\n          \"field\": \"b_title\",\n          \"type\": \"nominal\"\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"rect\",\n        \"cornerRadius\": 4,\n        \"color\": \"#64748B\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 18\n        },\n        \"x2\": {\n          \"value\": 564\n        },\n        \"y\": {\n          \"value\": 196\n        },\n        \"y2\": {\n          \"value\": 226\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"rect\",\n        \"cornerRadiusTopLeft\": 4,\n        \"cornerRadiusBottomLeft\": 4,\n        \"color\": \"#2563EB\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 18\n        },\n        \"x2\": {\n          \"field\": \"b_x1\",\n          \"type\": \"quantitative\",\n          \"scale\": null\n        },\n        \"y\": {\n          \"value\": 196\n        },\n        \"y2\": {\n          \"value\": 226\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"rect\",\n        \"color\": \"#10B981\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"b_x1\",\n          \"type\": \"quantitative\",\n          \"scale\": null\n        },\n        \"x2\": {\n          \"field\": \"b_x2\",\n          \"type\": \"quantitative\",\n          \"scale\": null\n        },\n        \"y\": {\n          \"value\": 196\n        },\n        \"y2\": {\n          \"value\": 226\n        }\n      }\n    },\n    {\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"left\",\n        \"baseline\": \"top\",\n        \"color\": \"#94A3B8\",\n        \"fontSize\": 9.5\n      },\n      \"encoding\": {\n        \"x\": {\n          \"value\": 18\n        },\n        \"y\": {\n          \"value\": 234\n        },\n        \"text\": {\n          \"field\": \"b_sub\",\n          \"type\": \"nominal\"\n        }\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"filter\": \"datum.a_w_comb >= 28\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"center\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 9,\n        \"fontWeight\": \"bold\",\n        \"color\": \"#FFFFFF\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"a_mid_comb\",\n          \"type\": \"quantitative\",\n          \"scale\": {\n            \"domain\": [\n              0,\n              582\n            ],\n            \"range\": [\n              0,\n              582\n            ]\n          },\n          \"axis\": null\n        },\n        \"y\": {\n          \"value\": 115\n        },\n        \"text\": {\n          \"field\": \"a_pct_comb\",\n          \"type\": \"nominal\"\n        }\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"filter\": \"datum.a_w_elet >= 28\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"center\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 9,\n        \"fontWeight\": \"bold\",\n        \"color\": \"#06111F\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"a_mid_elet\",\n          \"type\": \"quantitative\",\n          \"scale\": {\n            \"domain\": [\n              0,\n              582\n            ],\n            \"range\": [\n              0,\n              582\n            ]\n          },\n          \"axis\": null\n        },\n        \"y\": {\n          \"value\": 115\n        },\n        \"text\": {\n          \"field\": \"a_pct_elet\",\n          \"type\": \"nominal\"\n        }\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"filter\": \"datum.a_w_sem  >= 28\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"center\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 9,\n        \"fontWeight\": \"bold\",\n        \"color\": \"#FFFFFF\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"a_mid_sem\",\n          \"type\": \"quantitative\",\n          \"scale\": {\n            \"domain\": [\n              0,\n              582\n            ],\n            \"range\": [\n              0,\n              582\n            ]\n          },\n          \"axis\": null\n        },\n        \"y\": {\n          \"value\": 115\n        },\n        \"text\": {\n          \"field\": \"a_pct_sem\",\n          \"type\": \"nominal\"\n        }\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"filter\": \"datum.b_w_comb >= 28\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"center\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 9,\n        \"fontWeight\": \"bold\",\n        \"color\": \"#FFFFFF\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"b_mid_comb\",\n          \"type\": \"quantitative\",\n          \"scale\": {\n            \"domain\": [\n              0,\n              582\n            ],\n            \"range\": [\n              0,\n              582\n            ]\n          },\n          \"axis\": null\n        },\n        \"y\": {\n          \"value\": 211\n        },\n        \"text\": {\n          \"field\": \"b_pct_comb\",\n          \"type\": \"nominal\"\n        }\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"filter\": \"datum.b_w_elet >= 28\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"center\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 9,\n        \"fontWeight\": \"bold\",\n        \"color\": \"#06111F\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"b_mid_elet\",\n          \"type\": \"quantitative\",\n          \"scale\": {\n            \"domain\": [\n              0,\n              582\n            ],\n            \"range\": [\n              0,\n              582\n            ]\n          },\n          \"axis\": null\n        },\n        \"y\": {\n          \"value\": 211\n        },\n        \"text\": {\n          \"field\": \"b_pct_elet\",\n          \"type\": \"nominal\"\n        }\n      }\n    },\n    {\n      \"transform\": [\n        {\n          \"filter\": \"datum.b_w_sem  >= 28\"\n        }\n      ],\n      \"mark\": {\n        \"type\": \"text\",\n        \"align\": \"center\",\n        \"baseline\": \"middle\",\n        \"fontSize\": 9,\n        \"fontWeight\": \"bold\",\n        \"color\": \"#FFFFFF\"\n      },\n      \"encoding\": {\n        \"x\": {\n          \"field\": \"b_mid_sem\",\n          \"type\": \"quantitative\",\n          \"scale\": {\n            \"domain\": [\n              0,\n              582\n            ],\n            \"range\": [\n              0,\n              582\n            ]\n          },\n          \"axis\": null\n        },\n        \"y\": {\n          \"value\": 211\n        },\n        \"text\": {\n          \"field\": \"b_pct_sem\",\n          \"type\": \"nominal\"\n        }\n      }\n    }\n  ],\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v5.json\",\n  \"usermeta\": {\n    \"deneb\": {\n      \"build\": \"\",\n      \"metaVersion\": 1,\n      \"provider\": \"vegaLite\",\n      \"providerVersion\": \"5.20.1\"\n    },\n    \"interactivity\": {\n      \"tooltip\": true,\n      \"contextMenu\": true,\n      \"selection\": false,\n      \"dataPointLimit\": 100\n    },\n    \"information\": {\n      \"name\": \"Comparativo Frota Total vs 2026\",\n      \"author\": \"Antigravity\"\n    },\n    \"dataset\": [\n      {\n        \"key\": \"__0__\",\n        \"name\": \"Frota Atual Combustão\",\n        \"kind\": \"measure\",\n        \"type\": \"numeric\"\n      },\n      {\n        \"key\": \"__1__\",\n        \"name\": \"Frota Atual Elétricos\",\n        \"kind\": \"measure\",\n        \"type\": \"numeric\"\n      },\n      {\n        \"key\": \"__2__\",\n        \"name\": \"Frota Atual Sem Motor ou Indefinido\",\n        \"kind\": \"measure\",\n        \"type\": \"numeric\"\n      },\n      {\n        \"key\": \"__3__\",\n        \"name\": \"Qtd Combustão\",\n        \"kind\": \"measure\",\n        \"type\": \"numeric\"\n      },\n      {\n        \"key\": \"__4__\",\n        \"name\": \"Qtd Elétricos\",\n        \"kind\": \"measure\",\n        \"type\": \"numeric\"\n      },\n      {\n        \"key\": \"__5__\",\n        \"name\": \"Qtd Sem Motor ou Indefinido\",\n        \"kind\": \"measure\",\n        \"type\": \"numeric\"\n      },\n      {\n        \"key\": \"__6__\",\n        \"name\": \"Modo_Exibicao_Ativo\",\n        \"kind\": \"measure\",\n        \"type\": \"text\"\n      }\n    ]\n  }\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenuSelector": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectionMaxDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            },
+            "selectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'simple'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.3'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "295D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "596D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "editor": [
+        {
+          "properties": {
+            "theme": {
+              "expr": {
+                "Literal": {
+                  "Value": "'light'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0B1B30'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1A3354'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "10L"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

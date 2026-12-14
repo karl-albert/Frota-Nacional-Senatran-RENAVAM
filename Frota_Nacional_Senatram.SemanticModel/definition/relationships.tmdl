@@ -1,0 +1,45 @@
+relationship Frota_DeparaMunicipios
+	fromColumn: Frota.ID_Estado_Municipios
+	toColumn: Depara_Municipios.'ID Estados e Municipios'
+
+relationship Frota_BaseHigienizada
+	fromColumn: Frota.'Marca Modelo'
+	toColumn: 'Base Higienizada'.'Registro Original ID'
+
+relationship Frota_ModelosCombustiveis
+	fromColumn: Frota.'Marca Modelo'
+	toColumn: 'Modelos e Combustíveis'.'Marca Modelo'
+
+relationship cc52eeca-92f1-40e8-a963-5fc758e34048
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Frota.'Data Referência'
+	toColumn: LocalDateTable_57c7578e-adb1-4394-8981-9916f1e6ec0e.Date
+
+relationship FrotaTotalAtual_BaseHigienizada
+	fromColumn: 'Frota Total Atual'.'Marca Modelo'
+	toColumn: 'Base Higienizada'.'Registro Original ID'
+
+relationship FrotaTotalAtual_ModelosCombustiveis
+	fromColumn: 'Frota Total Atual'.'Marca Modelo'
+	toColumn: 'Modelos e Combustíveis'.'Marca Modelo'
+
+relationship f497875f-ff96-5d40-521d-ec3cb28f9810
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: 'Frota Total Atual'.UF
+	toColumn: Depara_Municipios.Estado
+
+relationship fbab9554-dc4e-4047-aec5-32984dc6d472
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Base_Fenabrave.'Data Referência'
+	toColumn: LocalDateTable_9fd461a9-6393-4630-806d-afe84494cced.Date
+
+relationship 318666ac-9e1d-4d0f-8e51-de8f99510e87
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Base_Fenabrave.Período
+	toColumn: LocalDateTable_31f18321-81fc-4d26-90de-d47aff074bf3.Date
+
+relationship AutoDetected_d0a62aa5-b18b-4848-94a5-007d359e035f
+	fromColumn: Base_Fenabrave.'Marca / Modelo'
+	toColumn: 'Modelos e Combustíveis'.'Marca Modelo'
+

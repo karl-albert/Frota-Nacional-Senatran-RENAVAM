@@ -1,0 +1,30 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Depara_Municipios","Base Higienizada","Modelos e Combustíveis","Frota","Frota Total Atual","Base_Fenabrave"]
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table Depara_Municipios
+ref table 'Base Higienizada'
+ref table 'Modelos e Combustíveis'
+ref table Frota
+ref table DateTableTemplate_c7eeb07f-1ae3-40a0-813c-3585c00d5b30
+ref table LocalDateTable_57c7578e-adb1-4394-8981-9916f1e6ec0e
+ref table Medidas
+ref table 'Frota Total Atual'
+ref table 'Modo Exibição'
+ref table Base_Fenabrave
+ref table LocalDateTable_9fd461a9-6393-4630-806d-afe84494cced
+ref table LocalDateTable_31f18321-81fc-4d26-90de-d47aff074bf3
+
+ref cultureInfo pt-BR
+

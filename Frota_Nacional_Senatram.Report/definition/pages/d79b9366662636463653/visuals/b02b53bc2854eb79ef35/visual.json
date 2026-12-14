@@ -1,0 +1,361 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "b02b53bc2854eb79ef35",
+  "position": {
+    "x": 250,
+    "y": 511,
+    "z": 3000,
+    "height": 317,
+    "width": 622,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Frota"
+                    }
+                  },
+                  "Property": "Mês"
+                }
+              },
+              "queryRef": "Frota.Mês",
+              "nativeQueryRef": "Mês"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Modelos e Combustíveis"
+                    }
+                  },
+                  "Property": "Tipo de Combustível"
+                }
+              },
+              "queryRef": "Modelos e Combustíveis.Tipo de Combustível",
+              "nativeQueryRef": "Tipo de Combustível"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Quantidades"
+                }
+              },
+              "queryRef": "Medidas.Quantidades",
+              "nativeQueryRef": "Quantidades"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Modo_Exibicao_Ativo"
+                }
+              },
+              "queryRef": "Medidas.Modo_Exibicao_Ativo",
+              "nativeQueryRef": "Modo_Exibicao_Ativo"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Frota"
+                  }
+                },
+                "Property": "Mês"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'vegaLite'"
+                }
+              }
+            },
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\n  \"$schema\": \"https://vega.github.io/schema/vega-lite/v5.json\",\n  \"usermeta\": {\n    \"deneb\": {\n      \"build\": \"\",\n      \"metaVersion\": 1,\n      \"provider\": \"vegaLite\",\n      \"providerVersion\": \"5.20.1\"\n    },\n    \"interactivity\": {\n      \"tooltip\": true,\n      \"contextMenu\": true,\n      \"selection\": false,\n      \"dataPointLimit\": 200\n    },\n    \"information\": {\n      \"name\": \"Evolução Mensal por Tecnologia Limpa\",\n      \"author\": \"UX Redesign\"\n    },\n    \"dataset\": [\n      {\n        \"key\": \"__0__\",\n        \"name\": \"Mês\",\n        \"kind\": \"column\",\n        \"type\": \"text\"\n      },\n      {\n        \"key\": \"__1__\",\n        \"name\": \"Tipo de Combustível\",\n        \"kind\": \"column\",\n        \"type\": \"text\"\n      },\n      {\n        \"key\": \"__2__\",\n        \"name\": \"Quantidades\",\n        \"kind\": \"measure\",\n        \"type\": \"numeric\"\n      },\n      {\n        \"key\": \"__3__\",\n        \"name\": \"Modo_Exibicao_Ativo\",\n        \"kind\": \"measure\",\n        \"type\": \"text\"\n      }\n    ]\n  },\n  \"width\": \"container\",\n  \"height\": 284,\n  \"padding\": 0,\n  \"background\": \"transparent\",\n  \"view\": {\n    \"fill\": \"transparent\",\n    \"stroke\": null\n  },\n  \"config\": {\n    \"font\": \"Segoe UI, Arial, sans-serif\"\n  },\n  \"layer\": [\n    {\n      \"data\": {\n        \"name\": \"dataset\"\n      },\n      \"layer\": [\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"text\": \"Crescimento por Tecnologia Limpa (Jan–Dez)\",\n            \"align\": \"left\",\n            \"baseline\": \"top\",\n            \"color\": \"#F8FAFC\",\n            \"fontSize\": 14,\n            \"fontWeight\": \"bold\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 4\n            },\n            \"y\": {\n              \"value\": 2\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"left\",\n            \"baseline\": \"top\",\n            \"color\": \"#7E93AD\",\n            \"fontSize\": 10\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 4\n            },\n            \"y\": {\n              \"value\": 21\n            },\n            \"text\": {\n              \"field\": \"sub_txt\",\n              \"type\": \"nominal\"\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"rect\",\n            \"width\": 9,\n            \"height\": 9,\n            \"cornerRadius\": 2,\n            \"color\": \"#38BDF8\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 8\n            },\n            \"y\": {\n              \"value\": 45\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"text\": \"Elétrico Puro (BEV)\",\n            \"align\": \"left\",\n            \"baseline\": \"middle\",\n            \"color\": \"#38BDF8\",\n            \"fontSize\": 9.5,\n            \"fontWeight\": \"600\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 17\n            },\n            \"y\": {\n              \"value\": 45\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"rect\",\n            \"width\": 9,\n            \"height\": 9,\n            \"cornerRadius\": 2,\n            \"color\": \"#10B981\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 134\n            },\n            \"y\": {\n              \"value\": 45\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"text\": \"Híbrido Plug-in (PHEV)\",\n            \"align\": \"left\",\n            \"baseline\": \"middle\",\n            \"color\": \"#34D399\",\n            \"fontSize\": 9.5,\n            \"fontWeight\": \"600\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 143\n            },\n            \"y\": {\n              \"value\": 45\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"rect\",\n            \"width\": 9,\n            \"height\": 9,\n            \"cornerRadius\": 2,\n            \"color\": \"#E2E8F0\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 274\n            },\n            \"y\": {\n              \"value\": 45\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"text\": \"Híbrido (HEV)\",\n            \"align\": \"left\",\n            \"baseline\": \"middle\",\n            \"color\": \"#E2E8F0\",\n            \"fontSize\": 9.5,\n            \"fontWeight\": \"600\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"value\": 283\n            },\n            \"y\": {\n              \"value\": 45\n            }\n          }\n        }\n      ],\n      \"transform\": [\n        {\n          \"aggregate\": [\n            {\n              \"op\": \"max\",\n              \"field\": \"Modo_Exibicao_Ativo\",\n              \"as\": \"modo_ativo\"\n            }\n          ]\n        },\n        {\n          \"calculate\": \"datum.modo_ativo === ''Valores Mensais'' ? ''Volume mensal (CRV 2026): Elétrico Puro vs Híbrido Plug-in vs Híbrido'' : ''Volume acumulado (YTD): Elétrico Puro vs Híbrido Plug-in vs Híbrido''\",\n          \"as\": \"sub_txt\"\n        }\n      ]\n    },\n    {\n      \"data\": {\n        \"values\": [\n          {\n            \"mes_num\": 1,\n            \"mes_abrev\": \"Jan\",\n            \"mes_nome\": \"Janeiro\",\n            \"status\": \"Aguardando carga\"\n          },\n          {\n            \"mes_num\": 2,\n            \"mes_abrev\": \"Fev\",\n            \"mes_nome\": \"Fevereiro\",\n            \"status\": \"Aguardando carga\"\n          },\n          {\n            \"mes_num\": 3,\n            \"mes_abrev\": \"Mar\",\n            \"mes_nome\": \"Março\",\n            \"status\": \"Aguardando carga\"\n          },\n          {\n            \"mes_num\": 4,\n            \"mes_abrev\": \"Abr\",\n            \"mes_nome\": \"Abril\",\n            \"status\": \"Aguardando carga\"\n          },\n          {\n            \"mes_num\": 5,\n            \"mes_abrev\": \"Mai\",\n            \"mes_nome\": \"Maio\",\n            \"status\": \"Aguardando carga\"\n          },\n          {\n            \"mes_num\": 6,\n            \"mes_abrev\": \"Jun\",\n            \"mes_nome\": \"Junho\",\n            \"status\": \"Aguardando carga\"\n          },\n          {\n            \"mes_num\": 7,\n            \"mes_abrev\": \"Jul\",\n            \"mes_nome\": \"Julho\",\n            \"status\": \"Aguardando carga\"\n          },\n          {\n            \"mes_num\": 8,\n            \"mes_abrev\": \"Ago\",\n            \"mes_nome\": \"Agosto\",\n            \"status\": \"Aguardando carga\"\n          },\n          {\n            \"mes_num\": 9,\n            \"mes_abrev\": \"Set\",\n            \"mes_nome\": \"Setembro\",\n            \"status\": \"Aguardando carga\"\n          },\n          {\n            \"mes_num\": 10,\n            \"mes_abrev\": \"Out\",\n            \"mes_nome\": \"Outubro\",\n            \"status\": \"Aguardando carga\"\n          },\n          {\n            \"mes_num\": 11,\n            \"mes_abrev\": \"Nov\",\n            \"mes_nome\": \"Novembro\",\n            \"status\": \"Aguardando carga\"\n          },\n          {\n            \"mes_num\": 12,\n            \"mes_abrev\": \"Dez\",\n            \"mes_nome\": \"Dezembro\",\n            \"status\": \"Aguardando carga\"\n          }\n        ]\n      },\n      \"layer\": [\n        {\n          \"mark\": {\n            \"type\": \"rect\",\n            \"width\": {\n              \"band\": 0.56\n            },\n            \"cornerRadius\": 4,\n            \"fill\": \"#071526\",\n            \"stroke\": \"#152B47\",\n            \"strokeWidth\": 0.8\n          },\n          \"encoding\": {\n            \"x\": {\n              \"field\": \"mes_abrev\",\n              \"type\": \"nominal\",\n              \"scale\": {\n                \"domain\": [\n                  \"Jan\",\n                  \"Fev\",\n                  \"Mar\",\n                  \"Abr\",\n                  \"Mai\",\n                  \"Jun\",\n                  \"Jul\",\n                  \"Ago\",\n                  \"Set\",\n                  \"Out\",\n                  \"Nov\",\n                  \"Dez\"\n                ],\n                \"paddingInner\": 0.24,\n                \"paddingOuter\": 0.25\n              },\n              \"axis\": null\n            },\n            \"y\": {\n              \"value\": 78\n            },\n            \"y2\": {\n              \"value\": 252\n            }\n          }\n        },\n        {\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"center\",\n            \"baseline\": \"top\",\n            \"fontSize\": 9.5,\n            \"fontWeight\": \"bold\",\n            \"color\": \"#4B627E\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"field\": \"mes_abrev\",\n              \"type\": \"nominal\",\n              \"scale\": {\n                \"domain\": [\n                  \"Jan\",\n                  \"Fev\",\n                  \"Mar\",\n                  \"Abr\",\n                  \"Mai\",\n                  \"Jun\",\n                  \"Jul\",\n                  \"Ago\",\n                  \"Set\",\n                  \"Out\",\n                  \"Nov\",\n                  \"Dez\"\n                ],\n                \"paddingInner\": 0.24,\n                \"paddingOuter\": 0.25\n              },\n              \"axis\": null\n            },\n            \"y\": {\n              \"value\": 261\n            },\n            \"text\": {\n              \"field\": \"mes_abrev\",\n              \"type\": \"nominal\"\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"data\": {\n        \"name\": \"dataset\"\n      },\n      \"transform\": [\n        {\n          \"calculate\": \"isValid(datum[''Mês'']) ? lower(trim(toString(datum[''Mês'']))) : ''''\",\n          \"as\": \"mes_low\"\n        },\n        {\n          \"calculate\": \"datum.mes_low === ''jan'' || datum.mes_low === ''janeiro'' ? 1 : (datum.mes_low === ''fev'' || datum.mes_low === ''fevereiro'' ? 2 : (datum.mes_low === ''mar'' || datum.mes_low === ''março'' || datum.mes_low === ''marco'' ? 3 : (datum.mes_low === ''abr'' || datum.mes_low === ''abril'' ? 4 : (datum.mes_low === ''mai'' || datum.mes_low === ''maio'' ? 5 : (datum.mes_low === ''jun'' || datum.mes_low === ''junho'' ? 6 : (datum.mes_low === ''jul'' || datum.mes_low === ''julho'' ? 7 : (datum.mes_low === ''ago'' || datum.mes_low === ''agosto'' ? 8 : (datum.mes_low === ''set'' || datum.mes_low === ''setembro'' ? 9 : (datum.mes_low === ''out'' || datum.mes_low === ''outubro'' ? 10 : (datum.mes_low === ''nov'' || datum.mes_low === ''novembro'' ? 11 : (datum.mes_low === ''dez'' || datum.mes_low === ''dezembro'' ? 12 : 0)))))))))))\",\n          \"as\": \"mes_num\"\n        },\n        {\n          \"calculate\": \"datum.mes_num === 1 ? ''Jan'' : (datum.mes_num === 2 ? ''Fev'' : (datum.mes_num === 3 ? ''Mar'' : (datum.mes_num === 4 ? ''Abr'' : (datum.mes_num === 5 ? ''Mai'' : (datum.mes_num === 6 ? ''Jun'' : (datum.mes_num === 7 ? ''Jul'' : (datum.mes_num === 8 ? ''Ago'' : (datum.mes_num === 9 ? ''Set'' : (datum.mes_num === 10 ? ''Out'' : (datum.mes_num === 11 ? ''Nov'' : (datum.mes_num === 12 ? ''Dez'' : '''')))))))))))\",\n          \"as\": \"mes_abrev\"\n        },\n        {\n          \"calculate\": \"datum.mes_num === 1 ? ''Janeiro'' : (datum.mes_num === 2 ? ''Fevereiro'' : (datum.mes_num === 3 ? ''Março'' : (datum.mes_num === 4 ? ''Abril'' : (datum.mes_num === 5 ? ''Maio'' : (datum.mes_num === 6 ? ''Junho'' : (datum.mes_num === 7 ? ''Julho'' : (datum.mes_num === 8 ? ''Agosto'' : (datum.mes_num === 9 ? ''Setembro'' : (datum.mes_num === 10 ? ''Outubro'' : (datum.mes_num === 11 ? ''Novembro'' : (datum.mes_num === 12 ? ''Dezembro'' : '''')))))))))))\",\n          \"as\": \"mes_nome\"\n        },\n        {\n          \"calculate\": \"isValid(datum[''Tipo de Combustível'']) ? upper(trim(toString(datum[''Tipo de Combustível'']))) : ''''\",\n          \"as\": \"raw_c\"\n        },\n        {\n          \"calculate\": \"isValid(datum[''Quantidades'']) ? toNumber(datum[''Quantidades'']) : 0\",\n          \"as\": \"raw_qtd\"\n        },\n        {\n          \"filter\": \"datum.mes_num >= 1 && datum.mes_num <= 12 && datum.raw_qtd > 0 && (datum.raw_c === ''ELÉTRICO'' || datum.raw_c === ''HÍBRIDO'' || datum.raw_c === ''HÍBRIDO PLUG-IN'')\"\n        },\n        {\n          \"calculate\": \"datum.raw_c === ''ELÉTRICO'' ? ''Elétrico Puro (BEV)'' : (datum.raw_c === ''HÍBRIDO PLUG-IN'' ? ''Híbrido Plug-in (PHEV)'' : ''Híbrido (HEV)'')\",\n          \"as\": \"tech\"\n        },\n        {\n          \"calculate\": \"datum.raw_c === ''ELÉTRICO'' ? 1 : (datum.raw_c === ''HÍBRIDO PLUG-IN'' ? 2 : 3)\",\n          \"as\": \"t_ord\"\n        },\n        {\n          \"aggregate\": [\n            {\n              \"op\": \"sum\",\n              \"field\": \"raw_qtd\",\n              \"as\": \"qtd\"\n            }\n          ],\n          \"groupby\": [\n            \"mes_num\",\n            \"mes_abrev\",\n            \"mes_nome\",\n            \"tech\",\n            \"t_ord\"\n          ]\n        },\n        {\n          \"joinaggregate\": [\n            {\n              \"op\": \"sum\",\n              \"field\": \"qtd\",\n              \"as\": \"tot_mes\"\n            }\n          ],\n          \"groupby\": [\n            \"mes_num\"\n          ]\n        },\n        {\n          \"joinaggregate\": [\n            {\n              \"op\": \"max\",\n              \"field\": \"tot_mes\",\n              \"as\": \"max_tot\"\n            },\n            {\n              \"op\": \"max\",\n              \"field\": \"mes_num\",\n              \"as\": \"max_mes_num\"\n            }\n          ]\n        },\n        {\n          \"window\": [\n            {\n              \"op\": \"sum\",\n              \"field\": \"qtd\",\n              \"as\": \"cum_qtd\"\n            }\n          ],\n          \"groupby\": [\n            \"mes_num\"\n          ],\n          \"sort\": [\n            {\n              \"field\": \"t_ord\",\n              \"order\": \"ascending\"\n            }\n          ],\n          \"frame\": [\n            null,\n            0\n          ]\n        },\n        {\n          \"calculate\": \"datum.cum_qtd - datum.qtd\",\n          \"as\": \"start_qtd\"\n        },\n        {\n          \"calculate\": \"datum.max_tot > 0 ? 252 - (datum.start_qtd / datum.max_tot) * 160 : 252\",\n          \"as\": \"y_bot\"\n        },\n        {\n          \"calculate\": \"datum.max_tot > 0 ? 252 - (datum.cum_qtd / datum.max_tot) * 160 : 252\",\n          \"as\": \"y_top\"\n        },\n        {\n          \"calculate\": \"datum.max_tot > 0 ? 252 - (datum.tot_mes / datum.max_tot) * 160 : 252\",\n          \"as\": \"top_label_y\"\n        },\n        {\n          \"calculate\": \"((datum.tot_mes) >= 1000000 ? replace(format((datum.tot_mes) / 1000000, ''.2f''), ''.'', '','') + '' MM'' : ((datum.tot_mes) >= 1000 ? replace(format((datum.tot_mes) / 1000, (datum.tot_mes) >= 10000 ? ''.1f'' : ''.2f''), ''.'', '','') + '' Mil'' : replace(format(round(datum.tot_mes), '',d''), '','', ''.'') + '' Unid.''))\",\n          \"as\": \"tot_label\"\n        },\n        {\n          \"calculate\": \"datum.tot_mes > 0 ? replace(format((datum.qtd / datum.tot_mes) * 100, ''.1f''), ''.'', '','') + ''%'' : ''0%''\",\n          \"as\": \"pct_mix_txt\"\n        },\n        {\n          \"calculate\": \"datum.tot_mes > 0 ? datum.qtd / datum.tot_mes : 0\",\n          \"as\": \"pct_mix\"\n        },\n        {\n          \"calculate\": \"(datum.y_top + datum.y_bot) / 2\",\n          \"as\": \"y_mid\"\n        },\n        {\n          \"calculate\": \"datum.y_bot - datum.y_top\",\n          \"as\": \"seg_h\"\n        },\n        {\n          \"calculate\": \"format(datum.pct_mix * 100, ''.0f'') + ''%''\",\n          \"as\": \"pct_seg_lbl\"\n        }\n      ],\n      \"layer\": [\n        {\n          \"mark\": {\n            \"type\": \"rect\",\n            \"width\": {\n              \"band\": 0.56\n            },\n            \"cornerRadius\": 3,\n            \"stroke\": \"#071526\",\n            \"strokeWidth\": 1,\n            \"tooltip\": true\n          },\n          \"encoding\": {\n            \"x\": {\n              \"field\": \"mes_abrev\",\n              \"type\": \"nominal\",\n              \"scale\": {\n                \"domain\": [\n                  \"Jan\",\n                  \"Fev\",\n                  \"Mar\",\n                  \"Abr\",\n                  \"Mai\",\n                  \"Jun\",\n                  \"Jul\",\n                  \"Ago\",\n                  \"Set\",\n                  \"Out\",\n                  \"Nov\",\n                  \"Dez\"\n                ],\n                \"paddingInner\": 0.24,\n                \"paddingOuter\": 0.25\n              },\n              \"axis\": null\n            },\n            \"y\": {\n              \"field\": \"y_top\",\n              \"type\": \"quantitative\",\n              \"scale\": {\n                \"domain\": [\n                  0,\n                  284\n                ],\n                \"range\": [\n                  0,\n                  284\n                ]\n              },\n              \"axis\": null\n            },\n            \"y2\": {\n              \"field\": \"y_bot\"\n            },\n            \"color\": {\n              \"field\": \"tech\",\n              \"type\": \"nominal\",\n              \"scale\": {\n                \"domain\": [\n                  \"Elétrico Puro (BEV)\",\n                  \"Híbrido Plug-in (PHEV)\",\n                  \"Híbrido (HEV)\"\n                ],\n                \"range\": [\n                  \"#38BDF8\",\n                  \"#10B981\",\n                  \"#E2E8F0\"\n                ]\n              },\n              \"legend\": null\n            },\n            \"tooltip\": [\n              {\n                \"field\": \"mes_nome\",\n                \"type\": \"nominal\",\n                \"title\": \"Mês\"\n              },\n              {\n                \"field\": \"tech\",\n                \"type\": \"nominal\",\n                \"title\": \"Tecnologia\"\n              },\n              {\n                \"field\": \"qtd\",\n                \"type\": \"quantitative\",\n                \"title\": \"Veículos\",\n                \"format\": \",.0f\"\n              },\n              {\n                \"field\": \"pct_mix_txt\",\n                \"type\": \"nominal\",\n                \"title\": \"% dos Eletrificados\"\n              }\n            ]\n          }\n        },\n        {\n          \"transform\": [\n            {\n              \"filter\": \"datum.pct_mix > 0.05 && datum.seg_h >= 12\"\n            }\n          ],\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"center\",\n            \"baseline\": \"middle\",\n            \"fontSize\": 7.5,\n            \"fontWeight\": \"bold\",\n            \"color\": \"#06111F\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"field\": \"mes_abrev\",\n              \"type\": \"nominal\",\n              \"scale\": {\n                \"domain\": [\n                  \"Jan\",\n                  \"Fev\",\n                  \"Mar\",\n                  \"Abr\",\n                  \"Mai\",\n                  \"Jun\",\n                  \"Jul\",\n                  \"Ago\",\n                  \"Set\",\n                  \"Out\",\n                  \"Nov\",\n                  \"Dez\"\n                ],\n                \"paddingInner\": 0.24,\n                \"paddingOuter\": 0.25\n              },\n              \"axis\": null\n            },\n            \"y\": {\n              \"field\": \"y_mid\",\n              \"type\": \"quantitative\",\n              \"scale\": {\n                \"domain\": [\n                  0,\n                  284\n                ],\n                \"range\": [\n                  0,\n                  284\n                ]\n              },\n              \"axis\": null\n            },\n            \"text\": {\n              \"field\": \"pct_seg_lbl\",\n              \"type\": \"nominal\"\n            }\n          }\n        },\n        {\n          \"transform\": [\n            {\n              \"window\": [\n                {\n                  \"op\": \"row_number\",\n                  \"as\": \"mr\"\n                }\n              ],\n              \"groupby\": [\n                \"mes_num\"\n              ],\n              \"sort\": [\n                {\n                  \"field\": \"t_ord\",\n                  \"order\": \"ascending\"\n                }\n              ],\n              \"frame\": [\n                null,\n                null\n              ]\n            },\n            {\n              \"filter\": \"datum.mr === 1\"\n            }\n          ],\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"center\",\n            \"baseline\": \"bottom\",\n            \"dy\": -4,\n            \"fontSize\": 8.5,\n            \"fontWeight\": \"bold\",\n            \"color\": \"#FFFFFF\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"field\": \"mes_abrev\",\n              \"type\": \"nominal\",\n              \"scale\": {\n                \"domain\": [\n                  \"Jan\",\n                  \"Fev\",\n                  \"Mar\",\n                  \"Abr\",\n                  \"Mai\",\n                  \"Jun\",\n                  \"Jul\",\n                  \"Ago\",\n                  \"Set\",\n                  \"Out\",\n                  \"Nov\",\n                  \"Dez\"\n                ],\n                \"paddingInner\": 0.24,\n                \"paddingOuter\": 0.25\n              },\n              \"axis\": null\n            },\n            \"y\": {\n              \"field\": \"top_label_y\",\n              \"type\": \"quantitative\",\n              \"scale\": {\n                \"domain\": [\n                  0,\n                  284\n                ],\n                \"range\": [\n                  0,\n                  284\n                ]\n              },\n              \"axis\": null\n            },\n            \"text\": {\n              \"field\": \"tot_label\",\n              \"type\": \"nominal\"\n            }\n          }\n        },\n        {\n          \"transform\": [\n            {\n              \"window\": [\n                {\n                  \"op\": \"row_number\",\n                  \"as\": \"mr\"\n                }\n              ],\n              \"groupby\": [\n                \"mes_num\"\n              ],\n              \"sort\": [\n                {\n                  \"field\": \"t_ord\",\n                  \"order\": \"ascending\"\n                }\n              ],\n              \"frame\": [\n                null,\n                null\n              ]\n            },\n            {\n              \"filter\": \"datum.mr === 1\"\n            }\n          ],\n          \"mark\": {\n            \"type\": \"text\",\n            \"align\": \"center\",\n            \"baseline\": \"top\",\n            \"fontSize\": 9.5,\n            \"fontWeight\": \"bold\"\n          },\n          \"encoding\": {\n            \"x\": {\n              \"field\": \"mes_abrev\",\n              \"type\": \"nominal\",\n              \"scale\": {\n                \"domain\": [\n                  \"Jan\",\n                  \"Fev\",\n                  \"Mar\",\n                  \"Abr\",\n                  \"Mai\",\n                  \"Jun\",\n                  \"Jul\",\n                  \"Ago\",\n                  \"Set\",\n                  \"Out\",\n                  \"Nov\",\n                  \"Dez\"\n                ],\n                \"paddingInner\": 0.24,\n                \"paddingOuter\": 0.25\n              },\n              \"axis\": null\n            },\n            \"y\": {\n              \"value\": 261\n            },\n            \"color\": {\n              \"condition\": [\n                {\n                  \"test\": \"datum.mes_num === datum.max_mes_num\",\n                  \"value\": \"#38BDF8\"\n                }\n              ],\n              \"value\": \"#CBD5E1\"\n            },\n            \"text\": {\n              \"field\": \"mes_abrev\",\n              \"type\": \"nominal\"\n            }\n          }\n        }\n      ]\n    }\n  ]\n}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{}'"
+                }
+              }
+            },
+            "enableTooltips": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableContextMenuSelector": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableHighlight": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "selectionMaxDataPoints": {
+              "expr": {
+                "Literal": {
+                  "Value": "50D"
+                }
+              }
+            },
+            "selectionMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'simple'"
+                }
+              }
+            },
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'6.4.3'"
+                }
+              }
+            },
+            "renderMode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'svg'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stateManagement": [
+        {
+          "properties": {
+            "denebMetaVersion": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2'"
+                }
+              }
+            },
+            "viewportHeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "295D"
+                }
+              }
+            },
+            "viewportWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "596D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "developer": [
+        {
+          "properties": {
+            "version": {
+              "expr": {
+                "Literal": {
+                  "Value": "'2.0.1.0'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "editor": [
+        {
+          "properties": {
+            "theme": {
+              "expr": {
+                "Literal": {
+                  "Value": "'light'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0B1B30'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1A3354'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "10L"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "Cartão Carros Compacto (Barra de Evolução Encurtada em 20% - Vega v5)",
+  "width": 210,
+  "height": 130,
+  "padding": 0,
+  "autosize": "none",
+  "background": "transparent",
+  "signals": [
+    { "name": "cardW", "value": 210 },
+    { "name": "cardH", "value": 130 },
+    { "name": "barX", "value": 14 },
+    { "name": "barY", "value": 102 },
+    { "name": "barW", "update": "(cardW - 28) * 0.8" },
+    { "name": "barH", "value": 6 }
+  ],
+  "data": [
+    {
+      "name": "dataset",
+      "transform": [
+        {
+          "type": "formula",
+          "expr": "toNumber(datum['Total Carros'])",
+          "as": "carrosVal"
+        },
+        {
+          "type": "formula",
+          "expr": "toNumber(datum['Total Frota Nacional'])",
+          "as": "frotaVal"
+        },
+        {
+          "type": "formula",
+          "expr": "datum.carrosVal / 1000000",
+          "as": "carrosMM"
+        },
+        {
+          "type": "formula",
+          "expr": "datum.frotaVal / 1000000",
+          "as": "frotaMM"
+        },
+        {
+          "type": "formula",
+          "expr": "replace(format(datum.carrosMM, '.2f'), '.', ',') + ' MM'",
+          "as": "carrosTxt"
+        },
+        {
+          "type": "formula",
+          "expr": "replace(format(floor(datum.frotaMM * 10) / 10, '.1f'), '.', ',') + ' MM Unidades'",
+          "as": "frotaTxt"
+        },
+        {
+          "type": "formula",
+          "expr": "datum.carrosVal / datum.frotaVal",
+          "as": "pctVal"
+        },
+        {
+          "type": "formula",
+          "expr": "replace(format(datum.pctVal * 100, '.1f'), '.', ',') + '%'",
+          "as": "pctTxt"
+        },
+        {
+          "type": "formula",
+          "expr": "datum.pctTxt + ' do Total'",
+          "as": "badgeTxt"
+        }
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "description": "Fundo do Cartão com Borda Azul",
+      "type": "rect",
+      "encode": {
+        "enter": {
+          "x": { "value": 0 },
+          "y": { "value": 0 },
+          "width": { "signal": "cardW" },
+          "height": { "signal": "cardH" },
+          "cornerRadius": { "value": 16 },
+          "fill": { "value": "#07172A" },
+          "stroke": { "value": "#0078D4" },
+          "strokeWidth": { "value": 1.5 }
+        }
+      }
+    },
+    {
+      "description": "1. Título do Card",
+      "type": "text",
+      "encode": {
+        "enter": {
+          "x": { "value": 14 },
+          "y": { "value": 22 },
+          "text": { "value": "Carros" },
+          "fill": { "value": "#FFFFFF" },
+          "font": { "value": "Segoe UI, Arial, sans-serif" },
+          "fontSize": { "value": 14 },
+          "fontWeight": { "value": "bold" },
+          "baseline": { "value": "middle" }
+        }
+      }
+    },
+    {
+      "description": "Badge Cápsula no Topo Direito (Borda)",
+      "type": "rect",
+      "encode": {
+        "enter": {
+          "x": { "value": 114 },
+          "y": { "value": 10 },
+          "width": { "value": 84 },
+          "height": { "value": 18 },
+          "cornerRadius": { "value": 9 },
+          "stroke": { "value": "#A16207" },
+          "strokeWidth": { "value": 1.2 },
+          "fill": { "value": "rgba(202, 138, 4, 0.08)" }
+        }
+      }
+    },
+    {
+      "description": "Badge Texto (53,3% do Total)",
+      "type": "text",
+      "from": { "data": "dataset" },
+      "encode": {
+        "enter": {
+          "x": { "value": 156 },
+          "y": { "value": 19 },
+          "text": { "signal": "datum.badgeTxt" },
+          "fill": { "value": "#FBBF24" },
+          "font": { "value": "Segoe UI, Arial, sans-serif" },
+          "fontSize": { "value": 9.5 },
+          "fontWeight": { "value": "bold" },
+          "align": { "value": "center" },
+          "baseline": { "value": "middle" }
+        }
+      }
+    },
+    {
+      "description": "2. Valor Principal (31,41 MM)",
+      "type": "text",
+      "from": { "data": "dataset" },
+      "encode": {
+        "enter": {
+          "x": { "value": 14 },
+          "y": { "value": 46 },
+          "text": { "signal": "datum.carrosTxt" },
+          "fill": { "value": "#FFFFFF" },
+          "font": { "value": "Segoe UI, Arial, sans-serif" },
+          "fontSize": { "value": 24 },
+          "fontWeight": { "value": "bold" },
+          "baseline": { "value": "middle" }
+        }
+      }
+    },
+    {
+      "description": "3. Descritivo Linha 1",
+      "type": "text",
+      "encode": {
+        "enter": {
+          "x": { "value": 14 },
+          "y": { "value": 70 },
+          "text": { "value": "Total Veículos Frota Nacional:" },
+          "fill": { "value": "#94A3B8" },
+          "font": { "value": "Segoe UI, Arial, sans-serif" },
+          "fontSize": { "value": 9.5 },
+          "fontWeight": { "value": 600 },
+          "baseline": { "value": "middle" }
+        }
+      }
+    },
+    {
+      "description": "3. Descritivo Linha 2",
+      "type": "text",
+      "from": { "data": "dataset" },
+      "encode": {
+        "enter": {
+          "x": { "value": 14 },
+          "y": { "value": 82 },
+          "text": { "signal": "datum.frotaTxt" },
+          "fill": { "value": "#94A3B8" },
+          "font": { "value": "Segoe UI, Arial, sans-serif" },
+          "fontSize": { "value": 9.5 },
+          "fontWeight": { "value": 600 },
+          "baseline": { "value": "middle" }
+        }
+      }
+    },
+    {
+      "description": "4. Porcentagem acima da Barra",
+      "type": "text",
+      "from": { "data": "dataset" },
+      "encode": {
+        "enter": {
+          "x": { "signal": "barX + (barW * datum.pctVal)" },
+          "y": { "value": 98 },
+          "text": { "signal": "datum.pctTxt" },
+          "fill": { "value": "#FFFFFF" },
+          "font": { "value": "Segoe UI, Arial, sans-serif" },
+          "fontSize": { "value": 9 },
+          "fontWeight": { "value": "bold" },
+          "align": { "value": "right" },
+          "baseline": { "value": "bottom" }
+        }
+      }
+    },
+    {
+      "description": "4. Barra - Trilho Cinza (Encurtado em 20%)",
+      "type": "rect",
+      "encode": {
+        "enter": {
+          "x": { "signal": "barX" },
+          "y": { "signal": "barY" },
+          "width": { "signal": "barW" },
+          "height": { "signal": "barH" },
+          "cornerRadius": { "value": 2 },
+          "fill": { "value": "#9CA3AF" }
+        }
+      }
+    },
+    {
+      "description": "4. Barra - Progresso Amarelo (Encurtado em 20%)",
+      "type": "rect",
+      "from": { "data": "dataset" },
+      "encode": {
+        "enter": {
+          "x": { "signal": "barX" },
+          "y": { "signal": "barY" },
+          "width": { "signal": "barW * datum.pctVal" },
+          "height": { "signal": "barH" },
+          "cornerRadius": { "value": 2 },
+          "fill": { "value": "#FBBF24" }
+        }
+      }
+    },
+    {
+      "description": "4. Rótulo 0%",
+      "type": "text",
+      "encode": {
+        "enter": {
+          "x": { "signal": "barX" },
+          "y": { "value": 112 },
+          "text": { "value": "0%" },
+          "fill": { "value": "#FFFFFF" },
+          "font": { "value": "Segoe UI, Arial, sans-serif" },
+          "fontSize": { "value": 8.5 },
+          "fontWeight": { "value": "bold" },
+          "align": { "value": "left" },
+          "baseline": { "value": "top" }
+        }
+      }
+    },
+    {
+      "description": "4. Rótulo 100%",
+      "type": "text",
+      "encode": {
+        "enter": {
+          "x": { "signal": "barX + barW" },
+          "y": { "value": 112 },
+          "text": { "value": "100%" },
+          "fill": { "value": "#FFFFFF" },
+          "font": { "value": "Segoe UI, Arial, sans-serif" },
+          "fontSize": { "value": 8.5 },
+          "fontWeight": { "value": "bold" },
+          "align": { "value": "right" },
+          "baseline": { "value": "top" }
+        }
+      }
+    }
+  ]
+}

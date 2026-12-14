@@ -1,0 +1,594 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "Quadro Desempenho por Regiões - Frota Nacional (Deneb / Vega v5)",
+  "width": 440,
+  "height": 296,
+  "padding": 0,
+  "background": "transparent",
+  "data": [
+    {
+      "name": "dataset"
+    },
+    {
+      "name": "filtered_regions",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "formula",
+          "expr": "datum.Regionais != null ? datum.Regionais : (datum['Depara_Municipios[Regionais]'] != null ? datum['Depara_Municipios[Regionais]'] : (datum.Região != null ? datum.Região : (datum['Região'] != null ? datum['Região'] : (datum['Depara_Municipios[Região]'] != null ? datum['Depara_Municipios[Região]'] : (datum.Regiao != null ? datum.Regiao : (datum['Depara_Municipios[Regiao]'] != null ? datum['Depara_Municipios[Regiao]'] : ''))))))",
+          "as": "raw_regionais"
+        },
+        {
+          "type": "filter",
+          "expr": "datum.raw_regionais != null && datum.raw_regionais != '' && datum.raw_regionais != 'SEM INFORMAÇÃO' && datum.raw_regionais != 'Sem Informação' && datum.raw_regionais != 'SEM INFORMACAO'"
+        },
+        {
+          "type": "formula",
+          "expr": "toNumber(datum.Quantidades != null ? datum.Quantidades : (datum['Base Higienizada[Quantidades]'] != null ? datum['Base Higienizada[Quantidades]'] : (datum.Qtd_Veiculos != null ? datum.Qtd_Veiculos : (datum['Qtd_Veiculos'] != null ? datum['Qtd_Veiculos'] : (datum['Qtd. Veículos'] != null ? datum['Qtd. Veículos'] : (datum['I_Frota_por_UF_Municipio_Marca_e_Modelo_Ano_Outubro_2026[Qtd. Veículos]'] != null ? datum['I_Frota_por_UF_Municipio_Marca_e_Modelo_Ano_Outubro_2026[Qtd. Veículos]'] : (datum.Qtd != null ? datum.Qtd : 0)))))))",
+          "as": "raw_qtd"
+        },
+        {
+          "type": "formula",
+          "expr": "datum.raw_regionais == 'SUDESTE' || datum.raw_regionais == 'Sudeste' ? 'Sudeste' : (datum.raw_regionais == 'SUL' || datum.raw_regionais == 'Sul' ? 'Sul' : (datum.raw_regionais == 'NORDESTE' || datum.raw_regionais == 'Nordeste' ? 'Nordeste' : (datum.raw_regionais == 'CENTRO OESTE' || datum.raw_regionais == 'Centro Oeste' ? 'Centro Oeste' : (datum.raw_regionais == 'NORTE' || datum.raw_regionais == 'Norte' ? 'Norte' : datum.raw_regionais))))",
+          "as": "regiao_nome"
+        },
+        {
+          "type": "aggregate",
+          "groupby": [
+            "regiao_nome"
+          ],
+          "fields": [
+            "raw_qtd"
+          ],
+          "ops": [
+            "sum"
+          ],
+          "as": [
+            "qtd"
+          ]
+        },
+        {
+          "type": "joinaggregate",
+          "fields": [
+            "qtd"
+          ],
+          "ops": [
+            "sum"
+          ],
+          "as": [
+            "total_brasil"
+          ]
+        },
+        {
+          "type": "formula",
+          "expr": "datum.total_brasil > 0 ? datum.qtd / datum.total_brasil : 0",
+          "as": "pct"
+        },
+        {
+          "type": "formula",
+          "expr": "datum.qtd >= 1000000 ? replace(format(datum.qtd / 1000000, '.2f'), '.', ',') + ' MM' : (datum.qtd >= 1000 ? replace(format(datum.qtd / 1000, datum.qtd >= 10000 ? '.1f' : '.2f'), '.', ',') + ' Mil' : replace(format(round(datum.qtd), ',d'), ',', '.') + ' Unid.')",
+          "as": "qtd_txt"
+        },
+        {
+          "type": "formula",
+          "expr": "replace(format(datum.pct * 100, '.1f'), '.', ',') + '%'",
+          "as": "pct_txt"
+        },
+        {
+          "type": "collect",
+          "sort": {
+            "field": "qtd",
+            "order": "descending"
+          }
+        },
+        {
+          "type": "window",
+          "ops": [
+            "row_number"
+          ],
+          "as": [
+            "row_idx"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "total_summary",
+      "source": "filtered_regions",
+      "transform": [
+        {
+          "type": "aggregate",
+          "fields": [
+            "qtd"
+          ],
+          "ops": [
+            "sum"
+          ],
+          "as": [
+            "total_qtd"
+          ]
+        },
+        {
+          "type": "formula",
+          "expr": "datum.total_qtd >= 1000000 ? replace(format(datum.total_qtd / 1000000, '.2f'), '.', ',') + ' MM' : (datum.total_qtd >= 1000 ? replace(format(datum.total_qtd / 1000, datum.total_qtd >= 10000 ? '.1f' : '.2f'), '.', ',') + ' Mil' : replace(format(round(datum.total_qtd), ',d'), ',', '.') + ' Unid.')",
+          "as": "total_qtd_txt"
+        }
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "rect",
+      "name": "card_background",
+      "encode": {
+        "enter": {
+          "x": {
+            "value": 0
+          },
+          "y": {
+            "value": 0
+          },
+          "width": {
+            "value": 440
+          },
+          "height": {
+            "value": 296
+          },
+          "fill": {
+            "value": "#07172A"
+          },
+          "stroke": {
+            "value": "#0078D4"
+          },
+          "strokeWidth": {
+            "value": 1.5
+          },
+          "cornerRadius": {
+            "value": 16
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "card_title",
+      "encode": {
+        "enter": {
+          "x": {
+            "value": 16
+          },
+          "y": {
+            "value": 24
+          },
+          "text": {
+            "value": "Desempenho por Regiões"
+          },
+          "fill": {
+            "value": "#FFFFFF"
+          },
+          "fontSize": {
+            "value": 15
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "font": {
+            "value": "Segoe UI, Arial, sans-serif"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "card_subtitle",
+      "encode": {
+        "enter": {
+          "x": {
+            "value": 16
+          },
+          "y": {
+            "value": 41
+          },
+          "text": {
+            "value": "Qtda de Veiculos no YTDA Fotografia da Frota Nacional"
+          },
+          "fill": {
+            "value": "#94A3B8"
+          },
+          "fontSize": {
+            "value": 10
+          },
+          "fontWeight": {
+            "value": "normal"
+          },
+          "font": {
+            "value": "Segoe UI, Arial, sans-serif"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "header_regiao",
+      "encode": {
+        "enter": {
+          "x": {
+            "value": 28
+          },
+          "y": {
+            "value": 63
+          },
+          "text": {
+            "value": "REGIÃO"
+          },
+          "fill": {
+            "value": "#64748B"
+          },
+          "fontSize": {
+            "value": 9.5
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "font": {
+            "value": "Segoe UI, Arial, sans-serif"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "header_qtd",
+      "encode": {
+        "enter": {
+          "x": {
+            "value": 220
+          },
+          "y": {
+            "value": 63
+          },
+          "align": {
+            "value": "right"
+          },
+          "text": {
+            "value": "QTDA YTDA"
+          },
+          "fill": {
+            "value": "#64748B"
+          },
+          "fontSize": {
+            "value": 9.5
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "font": {
+            "value": "Segoe UI, Arial, sans-serif"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "header_pct",
+      "encode": {
+        "enter": {
+          "x": {
+            "value": 414
+          },
+          "y": {
+            "value": 63
+          },
+          "align": {
+            "value": "right"
+          },
+          "text": {
+            "value": "% IMPORTANCIA DO TOTAL"
+          },
+          "fill": {
+            "value": "#64748B"
+          },
+          "fontSize": {
+            "value": 9.5
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "font": {
+            "value": "Segoe UI, Arial, sans-serif"
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "name": "row_capsule",
+      "from": {
+        "data": "filtered_regions"
+      },
+      "encode": {
+        "enter": {
+          "x": {
+            "value": 16
+          },
+          "y": {
+            "signal": "72 + (datum.row_idx - 1) * 34"
+          },
+          "width": {
+            "value": 408
+          },
+          "height": {
+            "value": 27
+          },
+          "cornerRadius": {
+            "value": 7
+          },
+          "fill": {
+            "value": "rgba(15, 23, 42, 0.45)"
+          },
+          "stroke": {
+            "value": "#1E3A5F"
+          },
+          "strokeWidth": {
+            "value": 1
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "row_regiao_nome",
+      "from": {
+        "data": "filtered_regions"
+      },
+      "encode": {
+        "enter": {
+          "x": {
+            "value": 28
+          },
+          "y": {
+            "signal": "72 + (datum.row_idx - 1) * 34 + 13.5"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "field": "regiao_nome"
+          },
+          "fill": {
+            "value": "#FFFFFF"
+          },
+          "fontSize": {
+            "value": 11
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "font": {
+            "value": "Segoe UI, Arial, sans-serif"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "row_qtd",
+      "from": {
+        "data": "filtered_regions"
+      },
+      "encode": {
+        "enter": {
+          "x": {
+            "value": 220
+          },
+          "y": {
+            "signal": "72 + (datum.row_idx - 1) * 34 + 13.5"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "field": "qtd_txt"
+          },
+          "fill": {
+            "value": "#FFFFFF"
+          },
+          "fontSize": {
+            "value": 11
+          },
+          "fontWeight": {
+            "value": "600"
+          },
+          "font": {
+            "value": "Segoe UI, Arial, sans-serif"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "row_pct",
+      "from": {
+        "data": "filtered_regions"
+      },
+      "encode": {
+        "enter": {
+          "x": {
+            "value": 414
+          },
+          "y": {
+            "signal": "72 + (datum.row_idx - 1) * 34 + 13.5"
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "field": "pct_txt"
+          },
+          "fill": {
+            "value": "#FBBF24"
+          },
+          "fontSize": {
+            "value": 11
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "font": {
+            "value": "Segoe UI, Arial, sans-serif"
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "name": "total_capsule",
+      "from": {
+        "data": "total_summary"
+      },
+      "encode": {
+        "enter": {
+          "x": {
+            "value": 16
+          },
+          "y": {
+            "value": 248
+          },
+          "width": {
+            "value": 408
+          },
+          "height": {
+            "value": 32
+          },
+          "cornerRadius": {
+            "value": 7
+          },
+          "fill": {
+            "value": "rgba(99, 102, 241, 0.12)"
+          },
+          "stroke": {
+            "value": "#818CF8"
+          },
+          "strokeWidth": {
+            "value": 1.4
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "total_name",
+      "from": {
+        "data": "total_summary"
+      },
+      "encode": {
+        "enter": {
+          "x": {
+            "value": 28
+          },
+          "y": {
+            "value": 264
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "value": "Total Brasil"
+          },
+          "fill": {
+            "value": "#FFFFFF"
+          },
+          "fontSize": {
+            "value": 11.5
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "font": {
+            "value": "Segoe UI, Arial, sans-serif"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "total_qtd",
+      "from": {
+        "data": "total_summary"
+      },
+      "encode": {
+        "enter": {
+          "x": {
+            "value": 220
+          },
+          "y": {
+            "value": 264
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "field": "total_qtd_txt"
+          },
+          "fill": {
+            "value": "#FFFFFF"
+          },
+          "fontSize": {
+            "value": 11.5
+          },
+          "fontWeight": {
+            "value": "bold"
+          },
+          "font": {
+            "value": "Segoe UI, Arial, sans-serif"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "name": "total_pct",
+      "from": {
+        "data": "total_summary"
+      },
+      "encode": {
+        "enter": {
+          "x": {
+            "value": 414
+          },
+          "y": {
+            "value": 264
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "value": "100,0%"
+          },
+          "fill": {
+            "value": "#FBBF24"
+          },
+          "fontSize": 11,
+          "fontWeight": {
+            "value": "bold"
+          },
+          "font": {
+            "value": "Segoe UI, Arial, sans-serif"
+          }
+        }
+      }
+    }
+  ]
+}

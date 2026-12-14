@@ -1,0 +1,65 @@
+table Depara_Municipios
+	lineageTag: 7a77827c-f1cd-4c8c-b68a-1d08ff400ad3
+
+	column Estado
+		dataType: string
+		lineageTag: d5eba8e4-c9e3-483e-b7ca-8fc320e1d31e
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID Estados e Municipios'
+		dataType: string
+		lineageTag: f5dc17f6-22dc-4ec7-b7c0-04e6c38a49c5
+		summarizeBy: none
+		sourceColumn: ID Estados e Municipios
+
+		annotation SummarizationSetBy = Automatic
+
+	column Municipio
+		dataType: string
+		lineageTag: 00196641-f6b4-4210-953f-8f2aa56f62b9
+		summarizeBy: none
+		sourceColumn: Municipio
+
+		annotation SummarizationSetBy = Automatic
+
+	column UF
+		dataType: string
+		lineageTag: 6a0e6cea-76e0-4d97-b8b3-c1d22d9f056f
+		summarizeBy: none
+		sourceColumn: UF
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo Municipio'
+		dataType: string
+		lineageTag: 266aeb85-1c03-4d47-bdc5-f6b33b0f3e09
+		summarizeBy: none
+		sourceColumn: Tipo Municipio
+
+		annotation SummarizationSetBy = Automatic
+
+	column Regionais
+		dataType: string
+		lineageTag: 9aafa790-553c-45e3-89c6-f222af84e635
+		summarizeBy: none
+		sourceColumn: Regionais
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Depara_Municipios = m
+		mode: import
+		source =
+				let
+				  Origem = Excel.Workbook(File.Contents("C:\000 - Karl\116 - Dashbords\Projetos_Power_BI\Veiculos\000_Bases\De_Para_Estados_Municipios.xlsx"), null, true),
+				  #"Navegação 1" = Origem{[Item = "Depara_Municipios", Kind = "Sheet"]}[Data],
+				  #"Tipo de coluna alterado" = Table.TransformColumnTypes(#"Navegação 1", {{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}, {"Column5", type text}}),
+				  #"Cabeçalhos promovidos" = Table.PromoteHeaders(#"Tipo de coluna alterado", [PromoteAllScalars = true]),
+				  #"Colunas renomeadas" = Table.RenameColumns(#"Cabeçalhos promovidos", {{"ID", "ID Estados e Municipios"}})
+				in
+				  #"Colunas renomeadas"
+
+	annotation PBI_ResultType = Table
+

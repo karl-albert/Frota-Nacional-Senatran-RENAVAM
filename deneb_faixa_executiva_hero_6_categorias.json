@@ -1,0 +1,1479 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "usermeta": {
+    "deneb": {
+      "build": "",
+      "metaVersion": 1,
+      "provider": "vegaLite",
+      "providerVersion": "5.20.1"
+    },
+    "interactivity": {
+      "tooltip": false,
+      "contextMenu": true,
+      "selection": false,
+      "dataPointLimit": 10
+    },
+    "information": {
+      "name": "Faixa Executiva Hero + 6 Categorias",
+      "author": "UX Redesign"
+    },
+    "dataset": [
+      {
+        "key": "__0__",
+        "name": "Total Frota Nacional",
+        "kind": "measure",
+        "type": "numeric"
+      },
+      {
+        "key": "__1__",
+        "name": "Adicao Mensal Frota",
+        "kind": "measure",
+        "type": "numeric"
+      },
+      {
+        "key": "__2__",
+        "name": "Total Carros",
+        "kind": "measure",
+        "type": "numeric"
+      },
+      {
+        "key": "__3__",
+        "name": "Total Motocicletas",
+        "kind": "measure",
+        "type": "numeric"
+      },
+      {
+        "key": "__4__",
+        "name": "Total Comercial Leve",
+        "kind": "measure",
+        "type": "numeric"
+      },
+      {
+        "key": "__5__",
+        "name": "Total Caminhão",
+        "kind": "measure",
+        "type": "numeric"
+      },
+      {
+        "key": "__6__",
+        "name": "Total Ônibus",
+        "kind": "measure",
+        "type": "numeric"
+      },
+      {
+        "key": "__7__",
+        "name": "Total Outros",
+        "kind": "measure",
+        "type": "numeric"
+      },
+      {
+        "key": "__8__",
+        "name": "Mes_Referencia_Ativo",
+        "kind": "measure",
+        "type": "text"
+      }
+    ]
+  },
+  "data": {
+    "name": "dataset"
+  },
+  "background": "transparent",
+  "padding": 0,
+  "spacing": 8,
+  "config": {
+    "font": "Segoe UI, Arial, sans-serif"
+  },
+  "hconcat": [
+    {
+      "width": 212,
+      "height": 102,
+      "padding": 0,
+      "view": {
+        "fill": "#0E223D",
+        "stroke": "#244C7A",
+        "strokeWidth": 1.2,
+        "cornerRadius": 10
+      },
+      "transform": [
+        {
+          "calculate": "isValid(datum['Total Frota Nacional']) ? toNumber(datum['Total Frota Nacional']) : 0",
+          "as": "frota"
+        },
+        {
+          "calculate": "isValid(datum['Adicao Mensal Frota']) && datum['Adicao Mensal Frota'] != null ? toNumber(datum['Adicao Mensal Frota']) : null",
+          "as": "delta"
+        },
+        {
+          "calculate": "((datum.frota) >= 1000000 ? replace(format((datum.frota) / 1000000, '.2f'), '.', ',') + ' MM' : ((datum.frota) >= 1000 ? replace(format((datum.frota) / 1000, (datum.frota) >= 10000 ? '.1f' : '.2f'), '.', ',') + ' Mil' : replace(format(round(datum.frota), ',d'), ',', '.') + ' Unid.'))",
+          "as": "frota_txt"
+        },
+        {
+          "calculate": "datum.delta == null ? 'Base inicial 2026' : (((datum.delta) == null ? 'Base' : (((datum.delta) >= 0 ? '+' : '-') + (abs(datum.delta) >= 1000000 ? replace(format(abs(datum.delta) / 1000000, '.2f'), '.', ',') + ' MM' : (abs(datum.delta) >= 1000 ? replace(format(abs(datum.delta) / 1000, abs(datum.delta) >= 10000 ? '.1f' : '.2f'), '.', ',') + ' Mil' : replace(format(round(abs(datum.delta)), ',d'), ',', '.') + ' Unid.'))))) + ' no mês'",
+          "as": "delta_txt"
+        },
+        {
+          "calculate": "isValid(datum['Mes_Referencia_Ativo']) && datum['Mes_Referencia_Ativo'] !== '' ? datum['Mes_Referencia_Ativo'] + '/26' : '2026'",
+          "as": "mes_badge"
+        }
+      ],
+      "layer": [
+        {
+          "mark": {
+            "type": "text",
+            "text": "FROTA TOTAL (YTD)",
+            "align": "left",
+            "baseline": "top",
+            "color": "#38BDF8",
+            "fontSize": 9.5,
+            "fontWeight": "bold"
+          },
+          "encoding": {
+            "x": {
+              "value": 12
+            },
+            "y": {
+              "value": 11
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "rect",
+            "cornerRadius": 7,
+            "fill": "rgba(56, 189, 248, 0.14)",
+            "stroke": "#38BDF8",
+            "strokeWidth": 1
+          },
+          "encoding": {
+            "x": {
+              "value": 132
+            },
+            "x2": {
+              "value": 202
+            },
+            "y": {
+              "value": 9
+            },
+            "y2": {
+              "value": 25
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "center",
+            "baseline": "middle",
+            "color": "#FFFFFF",
+            "fontSize": 8.5,
+            "fontWeight": "bold"
+          },
+          "encoding": {
+            "x": {
+              "value": 167
+            },
+            "y": {
+              "value": 17
+            },
+            "text": {
+              "field": "mes_badge",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "top",
+            "color": "#FFFFFF",
+            "fontSize": 22.5,
+            "fontWeight": "bold"
+          },
+          "encoding": {
+            "x": {
+              "value": 12
+            },
+            "y": {
+              "value": 30
+            },
+            "text": {
+              "field": "frota_txt",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "top",
+            "color": "#34D399",
+            "fontSize": 9.5,
+            "fontWeight": "bold"
+          },
+          "encoding": {
+            "x": {
+              "value": 12
+            },
+            "y": {
+              "value": 62
+            },
+            "text": {
+              "field": "delta_txt",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "text": "Acumulado nacional (CRV 2026)",
+            "align": "left",
+            "baseline": "top",
+            "color": "#7E93AD",
+            "fontSize": 8.5
+          },
+          "encoding": {
+            "x": {
+              "value": 12
+            },
+            "y": {
+              "value": 81
+            }
+          }
+        }
+      ]
+    },
+    {
+      "width": 160,
+      "height": 102,
+      "padding": 0,
+      "view": {
+        "fill": "#0B1B30",
+        "stroke": "#1A3354",
+        "strokeWidth": 1,
+        "cornerRadius": 10
+      },
+      "transform": [
+        {
+          "calculate": "isValid(datum['Total Carros']) ? toNumber(datum['Total Carros']) : 0",
+          "as": "val"
+        },
+        {
+          "calculate": "isValid(datum['Total Frota Nacional']) ? toNumber(datum['Total Frota Nacional']) : 0",
+          "as": "frota"
+        },
+        {
+          "calculate": "((datum.val) >= 1000000 ? replace(format((datum.val) / 1000000, '.2f'), '.', ',') + ' MM' : ((datum.val) >= 1000 ? replace(format((datum.val) / 1000, (datum.val) >= 10000 ? '.1f' : '.2f'), '.', ',') + ' Mil' : replace(format(round(datum.val), ',d'), ',', '.') + ' Unid.'))",
+          "as": "val_txt"
+        },
+        {
+          "calculate": "datum.frota > 0 ? datum.val / datum.frota : 0",
+          "as": "pct"
+        },
+        {
+          "calculate": "datum.val > 0 ? max(0.03, min(1, datum.pct)) : 0",
+          "as": "pct_bar"
+        },
+        {
+          "calculate": "replace(format(datum.pct * 100, '.1f'), '.', ',') + '%'",
+          "as": "pct_txt"
+        }
+      ],
+      "layer": [
+        {
+          "mark": {
+            "type": "text",
+            "text": "Carros",
+            "align": "left",
+            "baseline": "top",
+            "color": "#F8FAFC",
+            "fontSize": 11,
+            "fontWeight": "bold"
+          },
+          "encoding": {
+            "x": {
+              "value": 10
+            },
+            "y": {
+              "value": 10
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "rect",
+            "cornerRadius": 7,
+            "fill": "rgba(56, 189, 248, 0.12)",
+            "stroke": "#1E466E",
+            "strokeWidth": 1
+          },
+          "encoding": {
+            "x": {
+              "value": 109
+            },
+            "x2": {
+              "value": 151
+            },
+            "y": {
+              "value": 8
+            },
+            "y2": {
+              "value": 24
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "center",
+            "baseline": "middle",
+            "color": "#38BDF8",
+            "fontSize": 8.5,
+            "fontWeight": "bold"
+          },
+          "encoding": {
+            "x": {
+              "value": 130
+            },
+            "y": {
+              "value": 16
+            },
+            "text": {
+              "field": "pct_txt",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "top",
+            "color": "#FFFFFF",
+            "fontSize": 19,
+            "fontWeight": "bold"
+          },
+          "encoding": {
+            "x": {
+              "value": 10
+            },
+            "y": {
+              "value": 30
+            },
+            "text": {
+              "field": "val_txt",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "text": "Passeio • Frota YTD",
+            "align": "left",
+            "baseline": "top",
+            "color": "#7E93AD",
+            "fontSize": 8.5
+          },
+          "encoding": {
+            "x": {
+              "value": 10
+            },
+            "y": {
+              "value": 58
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "bar",
+            "height": 4.5,
+            "color": "#152B49",
+            "cornerRadius": 2
+          },
+          "encoding": {
+            "x": {
+              "datum": 1,
+              "type": "quantitative",
+              "scale": {
+                "domain": [
+                  0,
+                  1
+                ],
+                "range": [
+                  10,
+                  150
+                ]
+              },
+              "axis": null
+            },
+            "x2": {
+              "datum": 0
+            },
+            "y": {
+              "value": 82
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "bar",
+            "height": 4.5,
+            "color": "#38BDF8",
+            "cornerRadius": 2
+          },
+          "encoding": {
+            "x": {
+              "field": "pct_bar",
+              "type": "quantitative",
+              "scale": {
+                "domain": [
+                  0,
+                  1
+                ],
+                "range": [
+                  10,
+                  150
+                ]
+              },
+              "axis": null
+            },
+            "x2": {
+              "datum": 0
+            },
+            "y": {
+              "value": 82
+            }
+          }
+        }
+      ]
+    },
+    {
+      "width": 160,
+      "height": 102,
+      "padding": 0,
+      "view": {
+        "fill": "#0B1B30",
+        "stroke": "#1A3354",
+        "strokeWidth": 1,
+        "cornerRadius": 10
+      },
+      "transform": [
+        {
+          "calculate": "isValid(datum['Total Motocicletas']) ? toNumber(datum['Total Motocicletas']) : 0",
+          "as": "val"
+        },
+        {
+          "calculate": "isValid(datum['Total Frota Nacional']) ? toNumber(datum['Total Frota Nacional']) : 0",
+          "as": "frota"
+        },
+        {
+          "calculate": "((datum.val) >= 1000000 ? replace(format((datum.val) / 1000000, '.2f'), '.', ',') + ' MM' : ((datum.val) >= 1000 ? replace(format((datum.val) / 1000, (datum.val) >= 10000 ? '.1f' : '.2f'), '.', ',') + ' Mil' : replace(format(round(datum.val), ',d'), ',', '.') + ' Unid.'))",
+          "as": "val_txt"
+        },
+        {
+          "calculate": "datum.frota > 0 ? datum.val / datum.frota : 0",
+          "as": "pct"
+        },
+        {
+          "calculate": "datum.val > 0 ? max(0.03, min(1, datum.pct)) : 0",
+          "as": "pct_bar"
+        },
+        {
+          "calculate": "replace(format(datum.pct * 100, '.1f'), '.', ',') + '%'",
+          "as": "pct_txt"
+        }
+      ],
+      "layer": [
+        {
+          "mark": {
+            "type": "text",
+            "text": "Motocicletas",
+            "align": "left",
+            "baseline": "top",
+            "color": "#F8FAFC",
+            "fontSize": 11,
+            "fontWeight": "bold"
+          },
+          "encoding": {
+            "x": {
+              "value": 10
+            },
+            "y": {
+              "value": 10
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "rect",
+            "cornerRadius": 7,
+            "fill": "rgba(56, 189, 248, 0.12)",
+            "stroke": "#1E466E",
+            "strokeWidth": 1
+          },
+          "encoding": {
+            "x": {
+              "value": 109
+            },
+            "x2": {
+              "value": 151
+            },
+            "y": {
+              "value": 8
+            },
+            "y2": {
+              "value": 24
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "center",
+            "baseline": "middle",
+            "color": "#38BDF8",
+            "fontSize": 8.5,
+            "fontWeight": "bold"
+          },
+          "encoding": {
+            "x": {
+              "value": 130
+            },
+            "y": {
+              "value": 16
+            },
+            "text": {
+              "field": "pct_txt",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "top",
+            "color": "#FFFFFF",
+            "fontSize": 19,
+            "fontWeight": "bold"
+          },
+          "encoding": {
+            "x": {
+              "value": 10
+            },
+            "y": {
+              "value": 30
+            },
+            "text": {
+              "field": "val_txt",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "text": "Duas rodas • Frota YTD",
+            "align": "left",
+            "baseline": "top",
+            "color": "#7E93AD",
+            "fontSize": 8.5
+          },
+          "encoding": {
+            "x": {
+              "value": 10
+            },
+            "y": {
+              "value": 58
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "bar",
+            "height": 4.5,
+            "color": "#152B49",
+            "cornerRadius": 2
+          },
+          "encoding": {
+            "x": {
+              "datum": 1,
+              "type": "quantitative",
+              "scale": {
+                "domain": [
+                  0,
+                  1
+                ],
+                "range": [
+                  10,
+                  150
+                ]
+              },
+              "axis": null
+            },
+            "x2": {
+              "datum": 0
+            },
+            "y": {
+              "value": 82
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "bar",
+            "height": 4.5,
+            "color": "#2563EB",
+            "cornerRadius": 2
+          },
+          "encoding": {
+            "x": {
+              "field": "pct_bar",
+              "type": "quantitative",
+              "scale": {
+                "domain": [
+                  0,
+                  1
+                ],
+                "range": [
+                  10,
+                  150
+                ]
+              },
+              "axis": null
+            },
+            "x2": {
+              "datum": 0
+            },
+            "y": {
+              "value": 82
+            }
+          }
+        }
+      ]
+    },
+    {
+      "width": 160,
+      "height": 102,
+      "padding": 0,
+      "view": {
+        "fill": "#0B1B30",
+        "stroke": "#1A3354",
+        "strokeWidth": 1,
+        "cornerRadius": 10
+      },
+      "transform": [
+        {
+          "calculate": "isValid(datum['Total Comercial Leve']) ? toNumber(datum['Total Comercial Leve']) : 0",
+          "as": "val"
+        },
+        {
+          "calculate": "isValid(datum['Total Frota Nacional']) ? toNumber(datum['Total Frota Nacional']) : 0",
+          "as": "frota"
+        },
+        {
+          "calculate": "((datum.val) >= 1000000 ? replace(format((datum.val) / 1000000, '.2f'), '.', ',') + ' MM' : ((datum.val) >= 1000 ? replace(format((datum.val) / 1000, (datum.val) >= 10000 ? '.1f' : '.2f'), '.', ',') + ' Mil' : replace(format(round(datum.val), ',d'), ',', '.') + ' Unid.'))",
+          "as": "val_txt"
+        },
+        {
+          "calculate": "datum.frota > 0 ? datum.val / datum.frota : 0",
+          "as": "pct"
+        },
+        {
+          "calculate": "datum.val > 0 ? max(0.03, min(1, datum.pct)) : 0",
+          "as": "pct_bar"
+        },
+        {
+          "calculate": "replace(format(datum.pct * 100, '.1f'), '.', ',') + '%'",
+          "as": "pct_txt"
+        }
+      ],
+      "layer": [
+        {
+          "mark": {
+            "type": "text",
+            "text": "Comercial Leve",
+            "align": "left",
+            "baseline": "top",
+            "color": "#F8FAFC",
+            "fontSize": 11,
+            "fontWeight": "bold"
+          },
+          "encoding": {
+            "x": {
+              "value": 10
+            },
+            "y": {
+              "value": 10
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "rect",
+            "cornerRadius": 7,
+            "fill": "rgba(56, 189, 248, 0.12)",
+            "stroke": "#1E466E",
+            "strokeWidth": 1
+          },
+          "encoding": {
+            "x": {
+              "value": 109
+            },
+            "x2": {
+              "value": 151
+            },
+            "y": {
+              "value": 8
+            },
+            "y2": {
+              "value": 24
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "center",
+            "baseline": "middle",
+            "color": "#38BDF8",
+            "fontSize": 8.5,
+            "fontWeight": "bold"
+          },
+          "encoding": {
+            "x": {
+              "value": 130
+            },
+            "y": {
+              "value": 16
+            },
+            "text": {
+              "field": "pct_txt",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "top",
+            "color": "#FFFFFF",
+            "fontSize": 19,
+            "fontWeight": "bold"
+          },
+          "encoding": {
+            "x": {
+              "value": 10
+            },
+            "y": {
+              "value": 30
+            },
+            "text": {
+              "field": "val_txt",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "text": "Utilitários e picapes",
+            "align": "left",
+            "baseline": "top",
+            "color": "#7E93AD",
+            "fontSize": 8.5
+          },
+          "encoding": {
+            "x": {
+              "value": 10
+            },
+            "y": {
+              "value": 58
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "bar",
+            "height": 4.5,
+            "color": "#152B49",
+            "cornerRadius": 2
+          },
+          "encoding": {
+            "x": {
+              "datum": 1,
+              "type": "quantitative",
+              "scale": {
+                "domain": [
+                  0,
+                  1
+                ],
+                "range": [
+                  10,
+                  150
+                ]
+              },
+              "axis": null
+            },
+            "x2": {
+              "datum": 0
+            },
+            "y": {
+              "value": 82
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "bar",
+            "height": 4.5,
+            "color": "#0EA5E9",
+            "cornerRadius": 2
+          },
+          "encoding": {
+            "x": {
+              "field": "pct_bar",
+              "type": "quantitative",
+              "scale": {
+                "domain": [
+                  0,
+                  1
+                ],
+                "range": [
+                  10,
+                  150
+                ]
+              },
+              "axis": null
+            },
+            "x2": {
+              "datum": 0
+            },
+            "y": {
+              "value": 82
+            }
+          }
+        }
+      ]
+    },
+    {
+      "width": 160,
+      "height": 102,
+      "padding": 0,
+      "view": {
+        "fill": "#0B1B30",
+        "stroke": "#1A3354",
+        "strokeWidth": 1,
+        "cornerRadius": 10
+      },
+      "transform": [
+        {
+          "calculate": "isValid(datum['Total Caminhão']) ? toNumber(datum['Total Caminhão']) : 0",
+          "as": "val"
+        },
+        {
+          "calculate": "isValid(datum['Total Frota Nacional']) ? toNumber(datum['Total Frota Nacional']) : 0",
+          "as": "frota"
+        },
+        {
+          "calculate": "((datum.val) >= 1000000 ? replace(format((datum.val) / 1000000, '.2f'), '.', ',') + ' MM' : ((datum.val) >= 1000 ? replace(format((datum.val) / 1000, (datum.val) >= 10000 ? '.1f' : '.2f'), '.', ',') + ' Mil' : replace(format(round(datum.val), ',d'), ',', '.') + ' Unid.'))",
+          "as": "val_txt"
+        },
+        {
+          "calculate": "datum.frota > 0 ? datum.val / datum.frota : 0",
+          "as": "pct"
+        },
+        {
+          "calculate": "datum.val > 0 ? max(0.03, min(1, datum.pct)) : 0",
+          "as": "pct_bar"
+        },
+        {
+          "calculate": "replace(format(datum.pct * 100, '.1f'), '.', ',') + '%'",
+          "as": "pct_txt"
+        }
+      ],
+      "layer": [
+        {
+          "mark": {
+            "type": "text",
+            "text": "Caminhões",
+            "align": "left",
+            "baseline": "top",
+            "color": "#F8FAFC",
+            "fontSize": 11,
+            "fontWeight": "bold"
+          },
+          "encoding": {
+            "x": {
+              "value": 10
+            },
+            "y": {
+              "value": 10
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "rect",
+            "cornerRadius": 7,
+            "fill": "rgba(56, 189, 248, 0.12)",
+            "stroke": "#1E466E",
+            "strokeWidth": 1
+          },
+          "encoding": {
+            "x": {
+              "value": 109
+            },
+            "x2": {
+              "value": 151
+            },
+            "y": {
+              "value": 8
+            },
+            "y2": {
+              "value": 24
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "center",
+            "baseline": "middle",
+            "color": "#38BDF8",
+            "fontSize": 8.5,
+            "fontWeight": "bold"
+          },
+          "encoding": {
+            "x": {
+              "value": 130
+            },
+            "y": {
+              "value": 16
+            },
+            "text": {
+              "field": "pct_txt",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "top",
+            "color": "#FFFFFF",
+            "fontSize": 19,
+            "fontWeight": "bold"
+          },
+          "encoding": {
+            "x": {
+              "value": 10
+            },
+            "y": {
+              "value": 30
+            },
+            "text": {
+              "field": "val_txt",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "text": "Carga pesada",
+            "align": "left",
+            "baseline": "top",
+            "color": "#7E93AD",
+            "fontSize": 8.5
+          },
+          "encoding": {
+            "x": {
+              "value": 10
+            },
+            "y": {
+              "value": 58
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "bar",
+            "height": 4.5,
+            "color": "#152B49",
+            "cornerRadius": 2
+          },
+          "encoding": {
+            "x": {
+              "datum": 1,
+              "type": "quantitative",
+              "scale": {
+                "domain": [
+                  0,
+                  1
+                ],
+                "range": [
+                  10,
+                  150
+                ]
+              },
+              "axis": null
+            },
+            "x2": {
+              "datum": 0
+            },
+            "y": {
+              "value": 82
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "bar",
+            "height": 4.5,
+            "color": "#6366F1",
+            "cornerRadius": 2
+          },
+          "encoding": {
+            "x": {
+              "field": "pct_bar",
+              "type": "quantitative",
+              "scale": {
+                "domain": [
+                  0,
+                  1
+                ],
+                "range": [
+                  10,
+                  150
+                ]
+              },
+              "axis": null
+            },
+            "x2": {
+              "datum": 0
+            },
+            "y": {
+              "value": 82
+            }
+          }
+        }
+      ]
+    },
+    {
+      "width": 160,
+      "height": 102,
+      "padding": 0,
+      "view": {
+        "fill": "#0B1B30",
+        "stroke": "#1A3354",
+        "strokeWidth": 1,
+        "cornerRadius": 10
+      },
+      "transform": [
+        {
+          "calculate": "isValid(datum['Total Ônibus']) ? toNumber(datum['Total Ônibus']) : 0",
+          "as": "val"
+        },
+        {
+          "calculate": "isValid(datum['Total Frota Nacional']) ? toNumber(datum['Total Frota Nacional']) : 0",
+          "as": "frota"
+        },
+        {
+          "calculate": "((datum.val) >= 1000000 ? replace(format((datum.val) / 1000000, '.2f'), '.', ',') + ' MM' : ((datum.val) >= 1000 ? replace(format((datum.val) / 1000, (datum.val) >= 10000 ? '.1f' : '.2f'), '.', ',') + ' Mil' : replace(format(round(datum.val), ',d'), ',', '.') + ' Unid.'))",
+          "as": "val_txt"
+        },
+        {
+          "calculate": "datum.frota > 0 ? datum.val / datum.frota : 0",
+          "as": "pct"
+        },
+        {
+          "calculate": "datum.val > 0 ? max(0.03, min(1, datum.pct)) : 0",
+          "as": "pct_bar"
+        },
+        {
+          "calculate": "replace(format(datum.pct * 100, '.1f'), '.', ',') + '%'",
+          "as": "pct_txt"
+        }
+      ],
+      "layer": [
+        {
+          "mark": {
+            "type": "text",
+            "text": "Ônibus",
+            "align": "left",
+            "baseline": "top",
+            "color": "#F8FAFC",
+            "fontSize": 11,
+            "fontWeight": "bold"
+          },
+          "encoding": {
+            "x": {
+              "value": 10
+            },
+            "y": {
+              "value": 10
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "rect",
+            "cornerRadius": 7,
+            "fill": "rgba(56, 189, 248, 0.12)",
+            "stroke": "#1E466E",
+            "strokeWidth": 1
+          },
+          "encoding": {
+            "x": {
+              "value": 109
+            },
+            "x2": {
+              "value": 151
+            },
+            "y": {
+              "value": 8
+            },
+            "y2": {
+              "value": 24
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "center",
+            "baseline": "middle",
+            "color": "#38BDF8",
+            "fontSize": 8.5,
+            "fontWeight": "bold"
+          },
+          "encoding": {
+            "x": {
+              "value": 130
+            },
+            "y": {
+              "value": 16
+            },
+            "text": {
+              "field": "pct_txt",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "top",
+            "color": "#FFFFFF",
+            "fontSize": 19,
+            "fontWeight": "bold"
+          },
+          "encoding": {
+            "x": {
+              "value": 10
+            },
+            "y": {
+              "value": 30
+            },
+            "text": {
+              "field": "val_txt",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "text": "Transporte coletivo",
+            "align": "left",
+            "baseline": "top",
+            "color": "#7E93AD",
+            "fontSize": 8.5
+          },
+          "encoding": {
+            "x": {
+              "value": 10
+            },
+            "y": {
+              "value": 58
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "bar",
+            "height": 4.5,
+            "color": "#152B49",
+            "cornerRadius": 2
+          },
+          "encoding": {
+            "x": {
+              "datum": 1,
+              "type": "quantitative",
+              "scale": {
+                "domain": [
+                  0,
+                  1
+                ],
+                "range": [
+                  10,
+                  150
+                ]
+              },
+              "axis": null
+            },
+            "x2": {
+              "datum": 0
+            },
+            "y": {
+              "value": 82
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "bar",
+            "height": 4.5,
+            "color": "#14B8A6",
+            "cornerRadius": 2
+          },
+          "encoding": {
+            "x": {
+              "field": "pct_bar",
+              "type": "quantitative",
+              "scale": {
+                "domain": [
+                  0,
+                  1
+                ],
+                "range": [
+                  10,
+                  150
+                ]
+              },
+              "axis": null
+            },
+            "x2": {
+              "datum": 0
+            },
+            "y": {
+              "value": 82
+            }
+          }
+        }
+      ]
+    },
+    {
+      "width": 160,
+      "height": 102,
+      "padding": 0,
+      "view": {
+        "fill": "#0B1B30",
+        "stroke": "#1A3354",
+        "strokeWidth": 1,
+        "cornerRadius": 10
+      },
+      "transform": [
+        {
+          "calculate": "isValid(datum['Total Outros']) ? toNumber(datum['Total Outros']) : 0",
+          "as": "val"
+        },
+        {
+          "calculate": "isValid(datum['Total Frota Nacional']) ? toNumber(datum['Total Frota Nacional']) : 0",
+          "as": "frota"
+        },
+        {
+          "calculate": "((datum.val) >= 1000000 ? replace(format((datum.val) / 1000000, '.2f'), '.', ',') + ' MM' : ((datum.val) >= 1000 ? replace(format((datum.val) / 1000, (datum.val) >= 10000 ? '.1f' : '.2f'), '.', ',') + ' Mil' : replace(format(round(datum.val), ',d'), ',', '.') + ' Unid.'))",
+          "as": "val_txt"
+        },
+        {
+          "calculate": "datum.frota > 0 ? datum.val / datum.frota : 0",
+          "as": "pct"
+        },
+        {
+          "calculate": "datum.val > 0 ? max(0.03, min(1, datum.pct)) : 0",
+          "as": "pct_bar"
+        },
+        {
+          "calculate": "replace(format(datum.pct * 100, '.1f'), '.', ',') + '%'",
+          "as": "pct_txt"
+        }
+      ],
+      "layer": [
+        {
+          "mark": {
+            "type": "text",
+            "text": "Outros",
+            "align": "left",
+            "baseline": "top",
+            "color": "#F8FAFC",
+            "fontSize": 11,
+            "fontWeight": "bold"
+          },
+          "encoding": {
+            "x": {
+              "value": 10
+            },
+            "y": {
+              "value": 10
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "rect",
+            "cornerRadius": 7,
+            "fill": "rgba(56, 189, 248, 0.12)",
+            "stroke": "#1E466E",
+            "strokeWidth": 1
+          },
+          "encoding": {
+            "x": {
+              "value": 109
+            },
+            "x2": {
+              "value": 151
+            },
+            "y": {
+              "value": 8
+            },
+            "y2": {
+              "value": 24
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "center",
+            "baseline": "middle",
+            "color": "#38BDF8",
+            "fontSize": 8.5,
+            "fontWeight": "bold"
+          },
+          "encoding": {
+            "x": {
+              "value": 130
+            },
+            "y": {
+              "value": 16
+            },
+            "text": {
+              "field": "pct_txt",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "top",
+            "color": "#FFFFFF",
+            "fontSize": 19,
+            "fontWeight": "bold"
+          },
+          "encoding": {
+            "x": {
+              "value": 10
+            },
+            "y": {
+              "value": 30
+            },
+            "text": {
+              "field": "val_txt",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "text": "Reboques e demais",
+            "align": "left",
+            "baseline": "top",
+            "color": "#7E93AD",
+            "fontSize": 8.5
+          },
+          "encoding": {
+            "x": {
+              "value": 10
+            },
+            "y": {
+              "value": 58
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "bar",
+            "height": 4.5,
+            "color": "#152B49",
+            "cornerRadius": 2
+          },
+          "encoding": {
+            "x": {
+              "datum": 1,
+              "type": "quantitative",
+              "scale": {
+                "domain": [
+                  0,
+                  1
+                ],
+                "range": [
+                  10,
+                  150
+                ]
+              },
+              "axis": null
+            },
+            "x2": {
+              "datum": 0
+            },
+            "y": {
+              "value": 82
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "bar",
+            "height": 4.5,
+            "color": "#64748B",
+            "cornerRadius": 2
+          },
+          "encoding": {
+            "x": {
+              "field": "pct_bar",
+              "type": "quantitative",
+              "scale": {
+                "domain": [
+                  0,
+                  1
+                ],
+                "range": [
+                  10,
+                  150
+                ]
+              },
+              "axis": null
+            },
+            "x2": {
+              "datum": 0
+            },
+            "y": {
+              "value": 82
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

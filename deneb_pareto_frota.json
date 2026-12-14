@@ -1,0 +1,138 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Curva de Pareto - Estilo Dark Indigo (Deneb / Vega-Lite)",
+  "data": { "name": "dataset" },
+  "background": "transparent",
+  "transform": [
+    {
+      "filter": "datum.Marca != null && datum.Marca != '' && datum.Marca != '(Em branco)' && datum.Marca != 'null'"
+    },
+    {
+      "window": [{ "op": "sum", "field": "Qtd_Veiculos", "as": "VolumeAcumulado" }],
+      "sort": [{ "field": "Qtd_Veiculos", "order": "descending" }]
+    },
+    {
+      "joinaggregate": [{ "op": "sum", "field": "Qtd_Veiculos", "as": "TotalGeral" }]
+    },
+    {
+      "calculate": "(datum.VolumeAcumulado / datum.TotalGeral) * 100",
+      "as": "PercentualAcumulado"
+    }
+  ],
+  "encoding": {
+    "x": {
+      "field": "Marca",
+      "type": "nominal",
+      "sort": { "field": "Qtd_Veiculos", "order": "descending" },
+      "axis": {
+        "title": null,
+        "labelColor": "#94A3B8",
+        "labelFontSize": 12,
+        "labelFont": "Segoe UI, sans-serif",
+        "labelFontWeight": 600,
+        "domainColor": "#1E293B",
+        "tickColor": "transparent"
+      }
+    }
+  },
+  "layer": [
+    {
+      "description": "Barras com Gradiente Ciano / Índigo",
+      "mark": {
+        "type": "bar",
+        "cornerRadiusTopLeft": 8,
+        "cornerRadiusTopRight": 8,
+        "width": { "band": 0.55 },
+        "color": {
+          "gradient": "linear",
+          "stops": [
+            { "offset": 0, "color": "#00F0FF" },
+            { "offset": 1, "color": "#1E3A8A" }
+          ],
+          "x1": 0, "y1": 0,
+          "x2": 0, "y2": 1
+        }
+      },
+      "encoding": {
+        "y": {
+          "field": "Qtd_Veiculos",
+          "type": "quantitative",
+          "axis": {
+            "title": null,
+            "labelColor": "#94A3B8",
+            "labelFontSize": 11,
+            "gridColor": "rgba(42, 60, 115, 0.35)",
+            "gridDash": [4, 4],
+            "format": ".2s"
+          }
+        },
+        "tooltip": [
+          { "field": "Marca", "title": "Marca" },
+          { "field": "Qtd_Veiculos", "title": "Total Veículos", "format": ",.0f" }
+        ]
+      }
+    },
+    {
+      "description": "Rótulo de Texto no Topo da Barra",
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "baseline": "bottom",
+        "dy": -6,
+        "color": "#F8FAFC",
+        "fontSize": 11,
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "y": { "field": "Qtd_Veiculos", "type": "quantitative" },
+        "text": { "field": "Qtd_Veiculos", "type": "quantitative", "format": ".2s" }
+      }
+    },
+    {
+      "description": "Linha da Curva de Pareto em Laranja",
+      "mark": {
+        "type": "line",
+        "color": "#F59E0B",
+        "strokeWidth": 3,
+        "interpolate": "monotone"
+      },
+      "encoding": {
+        "y": {
+          "field": "PercentualAcumulado",
+          "type": "quantitative",
+          "scale": { "domain": [0, 100] },
+          "axis": {
+            "title": null,
+            "orient": "right",
+            "labelColor": "#F59E0B",
+            "labelFontSize": 11,
+            "grid": false,
+            "format": ".0f",
+            "labelExpr": "datum.value + '%'"
+          }
+        }
+      }
+    },
+    {
+      "description": "Pontos Marcadores da Linha Laranja",
+      "mark": {
+        "type": "point",
+        "color": "#F59E0B",
+        "fill": "#0A1026",
+        "strokeWidth": 2.5,
+        "size": 80
+      },
+      "encoding": {
+        "y": {
+          "field": "PercentualAcumulado",
+          "type": "quantitative",
+          "scale": { "domain": [0, 100] }
+        },
+        "tooltip": [
+          { "field": "Marca", "title": "Marca" },
+          { "field": "PercentualAcumulado", "title": "% Acumulado", "format": ".1f" }
+        ]
+      }
+    }
+  ]
+}

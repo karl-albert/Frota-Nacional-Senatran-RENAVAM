@@ -1,0 +1,489 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "usermeta": {
+    "deneb": {
+      "build": "",
+      "metaVersion": 1,
+      "provider": "vegaLite",
+      "providerVersion": "5.20.1"
+    },
+    "interactivity": {
+      "tooltip": true,
+      "contextMenu": true,
+      "selection": false,
+      "dataPointLimit": 50
+    },
+    "information": {
+      "name": "Veículos por Ano de Fabricação (Últimos 5 Anos do Filtro)",
+      "description": "Bar chart showing max numeric year and up to 4 prior years (5-year window) while keeping 100% of filtered fleet in % denominator and header summary",
+      "author": "Antigravity"
+    },
+    "dataset": [
+      {
+        "key": "__0__",
+        "name": "Ano Fabricação Veículo CRV",
+        "description": "Arraste 'I_Frota_por_UF_Municipio_Marca_e_Modelo_Ano_Outubro_2026'[Ano Fabricação Veículo CRV]",
+        "kind": "column",
+        "type": "text"
+      },
+      {
+        "key": "__1__",
+        "name": "Quantidades",
+        "description": "Arraste a medida [Quantidades] (ou [Qtd_Veiculos])",
+        "kind": "measure",
+        "type": "numeric"
+      }
+    ]
+  },
+  "width": "container",
+  "height": 296,
+  "padding": 0,
+  "background": "transparent",
+  "view": {
+    "fill": "#07172A",
+    "stroke": "#0078D4",
+    "strokeWidth": 1.5,
+    "cornerRadius": 16
+  },
+  "config": {
+    "font": "Segoe UI, Arial, sans-serif"
+  },
+  "layer": [
+    {
+      "description": "1. Cabeçalho Estático - Título",
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "text": "Frota por Ano de Fabricação",
+        "align": "left",
+        "baseline": "top",
+        "color": "#FFFFFF",
+        "fontSize": 18,
+        "fontWeight": "bold",
+        "font": "Segoe UI, Arial, sans-serif"
+      },
+      "encoding": {
+        "x": {
+          "value": 18
+        },
+        "y": {
+          "value": 14
+        }
+      }
+    },
+    {
+      "description": "1. Cabeçalho Estático - Subtítulo",
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "text": "Últimos 5 anos do filtro • % sobre 100% da seleção",
+        "align": "left",
+        "baseline": "top",
+        "color": "#94A3B8",
+        "fontSize": 13,
+        "fontWeight": "normal",
+        "font": "Segoe UI, Arial, sans-serif"
+      },
+      "encoding": {
+        "x": {
+          "value": 18
+        },
+        "y": {
+          "value": 38
+        }
+      }
+    },
+    {
+      "description": "2. Camada dos Dados (Barras dos Últimos 5 Anos + Resumo 100%)",
+      "data": {
+        "name": "dataset"
+      },
+      "transform": [
+        {
+          "calculate": "isValid(datum['Ano Fabricação Veículo CRV']) ? trim(toString(datum['Ano Fabricação Veículo CRV'])) : (isValid(datum['I_Frota_por_UF_Municipio_Marca_e_Modelo_Ano_Outubro_2026[Ano Fabricação Veículo CRV]']) ? trim(toString(datum['I_Frota_por_UF_Municipio_Marca_e_Modelo_Ano_Outubro_2026[Ano Fabricação Veículo CRV]'])) : (isValid(datum['Ano']) ? trim(toString(datum['Ano'])) : ''))",
+          "as": "raw_ano"
+        },
+        {
+          "calculate": "isValid(datum['Quantidades']) ? toNumber(datum['Quantidades']) : (isValid(datum['Base Higienizada[Quantidades]']) ? toNumber(datum['Base Higienizada[Quantidades]']) : (isValid(datum['Qtd_Veiculos']) ? toNumber(datum['Qtd_Veiculos']) : (isValid(datum['Qtd Veículos']) ? toNumber(datum['Qtd Veículos']) : (isValid(datum['Qtd. Veículos']) ? toNumber(datum['Qtd. Veículos']) : 0))))",
+          "as": "raw_qtd"
+        },
+        {
+          "filter": "isValid(datum.raw_qtd) && isFinite(datum.raw_qtd) && datum.raw_qtd > 0"
+        },
+        {
+          "calculate": "length(datum.raw_ano) === 4 && isFinite(toNumber(datum.raw_ano)) && toNumber(datum.raw_ano) >= 1800 && toNumber(datum.raw_ano) <= 2100 ? floor(toNumber(datum.raw_ano)) : -1",
+          "as": "ano_num"
+        },
+        {
+          "aggregate": [
+            {
+              "op": "sum",
+              "field": "raw_qtd",
+              "as": "qtd"
+            }
+          ],
+          "groupby": [
+            "ano_num"
+          ]
+        },
+        {
+          "joinaggregate": [
+            {
+              "op": "sum",
+              "field": "qtd",
+              "as": "grand_total"
+            },
+            {
+              "op": "max",
+              "field": "ano_num",
+              "as": "max_ano"
+            }
+          ]
+        },
+        {
+          "calculate": "datum.max_ano > 0 ? (datum.ano_num > 0 && datum.ano_num >= datum.max_ano - 4) : true",
+          "as": "in_window"
+        },
+        {
+          "calculate": "datum.in_window ? datum.qtd : 0",
+          "as": "win_qtd_part"
+        },
+        {
+          "calculate": "datum.in_window ? 0 : datum.qtd",
+          "as": "outros_qtd_part"
+        },
+        {
+          "calculate": "datum.in_window && datum.ano_num > 0 ? datum.ano_num : 99999",
+          "as": "win_ano_sort"
+        },
+        {
+          "joinaggregate": [
+            {
+              "op": "sum",
+              "field": "win_qtd_part",
+              "as": "window_total"
+            },
+            {
+              "op": "sum",
+              "field": "outros_qtd_part",
+              "as": "outros_total"
+            },
+            {
+              "op": "max",
+              "field": "win_qtd_part",
+              "as": "top_win_qtd"
+            },
+            {
+              "op": "min",
+              "field": "win_ano_sort",
+              "as": "min_win_ano"
+            }
+          ]
+        },
+        {
+          "filter": "datum.in_window"
+        },
+        {
+          "window": [
+            {
+              "op": "row_number",
+              "as": "row_i"
+            }
+          ],
+          "sort": [
+            {
+              "field": "ano_num",
+              "order": "ascending"
+            }
+          ],
+          "frame": [
+            null,
+            null
+          ]
+        },
+        {
+          "calculate": "datum.ano_num > 0 ? toString(datum.ano_num) : 'SEM INFO'",
+          "as": "ano_label"
+        },
+        {
+          "calculate": "datum.grand_total > 0 ? datum.qtd / datum.grand_total : 0",
+          "as": "bar_pct"
+        },
+        {
+          "calculate": "min(246, 250 - (datum.top_win_qtd > 0 ? (datum.qtd / datum.top_win_qtd) * 136 : 0))",
+          "as": "bar_y"
+        },
+        {
+          "calculate": "datum.qtd >= 1000000 ? replace(format(datum.qtd / 1000000, '.2f'), '.', ',') + ' MM' : (datum.qtd >= 1000 ? replace(format(datum.qtd / 1000, datum.qtd >= 10000 ? '.1f' : '.2f'), '.', ',') + ' Mil' : replace(format(round(datum.qtd), ',d'), ',', '.') + ' Unid.')",
+          "as": "qtd_label"
+        },
+        {
+          "calculate": "replace(format(datum.bar_pct * 100, '.1f'), '.', ',') + '%'",
+          "as": "pct_label"
+        },
+        {
+          "calculate": "datum.grand_total >= 1000000 ? replace(format(datum.grand_total / 1000000, '.2f'), '.', ',') + ' MM' : (datum.grand_total >= 1000 ? replace(format(datum.grand_total / 1000, datum.grand_total >= 10000 ? '.1f' : '.2f'), '.', ',') + ' Mil' : replace(format(round(datum.grand_total), ',d'), ',', '.') + ' Unid.')",
+          "as": "grand_txt"
+        },
+        {
+          "calculate": "datum.window_total >= 1000000 ? replace(format(datum.window_total / 1000000, '.2f'), '.', ',') + ' MM' : (datum.window_total >= 1000 ? replace(format(datum.window_total / 1000, datum.window_total >= 10000 ? '.1f' : '.2f'), '.', ',') + ' Mil' : replace(format(round(datum.window_total), ',d'), ',', '.') + ' Unid.')",
+          "as": "win_txt"
+        },
+        {
+          "calculate": "datum.outros_total >= 1000000 ? replace(format(datum.outros_total / 1000000, '.2f'), '.', ',') + ' MM' : (datum.outros_total >= 1000 ? replace(format(datum.outros_total / 1000, datum.outros_total >= 10000 ? '.1f' : '.2f'), '.', ',') + ' Mil' : replace(format(round(datum.outros_total), ',d'), ',', '.') + ' Unid.')",
+          "as": "outros_txt"
+        },
+        {
+          "calculate": "datum.grand_total > 0 ? replace(format((datum.window_total / datum.grand_total) * 100, '.1f'), '.', ',') + '%' : '0,0%'",
+          "as": "win_pct_txt"
+        },
+        {
+          "calculate": "datum.grand_total > 0 ? replace(format((datum.outros_total / datum.grand_total) * 100, '.1f'), '.', ',') + '%' : '0,0%'",
+          "as": "outros_pct_txt"
+        },
+        {
+          "calculate": "datum.max_ano > 0 ? (datum.min_win_ano === datum.max_ano ? toString(datum.max_ano) : toString(datum.min_win_ano) + '–' + toString(datum.max_ano)) : 'SEM INFO'",
+          "as": "janela_label"
+        },
+        {
+          "calculate": "datum.outros_total > 0 ? ('Janela ' + datum.janela_label + ': ' + datum.win_txt + ' (' + datum.win_pct_txt + ')  •  Demais/S.Info: ' + datum.outros_txt + ' (' + datum.outros_pct_txt + ')') : ('Exibindo 100% da seleção (' + datum.janela_label + '): ' + datum.grand_txt)",
+          "as": "resumo_txt"
+        }
+      ],
+      "layer": [
+        {
+          "description": "Resumo Dinâmico no Topo",
+          "transform": [
+            {
+              "filter": "datum.row_i === 1"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "top",
+            "fontSize": 10.5,
+            "fontWeight": "bold",
+            "color": "#38BDF8"
+          },
+          "encoding": {
+            "x": {
+              "value": 18
+            },
+            "y": {
+              "value": 59
+            },
+            "text": {
+              "field": "resumo_txt",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "description": "Barras por Ano",
+          "mark": {
+            "type": "rect",
+            "width": {
+              "band": 0.56
+            },
+            "cornerRadiusTopLeft": 4,
+            "cornerRadiusTopRight": 4,
+            "tooltip": true
+          },
+          "encoding": {
+            "x": {
+              "field": "ano_label",
+              "type": "nominal",
+              "sort": {
+                "field": "ano_num",
+                "order": "ascending"
+              },
+              "scale": {
+                "paddingInner": 0.25,
+                "paddingOuter": 0.35
+              },
+              "axis": null
+            },
+            "y": {
+              "field": "bar_y",
+              "type": "quantitative",
+              "scale": {
+                "domain": [
+                  0,
+                  296
+                ],
+                "range": [
+                  0,
+                  296
+                ]
+              },
+              "axis": null
+            },
+            "y2": {
+              "value": 250
+            },
+            "color": {
+              "condition": [
+                {
+                  "test": "datum.ano_num <= 0",
+                  "value": "#334155"
+                },
+                {
+                  "test": "datum.qtd === datum.top_win_qtd",
+                  "value": "#38BDF8"
+                }
+              ],
+              "value": "#2563EB"
+            },
+            "tooltip": [
+              {
+                "field": "ano_label",
+                "type": "nominal",
+                "title": "Ano"
+              },
+              {
+                "field": "qtd",
+                "type": "quantitative",
+                "title": "Qtd Veículos",
+                "format": ",.0f"
+              },
+              {
+                "field": "pct_label",
+                "type": "nominal",
+                "title": "% do Total"
+              },
+              {
+                "field": "grand_txt",
+                "type": "nominal",
+                "title": "Total Frota (Filtro)"
+              },
+              {
+                "field": "outros_txt",
+                "type": "nominal",
+                "title": "Demais Anos / S.Info"
+              }
+            ]
+          }
+        },
+        {
+          "description": "Quantidade acima da barra",
+          "mark": {
+            "type": "text",
+            "align": "center",
+            "baseline": "bottom",
+            "dy": -17,
+            "fontSize": 11.5,
+            "fontWeight": "bold",
+            "color": "#FFFFFF"
+          },
+          "encoding": {
+            "x": {
+              "field": "ano_label",
+              "type": "nominal",
+              "sort": {
+                "field": "ano_num",
+                "order": "ascending"
+              }
+            },
+            "y": {
+              "field": "bar_y",
+              "type": "quantitative",
+              "scale": {
+                "domain": [
+                  0,
+                  296
+                ],
+                "range": [
+                  0,
+                  296
+                ]
+              },
+              "axis": null
+            },
+            "text": {
+              "field": "qtd_label",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "description": "% sobre 100% da seleção acima da barra",
+          "mark": {
+            "type": "text",
+            "align": "center",
+            "baseline": "bottom",
+            "dy": -4,
+            "fontSize": 10.5,
+            "fontWeight": "bold",
+            "color": "#94A3B8"
+          },
+          "encoding": {
+            "x": {
+              "field": "ano_label",
+              "type": "nominal",
+              "sort": {
+                "field": "ano_num",
+                "order": "ascending"
+              }
+            },
+            "y": {
+              "field": "bar_y",
+              "type": "quantitative",
+              "scale": {
+                "domain": [
+                  0,
+                  296
+                ],
+                "range": [
+                  0,
+                  296
+                ]
+              },
+              "axis": null
+            },
+            "text": {
+              "field": "pct_label",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "description": "Rótulo do Ano no eixo X",
+          "mark": {
+            "type": "text",
+            "align": "center",
+            "baseline": "top",
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "color": "#CBD5E1"
+          },
+          "encoding": {
+            "x": {
+              "field": "ano_label",
+              "type": "nominal",
+              "sort": {
+                "field": "ano_num",
+                "order": "ascending"
+              }
+            },
+            "y": {
+              "value": 258
+            },
+            "text": {
+              "field": "ano_label",
+              "type": "nominal"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

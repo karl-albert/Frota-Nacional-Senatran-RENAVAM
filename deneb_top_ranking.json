@@ -1,0 +1,109 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Top 6 Marcas - Estilo Dark Indigo (Deneb / Vega-Lite)",
+  "data": { "name": "dataset" },
+  "background": "transparent",
+  "transform": [
+    {
+      "filter": "datum.Marca != null && datum.Marca != '' && datum.Marca != '(Em branco)' && datum.Marca != 'null'"
+    },
+    {
+      "window": [{ "op": "rank", "as": "ranking" }],
+      "sort": [{ "field": "Qtd_Veiculos", "order": "descending" }]
+    },
+    {
+      "filter": "datum.ranking <= 6"
+    },
+    {
+      "joinaggregate": [{ "op": "max", "field": "Qtd_Veiculos", "as": "MaxQtd" }]
+    }
+  ],
+  "encoding": {
+    "y": {
+      "field": "Marca",
+      "type": "nominal",
+      "sort": { "field": "Qtd_Veiculos", "order": "descending" },
+      "axis": {
+        "title": null,
+        "labelColor": "#F8FAFC",
+        "labelFontSize": 12,
+        "labelFont": "Segoe UI, sans-serif",
+        "labelFontWeight": "bold",
+        "labelPadding": 10,
+        "domain": false,
+        "ticks": false
+      }
+    }
+  },
+  "layer": [
+    {
+      "description": "Trilho de Fundo Escuro",
+      "mark": {
+        "type": "bar",
+        "cornerRadius": 10,
+        "height": 16,
+        "color": "#151F3C"
+      },
+      "encoding": {
+        "x": {
+          "field": "MaxQtd",
+          "type": "quantitative",
+          "axis": null
+        }
+      }
+    },
+    {
+      "description": "Barra Pílula com Gradiente Azul e Ciano",
+      "mark": {
+        "type": "bar",
+        "cornerRadius": 10,
+        "height": 16,
+        "color": {
+          "gradient": "linear",
+          "stops": [
+            { "offset": 0, "color": "#1E3A8A" },
+            { "offset": 1, "color": "#00F0FF" }
+          ],
+          "x1": 0, "y1": 0,
+          "x2": 1, "y2": 0
+        }
+      },
+      "encoding": {
+        "x": {
+          "field": "Qtd_Veiculos",
+          "type": "quantitative",
+          "axis": null
+        },
+        "tooltip": [
+          { "field": "ranking", "title": "Posição" },
+          { "field": "Marca", "title": "Marca" },
+          { "field": "Qtd_Veiculos", "title": "Total de Veículos", "format": ",.0f" }
+        ]
+      }
+    },
+    {
+      "description": "Rótulo com Valor Formatado à Direita",
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "middle",
+        "dx": 10,
+        "color": "#00F0FF",
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "font": "Segoe UI, sans-serif"
+      },
+      "encoding": {
+        "x": {
+          "field": "Qtd_Veiculos",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "Qtd_Veiculos",
+          "type": "quantitative",
+          "format": ".2s"
+        }
+      }
+    }
+  ]
+}

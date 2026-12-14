@@ -1,0 +1,1005 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "usermeta": {
+    "deneb": {
+      "build": "",
+      "metaVersion": 1,
+      "provider": "vegaLite",
+      "providerVersion": "5.20.1"
+    },
+    "interactivity": {
+      "tooltip": true,
+      "contextMenu": true,
+      "selection": false,
+      "dataPointLimit": 200
+    },
+    "information": {
+      "name": "Eletrificação Nacional (12 Meses Empilhado %)",
+      "description": "Barras empilhadas 100% mês a mês (Jan a Dez em ordem cronológica): Elétricos e Híbridos (#87FD9D) vs Combustão (#8A33D6)",
+      "author": "Antigravity"
+    },
+    "dataset": [
+      {
+        "key": "__0__",
+        "name": "Mês",
+        "description": "Arraste 'Frota'[Mês] (ou 'Frota'[Mês Abrev])",
+        "kind": "column",
+        "type": "text"
+      },
+      {
+        "key": "__1__",
+        "name": "Tipo de Combustível",
+        "description": "Arraste 'Modelos e Combustíveis'[Tipo de Combustível]",
+        "kind": "column",
+        "type": "text"
+      },
+      {
+        "key": "__2__",
+        "name": "Quantidades",
+        "description": "Arraste a medida [Quantidades] (ou [Qtd_Veiculos])",
+        "kind": "measure",
+        "type": "numeric"
+      }
+    ]
+  },
+  "width": "container",
+  "height": 444,
+  "padding": 0,
+  "background": "transparent",
+  "view": {
+    "fill": "#07172A",
+    "stroke": "#0078D4",
+    "strokeWidth": 1.5,
+    "cornerRadius": 16
+  },
+  "config": {
+    "font": "Segoe UI, Arial, sans-serif"
+  },
+  "layer": [
+    {
+      "description": "1. Cabeçalho Estático - Título",
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "text": "Eletrificação Nacional",
+        "align": "left",
+        "baseline": "top",
+        "color": "#FFFFFF",
+        "fontSize": 18,
+        "fontWeight": "bold",
+        "font": "Segoe UI, Arial, sans-serif"
+      },
+      "encoding": {
+        "x": {
+          "value": 18
+        },
+        "y": {
+          "value": 14
+        }
+      }
+    },
+    {
+      "description": "1. Cabeçalho Estático - Subtítulo",
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "text": "Participação mensal (12 meses em ordem cronológica) • Elétricos e Híbridos vs Combustão",
+        "align": "left",
+        "baseline": "top",
+        "color": "#94A3B8",
+        "fontSize": 13,
+        "fontWeight": "normal",
+        "font": "Segoe UI, Arial, sans-serif"
+      },
+      "encoding": {
+        "x": {
+          "value": 18
+        },
+        "y": {
+          "value": 38
+        }
+      }
+    },
+    {
+      "description": "1. Legenda Estática - Elétricos e Híbridos",
+      "data": {
+        "values": [
+          {}
+        ]
+      },
+      "layer": [
+        {
+          "mark": {
+            "type": "rect",
+            "width": 10,
+            "height": 10,
+            "cornerRadius": 2,
+            "color": "#87FD9D"
+          },
+          "encoding": {
+            "x": {
+              "value": 23
+            },
+            "y": {
+              "value": 85
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "text": "Elétricos e Híbridos (Elétrico + Híbrido + Híbrido Plug-in)",
+            "align": "left",
+            "baseline": "middle",
+            "color": "#CBD5E1",
+            "fontSize": 10.5,
+            "fontWeight": "600"
+          },
+          "encoding": {
+            "x": {
+              "value": 34
+            },
+            "y": {
+              "value": 85
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "rect",
+            "width": 10,
+            "height": 10,
+            "cornerRadius": 2,
+            "color": "#8A33D6"
+          },
+          "encoding": {
+            "x": {
+              "value": 360
+            },
+            "y": {
+              "value": 85
+            }
+          }
+        },
+        {
+          "mark": {
+            "type": "text",
+            "text": "Combustão (Álcool + Diesel + Flex + Gasolina)",
+            "align": "left",
+            "baseline": "middle",
+            "color": "#CBD5E1",
+            "fontSize": 10.5,
+            "fontWeight": "600"
+          },
+          "encoding": {
+            "x": {
+              "value": 371
+            },
+            "y": {
+              "value": 85
+            }
+          }
+        }
+      ]
+    },
+    {
+      "description": "2. Grade Fixa de 12 Posições (Jan a Dez em Ordem Cronológica)",
+      "data": {
+        "values": [
+          { "mes_num": 1, "mes_abrev": "Jan", "mes_nome": "Janeiro", "status": "Sem dados carregados" },
+          { "mes_num": 2, "mes_abrev": "Fev", "mes_nome": "Fevereiro", "status": "Sem dados carregados" },
+          { "mes_num": 3, "mes_abrev": "Mar", "mes_nome": "Março", "status": "Sem dados carregados" },
+          { "mes_num": 4, "mes_abrev": "Abr", "mes_nome": "Abril", "status": "Sem dados carregados" },
+          { "mes_num": 5, "mes_abrev": "Mai", "mes_nome": "Maio", "status": "Sem dados carregados" },
+          { "mes_num": 6, "mes_abrev": "Jun", "mes_nome": "Junho", "status": "Sem dados carregados" },
+          { "mes_num": 7, "mes_abrev": "Jul", "mes_nome": "Julho", "status": "Sem dados carregados" },
+          { "mes_num": 8, "mes_abrev": "Ago", "mes_nome": "Agosto", "status": "Sem dados carregados" },
+          { "mes_num": 9, "mes_abrev": "Set", "mes_nome": "Setembro", "status": "Sem dados carregados" },
+          { "mes_num": 10, "mes_abrev": "Out", "mes_nome": "Outubro", "status": "Sem dados carregados" },
+          { "mes_num": 11, "mes_abrev": "Nov", "mes_nome": "Novembro", "status": "Sem dados carregados" },
+          { "mes_num": 12, "mes_abrev": "Dez", "mes_nome": "Dezembro", "status": "Sem dados carregados" }
+        ]
+      },
+      "layer": [
+        {
+          "description": "Slot de fundo reservado para cada um dos 12 meses",
+          "mark": {
+            "type": "rect",
+            "width": {
+              "band": 0.74
+            },
+            "cornerRadius": 4,
+            "fill": "#0B1E36",
+            "stroke": "#1E3A5F",
+            "strokeWidth": 0.8,
+            "tooltip": true
+          },
+          "encoding": {
+            "x": {
+              "field": "mes_abrev",
+              "type": "nominal",
+              "scale": {
+                "domain": [
+                  "Jan",
+                  "Fev",
+                  "Mar",
+                  "Abr",
+                  "Mai",
+                  "Jun",
+                  "Jul",
+                  "Ago",
+                  "Set",
+                  "Out",
+                  "Nov",
+                  "Dez"
+                ],
+                "paddingInner": 0.24,
+                "paddingOuter": 0.30
+              },
+              "axis": null
+            },
+            "y": {
+              "value": 120
+            },
+            "y2": {
+              "value": 398
+            },
+            "tooltip": [
+              {
+                "field": "mes_nome",
+                "type": "nominal",
+                "title": "Mês"
+              },
+              {
+                "field": "status",
+                "type": "nominal",
+                "title": "Status"
+              }
+            ]
+          }
+        },
+        {
+          "description": "Rótulo base dos 12 meses no eixo X",
+          "mark": {
+            "type": "text",
+            "align": "center",
+            "baseline": "top",
+            "fontSize": 11.5,
+            "fontWeight": "bold",
+            "color": "#475569"
+          },
+          "encoding": {
+            "x": {
+              "field": "mes_abrev",
+              "type": "nominal",
+              "scale": {
+                "domain": [
+                  "Jan",
+                  "Fev",
+                  "Mar",
+                  "Abr",
+                  "Mai",
+                  "Jun",
+                  "Jul",
+                  "Ago",
+                  "Set",
+                  "Out",
+                  "Nov",
+                  "Dez"
+                ],
+                "paddingInner": 0.24,
+                "paddingOuter": 0.30
+              },
+              "axis": null
+            },
+            "y": {
+              "value": 408
+            },
+            "text": {
+              "field": "mes_abrev",
+              "type": "nominal"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "description": "3. Camada dos Dados do Power BI (Barras Empilhadas 100% Mês a Mês)",
+      "data": {
+        "name": "dataset"
+      },
+      "transform": [
+        {
+          "calculate": "isValid(datum['Mês Abrev']) ? trim(toString(datum['Mês Abrev'])) : (isValid(datum['Frota[Mês Abrev]']) ? trim(toString(datum['Frota[Mês Abrev]'])) : (isValid(datum['Mês']) ? trim(toString(datum['Mês'])) : (isValid(datum['Frota[Mês]']) ? trim(toString(datum['Frota[Mês]'])) : (isValid(datum['Mes']) ? trim(toString(datum['Mes'])) : ''))))",
+          "as": "raw_mes_str"
+        },
+        {
+          "calculate": "lower(datum.raw_mes_str)",
+          "as": "mes_low"
+        },
+        {
+          "calculate": "isValid(datum['Mês Num']) && isFinite(toNumber(datum['Mês Num'])) ? floor(toNumber(datum['Mês Num'])) : (isValid(datum['Frota[Mês Num]']) && isFinite(toNumber(datum['Frota[Mês Num]'])) ? floor(toNumber(datum['Frota[Mês Num]'])) : 0)",
+          "as": "raw_mes_num"
+        },
+        {
+          "calculate": "datum.raw_mes_num >= 1 && datum.raw_mes_num <= 12 ? datum.raw_mes_num : (datum.mes_low === 'jan' || datum.mes_low === 'janeiro' || datum.mes_low === '1' || datum.mes_low === '01' ? 1 : (datum.mes_low === 'fev' || datum.mes_low === 'fevereiro' || datum.mes_low === '2' || datum.mes_low === '02' ? 2 : (datum.mes_low === 'mar' || datum.mes_low === 'março' || datum.mes_low === 'marco' || datum.mes_low === '3' || datum.mes_low === '03' ? 3 : (datum.mes_low === 'abr' || datum.mes_low === 'abril' || datum.mes_low === '4' || datum.mes_low === '04' ? 4 : (datum.mes_low === 'mai' || datum.mes_low === 'maio' || datum.mes_low === '5' || datum.mes_low === '05' ? 5 : (datum.mes_low === 'jun' || datum.mes_low === 'junho' || datum.mes_low === '6' || datum.mes_low === '06' ? 6 : (datum.mes_low === 'jul' || datum.mes_low === 'julho' || datum.mes_low === '7' || datum.mes_low === '07' ? 7 : (datum.mes_low === 'ago' || datum.mes_low === 'agosto' || datum.mes_low === '8' || datum.mes_low === '08' ? 8 : (datum.mes_low === 'set' || datum.mes_low === 'setembro' || datum.mes_low === '9' || datum.mes_low === '09' ? 9 : (datum.mes_low === 'out' || datum.mes_low === 'outubro' || datum.mes_low === '10' ? 10 : (datum.mes_low === 'nov' || datum.mes_low === 'novembro' || datum.mes_low === '11' ? 11 : (datum.mes_low === 'dez' || datum.mes_low === 'dezembro' || datum.mes_low === '12' ? 12 : 0))))))))))))",
+          "as": "mes_num"
+        },
+        {
+          "calculate": "datum.mes_num === 1 ? 'Jan' : (datum.mes_num === 2 ? 'Fev' : (datum.mes_num === 3 ? 'Mar' : (datum.mes_num === 4 ? 'Abr' : (datum.mes_num === 5 ? 'Mai' : (datum.mes_num === 6 ? 'Jun' : (datum.mes_num === 7 ? 'Jul' : (datum.mes_num === 8 ? 'Ago' : (datum.mes_num === 9 ? 'Set' : (datum.mes_num === 10 ? 'Out' : (datum.mes_num === 11 ? 'Nov' : (datum.mes_num === 12 ? 'Dez' : '')))))))))))",
+          "as": "mes_abrev"
+        },
+        {
+          "calculate": "datum.mes_num === 1 ? 'Janeiro' : (datum.mes_num === 2 ? 'Fevereiro' : (datum.mes_num === 3 ? 'Março' : (datum.mes_num === 4 ? 'Abril' : (datum.mes_num === 5 ? 'Maio' : (datum.mes_num === 6 ? 'Junho' : (datum.mes_num === 7 ? 'Julho' : (datum.mes_num === 8 ? 'Agosto' : (datum.mes_num === 9 ? 'Setembro' : (datum.mes_num === 10 ? 'Outubro' : (datum.mes_num === 11 ? 'Novembro' : (datum.mes_num === 12 ? 'Dezembro' : '')))))))))))",
+          "as": "mes_nome"
+        },
+        {
+          "calculate": "isValid(datum['Qtd Elétricos']) || isValid(datum['Modelos e Combustíveis[Qtd Elétricos]']) || isValid(datum['Qtd Combustão']) || isValid(datum['Modelos e Combustíveis[Qtd Combustão]'])",
+          "as": "usa_medidas_grupo"
+        },
+        {
+          "calculate": "isValid(datum['Qtd Elétricos']) ? toNumber(datum['Qtd Elétricos']) : (isValid(datum['Modelos e Combustíveis[Qtd Elétricos]']) ? toNumber(datum['Modelos e Combustíveis[Qtd Elétricos]']) : 0)",
+          "as": "m_eletricos"
+        },
+        {
+          "calculate": "isValid(datum['Qtd Combustão']) ? toNumber(datum['Qtd Combustão']) : (isValid(datum['Modelos e Combustíveis[Qtd Combustão]']) ? toNumber(datum['Modelos e Combustíveis[Qtd Combustão]']) : 0)",
+          "as": "m_combustao"
+        },
+        {
+          "calculate": "upper(trim(toString(isValid(datum['Tipo de Combustível']) ? datum['Tipo de Combustível'] : (isValid(datum['Modelos e Combustíveis[Tipo de Combustível]']) ? datum['Modelos e Combustíveis[Tipo de Combustível]'] : (isValid(datum['Grupo Combustivel']) ? datum['Grupo Combustivel'] : (isValid(datum['Modelos e Combustíveis[Grupo Combustivel]']) ? datum['Modelos e Combustíveis[Grupo Combustivel]'] : ''))))))",
+          "as": "comb_txt"
+        },
+        {
+          "calculate": "isValid(datum['Quantidades']) ? toNumber(datum['Quantidades']) : (isValid(datum['Base Higienizada[Quantidades]']) ? toNumber(datum['Base Higienizada[Quantidades]']) : (isValid(datum['Qtd_Veiculos']) ? toNumber(datum['Qtd_Veiculos']) : (isValid(datum['Frota[Qtd_Veiculos]']) ? toNumber(datum['Frota[Qtd_Veiculos]']) : (isValid(datum['Qtd Veículos']) ? toNumber(datum['Qtd Veículos']) : (isValid(datum['Qtd. Veículos']) ? toNumber(datum['Qtd. Veículos']) : 0)))))",
+          "as": "raw_qtd"
+        },
+        {
+          "calculate": "datum.comb_txt === 'ELÉTRICO' || datum.comb_txt === 'ELETRICO' || datum.comb_txt === 'HÍBRIDO' || datum.comb_txt === 'HIBRIDO' || datum.comb_txt === 'HÍBRIDO PLUG-IN' || datum.comb_txt === 'HIBRIDO PLUG-IN' || datum.comb_txt === 'HÍBRIDO PLUGIN' || datum.comb_txt === 'HIBRIDO PLUGIN' || datum.comb_txt === 'HÍBRIDO PLUGUIN' || datum.comb_txt === 'HIBRIDO PLUGUIN' || datum.comb_txt === 'ELÉTRICOS E HIBRIDOS' || datum.comb_txt === 'ELETRICOS E HIBRIDOS' || datum.comb_txt === 'ELÉTRICOS E HÍBRIDOS'",
+          "as": "eh_eletrico"
+        },
+        {
+          "calculate": "datum.comb_txt === 'ÁLCOOL' || datum.comb_txt === 'ALCOOL' || datum.comb_txt === 'DIESEL' || datum.comb_txt === 'FLEX' || datum.comb_txt === 'GASOLINA' || datum.comb_txt === 'COMBUSTÃO' || datum.comb_txt === 'COMBUSTAO'",
+          "as": "eh_combustao"
+        },
+        {
+          "calculate": "datum.usa_medidas_grupo ? (isFinite(datum.m_eletricos) ? datum.m_eletricos : 0) : (datum.eh_eletrico && isFinite(datum.raw_qtd) ? datum.raw_qtd : 0)",
+          "as": "row_eletricos"
+        },
+        {
+          "calculate": "datum.usa_medidas_grupo ? (isFinite(datum.m_combustao) ? datum.m_combustao : 0) : (datum.eh_combustao && isFinite(datum.raw_qtd) ? datum.raw_qtd : 0)",
+          "as": "row_combustao"
+        },
+        {
+          "filter": "datum.mes_num >= 1 && datum.mes_num <= 12 && (datum.row_eletricos > 0 || datum.row_combustao > 0)"
+        },
+        {
+          "aggregate": [
+            {
+              "op": "sum",
+              "field": "row_eletricos",
+              "as": "eletricos"
+            },
+            {
+              "op": "sum",
+              "field": "row_combustao",
+              "as": "combustao"
+            }
+          ],
+          "groupby": [
+            "mes_num",
+            "mes_abrev",
+            "mes_nome"
+          ]
+        },
+        {
+          "calculate": "datum.eletricos + datum.combustao",
+          "as": "denominador"
+        },
+        {
+          "filter": "datum.denominador > 0"
+        },
+        {
+          "calculate": "datum.eletricos / datum.denominador",
+          "as": "pct_eletricos"
+        },
+        {
+          "calculate": "datum.combustao / datum.denominador",
+          "as": "pct_combustao"
+        },
+        {
+          "calculate": "120 + datum.pct_eletricos * 278",
+          "as": "split_y"
+        },
+        {
+          "calculate": "(120 + datum.split_y) / 2",
+          "as": "eletricos_lbl_y_inside"
+        },
+        {
+          "calculate": "datum.pct_eletricos >= 0.065 ? datum.eletricos_lbl_y_inside : 114",
+          "as": "eletricos_lbl_y"
+        },
+        {
+          "calculate": "(datum.split_y + 398) / 2",
+          "as": "combustao_lbl_y"
+        },
+        {
+          "calculate": "replace(format(datum.pct_eletricos * 100, '.1f'), '.', ',') + '%'",
+          "as": "pct_eletricos_txt"
+        },
+        {
+          "calculate": "replace(format(datum.pct_combustao * 100, '.1f'), '.', ',') + '%'",
+          "as": "pct_combustao_txt"
+        },
+        {
+          "calculate": "replace(format(datum.pct_eletricos * 100, '.2f'), '.', ',') + '%'",
+          "as": "pct_eletricos_tip"
+        },
+        {
+          "calculate": "replace(format(datum.pct_combustao * 100, '.2f'), '.', ',') + '%'",
+          "as": "pct_combustao_tip"
+        },
+        {
+          "window": [
+            {
+              "op": "row_number",
+              "as": "row_i"
+            }
+          ],
+          "sort": [
+            {
+              "field": "mes_num",
+              "order": "ascending"
+            }
+          ],
+          "frame": [
+            null,
+            null
+          ]
+        },
+        {
+          "joinaggregate": [
+            {
+              "op": "max",
+              "field": "mes_num",
+              "as": "max_mes_num"
+            },
+            {
+              "op": "count",
+              "as": "qtd_meses"
+            }
+          ]
+        },
+        {
+          "calculate": "datum.mes_num === datum.max_mes_num",
+          "as": "is_ultimo"
+        },
+        {
+          "calculate": "datum.is_ultimo ? datum.pct_eletricos : 0",
+          "as": "ult_eletr_part"
+        },
+        {
+          "calculate": "datum.is_ultimo ? datum.pct_combustao : 0",
+          "as": "ult_comb_part"
+        },
+        {
+          "calculate": "datum.row_i === 1 ? datum.pct_eletricos : 0",
+          "as": "prim_eletr_part"
+        },
+        {
+          "calculate": "datum.is_ultimo ? datum.mes_nome : ''",
+          "as": "ult_nome_part"
+        },
+        {
+          "calculate": "datum.row_i === 1 ? datum.mes_abrev : ''",
+          "as": "prim_abrev_part"
+        },
+        {
+          "calculate": "datum.is_ultimo ? datum.mes_abrev : ''",
+          "as": "ult_abrev_part"
+        },
+        {
+          "joinaggregate": [
+            {
+              "op": "sum",
+              "field": "ult_eletr_part",
+              "as": "ult_eletr_pct"
+            },
+            {
+              "op": "sum",
+              "field": "ult_comb_part",
+              "as": "ult_comb_pct"
+            },
+            {
+              "op": "sum",
+              "field": "prim_eletr_part",
+              "as": "prim_eletr_pct"
+            },
+            {
+              "op": "max",
+              "field": "ult_nome_part",
+              "as": "ult_nome"
+            },
+            {
+              "op": "max",
+              "field": "prim_abrev_part",
+              "as": "prim_abrev"
+            },
+            {
+              "op": "max",
+              "field": "ult_abrev_part",
+              "as": "ult_abrev"
+            }
+          ]
+        },
+        {
+          "calculate": "(datum.ult_eletr_pct - datum.prim_eletr_pct) * 100",
+          "as": "delta_pp"
+        },
+        {
+          "calculate": "datum.qtd_meses > 1 ? ('Exibindo ' + toString(datum.qtd_meses) + ' de 12 meses (' + datum.prim_abrev + '–' + datum.ult_abrev + ')  •  ' + datum.ult_nome + ': ' + replace(format(datum.ult_eletr_pct * 100, '.1f'), '.', ',') + '% Elétricos vs ' + replace(format(datum.ult_comb_pct * 100, '.1f'), '.', ',') + '% Combustão  •  Ganho: ' + (datum.delta_pp >= 0 ? '+' : '') + replace(format(datum.delta_pp, '.1f'), '.', ',') + ' p.p.') : ('Mês selecionado: ' + datum.ult_nome + '  •  Elétricos e Híbridos: ' + replace(format(datum.ult_eletr_pct * 100, '.1f'), '.', ',') + '%  •  Combustão: ' + replace(format(datum.ult_comb_pct * 100, '.1f'), '.', ',') + '%')",
+          "as": "resumo_txt"
+        }
+      ],
+      "layer": [
+        {
+          "description": "Resumo Dinâmico no Topo",
+          "transform": [
+            {
+              "filter": "datum.row_i === 1"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "left",
+            "baseline": "top",
+            "fontSize": 10.5,
+            "fontWeight": "bold",
+            "color": "#38BDF8"
+          },
+          "encoding": {
+            "x": {
+              "value": 18
+            },
+            "y": {
+              "value": 60
+            },
+            "text": {
+              "field": "resumo_txt",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "description": "Segmento Inferior: Combustão (#8A33D6)",
+          "transform": [
+            {
+              "filter": "datum.pct_combustao > 0"
+            }
+          ],
+          "mark": {
+            "type": "rect",
+            "width": {
+              "band": 0.74
+            },
+            "color": "#8A33D6",
+            "cornerRadiusBottomLeft": 4,
+            "cornerRadiusBottomRight": 4,
+            "tooltip": true
+          },
+          "encoding": {
+            "x": {
+              "field": "mes_abrev",
+              "type": "nominal",
+              "scale": {
+                "domain": [
+                  "Jan",
+                  "Fev",
+                  "Mar",
+                  "Abr",
+                  "Mai",
+                  "Jun",
+                  "Jul",
+                  "Ago",
+                  "Set",
+                  "Out",
+                  "Nov",
+                  "Dez"
+                ],
+                "paddingInner": 0.24,
+                "paddingOuter": 0.30
+              },
+              "axis": null
+            },
+            "y": {
+              "field": "split_y",
+              "type": "quantitative",
+              "scale": {
+                "domain": [
+                  0,
+                  444
+                ],
+                "range": [
+                  0,
+                  444
+                ]
+              },
+              "axis": null
+            },
+            "y2": {
+              "value": 398
+            },
+            "tooltip": [
+              {
+                "field": "mes_nome",
+                "type": "nominal",
+                "title": "Mês"
+              },
+              {
+                "field": "pct_combustao_tip",
+                "type": "nominal",
+                "title": "% Combustão"
+              },
+              {
+                "field": "pct_eletricos_tip",
+                "type": "nominal",
+                "title": "% Elétricos e Híbridos"
+              }
+            ]
+          }
+        },
+        {
+          "description": "Segmento Superior: Elétricos e Híbridos (#87FD9D)",
+          "transform": [
+            {
+              "filter": "datum.pct_eletricos > 0"
+            }
+          ],
+          "mark": {
+            "type": "rect",
+            "width": {
+              "band": 0.74
+            },
+            "color": "#87FD9D",
+            "cornerRadiusTopLeft": 4,
+            "cornerRadiusTopRight": 4,
+            "tooltip": true
+          },
+          "encoding": {
+            "x": {
+              "field": "mes_abrev",
+              "type": "nominal",
+              "scale": {
+                "domain": [
+                  "Jan",
+                  "Fev",
+                  "Mar",
+                  "Abr",
+                  "Mai",
+                  "Jun",
+                  "Jul",
+                  "Ago",
+                  "Set",
+                  "Out",
+                  "Nov",
+                  "Dez"
+                ],
+                "paddingInner": 0.24,
+                "paddingOuter": 0.30
+              },
+              "axis": null
+            },
+            "y": {
+              "value": 120
+            },
+            "y2": {
+              "field": "split_y",
+              "type": "quantitative",
+              "scale": {
+                "domain": [
+                  0,
+                  444
+                ],
+                "range": [
+                  0,
+                  444
+                ]
+              }
+            },
+            "tooltip": [
+              {
+                "field": "mes_nome",
+                "type": "nominal",
+                "title": "Mês"
+              },
+              {
+                "field": "pct_eletricos_tip",
+                "type": "nominal",
+                "title": "% Elétricos e Híbridos"
+              },
+              {
+                "field": "pct_combustao_tip",
+                "type": "nominal",
+                "title": "% Combustão"
+              }
+            ]
+          }
+        },
+        {
+          "description": "Rótulo % Combustão (dentro da barra roxa)",
+          "transform": [
+            {
+              "filter": "datum.pct_combustao >= 0.08"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "center",
+            "baseline": "middle",
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "color": "#FFFFFF"
+          },
+          "encoding": {
+            "x": {
+              "field": "mes_abrev",
+              "type": "nominal",
+              "scale": {
+                "domain": [
+                  "Jan",
+                  "Fev",
+                  "Mar",
+                  "Abr",
+                  "Mai",
+                  "Jun",
+                  "Jul",
+                  "Ago",
+                  "Set",
+                  "Out",
+                  "Nov",
+                  "Dez"
+                ],
+                "paddingInner": 0.24,
+                "paddingOuter": 0.30
+              },
+              "axis": null
+            },
+            "y": {
+              "field": "combustao_lbl_y",
+              "type": "quantitative",
+              "scale": {
+                "domain": [
+                  0,
+                  444
+                ],
+                "range": [
+                  0,
+                  444
+                ]
+              },
+              "axis": null
+            },
+            "text": {
+              "field": "pct_combustao_txt",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "description": "Rótulo % Combustão quando segmento roxo é pequeno (< 8%)",
+          "transform": [
+            {
+              "filter": "datum.pct_combustao < 0.08"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "center",
+            "baseline": "bottom",
+            "fontSize": 9.5,
+            "fontWeight": "bold",
+            "color": "#D8B4FE"
+          },
+          "encoding": {
+            "x": {
+              "field": "mes_abrev",
+              "type": "nominal",
+              "scale": {
+                "domain": [
+                  "Jan",
+                  "Fev",
+                  "Mar",
+                  "Abr",
+                  "Mai",
+                  "Jun",
+                  "Jul",
+                  "Ago",
+                  "Set",
+                  "Out",
+                  "Nov",
+                  "Dez"
+                ],
+                "paddingInner": 0.24,
+                "paddingOuter": 0.30
+              },
+              "axis": null
+            },
+            "y": {
+              "value": 394
+            },
+            "text": {
+              "field": "pct_combustao_txt",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "description": "Rótulo % Elétricos e Híbridos (dentro da barra verde quando >= 6,5%)",
+          "transform": [
+            {
+              "filter": "datum.pct_eletricos >= 0.065"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "center",
+            "baseline": "middle",
+            "fontSize": 12,
+            "fontWeight": "bold",
+            "color": "#000000"
+          },
+          "encoding": {
+            "x": {
+              "field": "mes_abrev",
+              "type": "nominal",
+              "scale": {
+                "domain": [
+                  "Jan",
+                  "Fev",
+                  "Mar",
+                  "Abr",
+                  "Mai",
+                  "Jun",
+                  "Jul",
+                  "Ago",
+                  "Set",
+                  "Out",
+                  "Nov",
+                  "Dez"
+                ],
+                "paddingInner": 0.24,
+                "paddingOuter": 0.30
+              },
+              "axis": null
+            },
+            "y": {
+              "field": "eletricos_lbl_y",
+              "type": "quantitative",
+              "scale": {
+                "domain": [
+                  0,
+                  444
+                ],
+                "range": [
+                  0,
+                  444
+                ]
+              },
+              "axis": null
+            },
+            "text": {
+              "field": "pct_eletricos_txt",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "description": "Rótulo % Elétricos e Híbridos (acima da barra quando < 6,5% para não cortar)",
+          "transform": [
+            {
+              "filter": "datum.pct_eletricos < 0.065"
+            }
+          ],
+          "mark": {
+            "type": "text",
+            "align": "center",
+            "baseline": "bottom",
+            "fontSize": 9.8,
+            "fontWeight": "bold",
+            "color": "#87FD9D"
+          },
+          "encoding": {
+            "x": {
+              "field": "mes_abrev",
+              "type": "nominal",
+              "scale": {
+                "domain": [
+                  "Jan",
+                  "Fev",
+                  "Mar",
+                  "Abr",
+                  "Mai",
+                  "Jun",
+                  "Jul",
+                  "Ago",
+                  "Set",
+                  "Out",
+                  "Nov",
+                  "Dez"
+                ],
+                "paddingInner": 0.24,
+                "paddingOuter": 0.30
+              },
+              "axis": null
+            },
+            "y": {
+              "value": 115
+            },
+            "text": {
+              "field": "pct_eletricos_txt",
+              "type": "nominal"
+            }
+          }
+        },
+        {
+          "description": "Rótulo ativo do Mês no eixo X",
+          "mark": {
+            "type": "text",
+            "align": "center",
+            "baseline": "top",
+            "fontSize": 11.5,
+            "fontWeight": "bold"
+          },
+          "encoding": {
+            "x": {
+              "field": "mes_abrev",
+              "type": "nominal",
+              "scale": {
+                "domain": [
+                  "Jan",
+                  "Fev",
+                  "Mar",
+                  "Abr",
+                  "Mai",
+                  "Jun",
+                  "Jul",
+                  "Ago",
+                  "Set",
+                  "Out",
+                  "Nov",
+                  "Dez"
+                ],
+                "paddingInner": 0.24,
+                "paddingOuter": 0.30
+              },
+              "axis": null
+            },
+            "y": {
+              "value": 408
+            },
+            "color": {
+              "condition": [
+                {
+                  "test": "datum.is_ultimo",
+                  "value": "#38BDF8"
+                }
+              ],
+              "value": "#CBD5E1"
+            },
+            "text": {
+              "field": "mes_abrev",
+              "type": "nominal"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

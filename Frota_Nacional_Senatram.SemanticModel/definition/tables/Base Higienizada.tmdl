@@ -1,0 +1,74 @@
+table 'Base Higienizada'
+	lineageTag: 2db15e8b-59a9-4bff-861f-b0a901ad3358
+
+	column 'Registro Original ID'
+		dataType: string
+		lineageTag: 30e0c9fc-63b9-4e59-abbd-1c946e069b5b
+		summarizeBy: none
+		sourceColumn: Registro Original ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo 1'
+		dataType: string
+		lineageTag: 4ede3329-c939-4cb2-ba16-a32c8e37a9fa
+		summarizeBy: none
+		sourceColumn: Tipo 1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo 2'
+		dataType: string
+		lineageTag: bb16a657-7677-43e8-8502-603c1dbf659e
+		summarizeBy: none
+		sourceColumn: Tipo 2
+
+		annotation SummarizationSetBy = Automatic
+
+	column Marca
+		dataType: string
+		lineageTag: 7cbd75d1-8a2d-4f10-aca7-58f5208fc2bc
+		summarizeBy: none
+		sourceColumn: Marca
+
+		annotation SummarizationSetBy = Automatic
+
+	column Modelo
+		dataType: string
+		lineageTag: b2a4498e-9e4b-4639-95ac-345c5d46f298
+		summarizeBy: none
+		sourceColumn: Modelo
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Count ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7b46c2f0-1910-420e-a91d-87da3537879b
+		summarizeBy: none
+		sourceColumn: Count ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Alterado
+		dataType: string
+		lineageTag: 9b13c056-165d-472d-b2cb-adaa96ea4f32
+		summarizeBy: none
+		sourceColumn: Alterado
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Base Higienizada' = m
+		mode: import
+		source =
+				let
+				  Origem = Excel.Workbook(File.Contents("C:\000 - Karl\116 - Dashbords\Projetos_Power_BI\Veiculos\000_Bases\Veiculos_Cadastro_Higienizado.xlsx"), null, true),
+				  #"Navegação 1" = Origem{[Item = "Base Higienizada", Kind = "Sheet"]}[Data],
+				  #"Cabeçalhos promovidos" = Table.PromoteHeaders(#"Navegação 1", [PromoteAllScalars = true]),
+				  #"Tipo de coluna alterado" = Table.TransformColumnTypes(#"Cabeçalhos promovidos", {{"Registro Original ID", type text}, {"Tipo 1", type text}, {"Tipo 2", type text}, {"Marca", type text}, {"Modelo", type text}, {"Count ID", Int64.Type}, {"Alterado", type text}}),
+				  #"Texto em Maiúscula" = Table.TransformColumns(#"Tipo de coluna alterado", {{"Tipo 2", Text.Upper, type text}})
+				in
+				  #"Texto em Maiúscula"
+
+	annotation PBI_ResultType = Table
+
