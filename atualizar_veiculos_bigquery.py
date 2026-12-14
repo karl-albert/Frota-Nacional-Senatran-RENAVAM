@@ -198,7 +198,6 @@ def listar_arquivos_publico_gdown(folder_id: str, temp_dir: str) -> list[dict]:
         output=temp_dir,
         quiet=False,
         use_cookies=False,
-        remaining_ok=True,
     )
     itens = []
     for p in caminhos or []:
